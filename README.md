@@ -25,7 +25,7 @@ PDF 列印會從閱讀器已取得的原始 PDF bytes 建立暫時 Blob URL，�
 網站採用 **荃方位補寫體 1.051**，這一版補上「吿」與「❖」。網頁優先載入 WOFF2，桌面應用程式可安裝 TTF。這套字型由本專案以辰宇落雁體為基礎獨立補寫，採用 SIL Open Font License 1.1 授權。[原作與作者資訊](https://github.com/Chenyu-otf/chenyuluoyan_thin)
 
 - [下載 TTF](assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf) · [下載 WOFF2](assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.woff2) · [授權全文](assets/fonts/quanfangwei-supplement/OFL.txt)
-- [建置與驗證](tools/font/README.md) · [版本沿革](tools/font/HISTORY.md) · [校樣索引](tools/font/proofs/README.md) · [驗證報告](tools/font/reports/README.md) · [修改紀錄](assets/fonts/quanfangwei-supplement/MODIFICATIONS.md)
+- [建置與驗證](tools/font/README.md) · [版本沿革](tools/font/HISTORY.md) · [校樣索引](tools/font/proofs/README.md) · [日文歷史工具與指令對照](tools/font/archive/japanese/README.md) · [驗證報告](tools/font/reports/README.md) · [修改紀錄](assets/fonts/quanfangwei-supplement/MODIFICATIONS.md)
 
 ## 品牌圖像
 

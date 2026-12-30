@@ -3,15 +3,13 @@
 
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from _proof import run
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-CURRENT_FONT = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-yong-alignment-proof.png"
+
 SIZES = (16, 20, 24, 32, 48, 72)
 LINES = ("容", "笑容", "不管笑容變成什麼模樣", "你還是你啊")
 PAPER = "#fffdf9"
@@ -25,14 +23,7 @@ def face(path: Path, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(path), size)
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--before-font", type=Path, required=True)
-    parser.add_argument("--after-font", type=Path, default=CURRENT_FONT)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    args = parser.parse_args()
-    if not args.before_font.is_file() or not args.after_font.is_file():
-        raise SystemExit("Both before/after TTF files must exist")
+def main(args) -> int:
 
     image = Image.new("RGB", (2400, 2040), PAPER)
     draw = ImageDraw.Draw(image)
@@ -54,11 +45,12 @@ def main() -> int:
         y += 28
 
     draw.text((55, 1995), "Proof strings: 容 / 笑容 / 不管笑容變成什麼模樣 / 你還是你啊", font=face(args.after_font, 20), fill=MUTED)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
     image.save(args.output)
-    print(args.output)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run(
+        main, before="1.017", after="1.018",
+        filename="quanfangwei-yong-alignment-proof.png",
+    ))

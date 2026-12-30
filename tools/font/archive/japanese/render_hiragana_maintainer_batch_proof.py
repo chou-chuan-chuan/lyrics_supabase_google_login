@@ -3,25 +3,19 @@
 
 from __future__ import annotations
 
-import subprocess
 import sys
-from io import BytesIO
-from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
+from _proof import TOOLS_DIR, run
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-TOOLS_DIR = Path(__file__).resolve().parent
-FONT_PATH = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
 REFERENCE_1 = TOOLS_DIR / "references/U+3042-U+3044-U+3055-U+304D-maintainer-handwritten.png"
 REFERENCE_2 = TOOLS_DIR / "references/U+3068-U+308A-maintainer-handwritten.png"
-PROOF_PATH = TOOLS_DIR / "proofs/archive/quanfangwei-hiragana-maintainer-batch-proof.png"
-BASELINE_GIT_PATH = "origin/main:assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
 PAPER = "#fffdf9"
 INK = "#17131a"
 MUTED = "#716477"
@@ -41,15 +35,13 @@ def bounds(font: TTFont, character: str) -> tuple[int, int, int, int]:
     return tuple(round(value) for value in pen.bounds)
 
 
-def main() -> int:
-    before_bytes = subprocess.check_output(
-        ["git", "-c", f"safe.directory={REPO_ROOT.as_posix()}", "show", BASELINE_GIT_PATH], cwd=REPO_ROOT)
-    before = face(BytesIO(before_bytes), 130)
-    after = face(str(FONT_PATH), 130)
-    text = face(str(FONT_PATH), 66)
-    label = face(str(FONT_PATH), 24)
-    title = face(str(FONT_PATH), 40)
-    ttf = TTFont(FONT_PATH, recalcTimestamp=False)
+def main(args) -> int:
+    before = face(str(args.before_font), 130)
+    after = face(str(args.after_font), 130)
+    text = face(str(args.after_font), 66)
+    label = face(str(args.after_font), 24)
+    title = face(str(args.after_font), 40)
+    ttf = TTFont(args.after_font, recalcTimestamp=False)
     try:
         metrics = {character: bounds(ttf, character) for character in "あいさきとりぁぃざぎど"}
     finally:
@@ -70,7 +62,7 @@ def main() -> int:
     image.paste(ref2, (610, 155))
     draw.text((75, 580), "reference sheet: あ / い / さ / き", font=label, fill=MUTED)
     draw.text((610, 580), "reference sheet: と / り", font=label, fill=MUTED)
-    draw.text((1035, 175), "OLD — origin/main 1.023", font=label, fill=MUTED)
+    draw.text((1035, 175), "OLD — Version 1.023", font=label, fill=MUTED)
     draw.text((1530, 175), "NEW — Version 1.024", font=label, fill=ACCENT)
     glyphs = "あいさきとり"
     for index, character in enumerate(glyphs):
@@ -119,16 +111,17 @@ def main() -> int:
     y = 2240
     for sample in natural_rows:
         draw.line((55, y, 2045, y), fill=GRID, width=1)
-        draw.text((80, y), sample, font=face(str(FONT_PATH), 48), fill=INK, anchor="ls")
+        draw.text((80, y), sample, font=face(str(args.after_font), 48), fill=INK, anchor="ls")
         y += 85
 
-    PROOF_PATH.parent.mkdir(parents=True, exist_ok=True)
-    image.save(PROOF_PATH)
-    print(f"Wrote {PROOF_PATH.relative_to(REPO_ROOT)}")
+    image.save(args.output)
     for character in "あいさきとりぁぃざぎど":
         print(f"{character} bounds={metrics[character]} advance=960")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run(
+        main, before="1.023", after="1.024",
+        filename="quanfangwei-hiragana-maintainer-batch-proof.png",
+    ))

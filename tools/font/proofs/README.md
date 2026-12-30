@@ -21,4 +21,6 @@
 | 1.015–1.020 | [視覺對齊](archive/quanfangwei-japanese-optical-alignment-proof.png) · [筆畫粗細](archive/quanfangwei-japanese-weight-before-after-proof.png) · [容](archive/quanfangwei-yong-alignment-proof.png) · [奥](archive/quanfangwei-oku-optical-alignment-proof.png) |
 | 1.021–1.024 | [き](archive/quanfangwei-ki-proof.png) · [や與ゃ](archive/quanfangwei-hiragana-ya-redesign-proof.png) · [拗音](archive/quanfangwei-yoon-position-proof.png) · [手稿疊圖](archive/quanfangwei-handwriting-fidelity-proof.png) · [量測資料](archive/quanfangwei-handwriting-fidelity-metrics.json) |
 
-重跑校樣程式會使用工作目錄中的字型。要重現當時的畫面，請在對應版本的獨立工作目錄執行。[版本沿革](../HISTORY.md) · [驗證報告](../reports/README.md) · [建置工具](../README.md)
+[日文歷史校樣工具](../archive/japanese/README.md) 會讀取固定的歷史字型，並預設將結果寫入暫存目錄。其餘工具可能使用工作目錄中的字型並覆寫原校樣，重跑前請確認輸入版本與輸出位置。
+
+[版本沿革](../HISTORY.md) · [驗證報告](../reports/README.md) · [建置工具](../README.md)

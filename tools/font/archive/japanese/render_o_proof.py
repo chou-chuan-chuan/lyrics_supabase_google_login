@@ -3,20 +3,14 @@
 
 from __future__ import annotations
 
-import subprocess
-from io import BytesIO
-from pathlib import Path
-
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
+from _proof import TOOLS_DIR, run
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-FONT_PATH = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-REFERENCE_PATH = Path(__file__).resolve().parent / "references/U+304A-o-maintainer-handwritten.png"
-PROOF_PATH = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-hiragana-o-proof.png"
-BASELINE_GIT_PATH = "origin/main:assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
+
+REFERENCE_PATH = TOOLS_DIR / "references/U+304A-o-maintainer-handwritten.png"
 PAPER = "#fffdf9"
 INK = "#17131a"
 MUTED = "#716477"
@@ -36,24 +30,22 @@ def bounds(font: TTFont, character: str) -> tuple[int, int, int, int]:
     return tuple(round(value) for value in pen.bounds)
 
 
-def draw_cell(draw, x: int, y: int, character: str, font, label: str) -> None:
+def draw_cell(draw, x: int, y: int, character: str, font, label: str, label_font) -> None:
     size = 250
     cell = round(960 / 1024 * size)
     baseline = y + 290
     draw.rectangle((x, baseline - size, x + cell, baseline), outline=GRID, width=2)
     draw.line((x, baseline, x + cell, baseline), fill="#d77a7a", width=2)
     draw.text((x, baseline), character, font=font, fill=INK, anchor="ls")
-    draw.text((x, baseline + 20), label, font=face(str(FONT_PATH), 21), fill=MUTED)
+    draw.text((x, baseline + 20), label, font=label_font, fill=MUTED)
 
 
-def main() -> int:
-    before_bytes = subprocess.check_output(
-        ["git", "-c", f"safe.directory={REPO_ROOT.as_posix()}", "show", BASELINE_GIT_PATH], cwd=REPO_ROOT)
-    before = face(BytesIO(before_bytes), 230)
-    after = face(str(FONT_PATH), 230)
+def main(args) -> int:
+    before = face(str(args.before_font), 230)
+    after = face(str(args.after_font), 230)
     reference = Image.open(REFERENCE_PATH).convert("RGB")
     reference.thumbnail((360, 340))
-    font = TTFont(FONT_PATH, recalcTimestamp=False)
+    font = TTFont(args.after_font, recalcTimestamp=False)
     try:
         o_bounds, small_bounds = bounds(font, "お"), bounds(font, "ぉ")
     finally:
@@ -61,9 +53,9 @@ def main() -> int:
 
     image = Image.new("RGB", (1900, 1780), PAPER)
     draw = ImageDraw.Draw(image)
-    title = face(str(FONT_PATH), 42)
-    label = face(str(FONT_PATH), 25)
-    text = face(str(FONT_PATH), 68)
+    title = face(str(args.after_font), 42)
+    label = face(str(args.after_font), 25)
+    text = face(str(args.after_font), 68)
     draw.text((50, 38), "QuanFangwei 1.024 — repaired maintainer-handwritten お / derived ぉ", font=title, fill=ACCENT)
     draw.text((50, 95), f"お bounds={o_bounds}, ぉ bounds={small_bounds}, advances=960; ぉ uses normal small-kana positioning", font=label, fill=MUTED)
 
@@ -72,7 +64,7 @@ def main() -> int:
         draw.rounded_rectangle(panel, radius=18, outline=GRID, width=2, fill="white")
     image.paste(reference, (105, 215))
     draw.text((85, 565), "authoritative maintainer reference", font=label, fill=MUTED)
-    draw.text((600, 195), "OLD お — origin/main 1.023", font=label, fill=MUTED)
+    draw.text((600, 195), "OLD お — Version 1.023", font=label, fill=MUTED)
     draw.line((610, 520, 1120, 520), fill=GRID, width=2)
     draw.text((730, 520), "お", font=before, fill=INK, anchor="ls")
     draw.text((1250, 195), "NEW 1.024 お / derived ぉ", font=label, fill=ACCENT)
@@ -80,11 +72,12 @@ def main() -> int:
     draw.text((1315, 520), "お ぉ", font=after, fill=INK, anchor="ls")
 
     draw.text((55, 680), "INDIVIDUAL CELLS", font=label, fill=ACCENT)
-    draw_cell(draw, 310, 655, "お", face(str(FONT_PATH), 250), "new お — 960-unit cell")
-    draw_cell(draw, 810, 655, "ぉ", face(str(FONT_PATH), 250), "derived ぉ — normal small-kana path")
+    label_font = face(str(args.after_font), 21)
+    draw_cell(draw, 310, 655, "お", face(str(args.after_font), 250), "new お — 960-unit cell", label_font)
+    draw_cell(draw, 810, 655, "ぉ", face(str(args.after_font), 250), "derived ぉ — normal small-kana path", label_font)
     draw.text((55, 1050), "NORMAL SMALL-VOWEL COMPARISON", font=label, fill=ACCENT)
     draw.line((55, 1170, 1845, 1170), fill=GRID, width=1)
-    draw.text((120, 1170), "あぁ   いぃ   うぅ   えぇ   おぉ", font=face(str(FONT_PATH), 100), fill=INK, anchor="ls")
+    draw.text((120, 1170), "あぁ   いぃ   うぅ   えぇ   おぉ", font=face(str(args.after_font), 100), fill=INK, anchor="ls")
 
     samples = (("孤立／反復", "お   ぉ   おお   おぉ"),
                ("自然文字 1", "おはよう   おねがい"),
@@ -96,12 +89,13 @@ def main() -> int:
         draw.line((300, y + 70, 1845, y + 70), fill=GRID, width=1)
         y += 150
 
-    PROOF_PATH.parent.mkdir(parents=True, exist_ok=True)
-    image.save(PROOF_PATH)
-    print(f"Wrote {PROOF_PATH.relative_to(REPO_ROOT)}")
+    image.save(args.output)
     print(f"お bounds={o_bounds}, ぉ bounds={small_bounds}, advances=960")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run(
+        main, before="1.023", after="1.024",
+        filename="quanfangwei-hiragana-o-proof.png",
+    ))

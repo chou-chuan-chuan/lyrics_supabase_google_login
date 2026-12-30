@@ -4,15 +4,18 @@
 Version 1.025 source/normalization manifests remain authoritative and unchanged.
 Version 1.026 output is checked against that accepted stage through the shared
 Han-balance contract, not against superseded absolute final-size targets.
+Use --case to run a former per-character gate against the pinned 1.036 fonts.
 """
 from __future__ import annotations
 import argparse
+from dataclasses import replace
 import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 from fontTools.ttLib import TTFont
 from japanese.stroke_engine import build_stroke_glyph, translate_strokes
@@ -35,6 +38,22 @@ VOICED='がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺ
 YOON=tuple(a+b for a in 'きぎしじちにひびぴみり' for b in 'ゃゅょ')
 EXPECTED_CHANGED=set(TARGETS+''.join(SMALL)+VOICED)
 
+CASES = {
+    'ke_u_optical': 'けうこわ',
+    'maintainer_batch': 'あいさきとり',
+    'o': 'お',
+    'su': 'す',
+    'u': 'う',
+    'ya': 'や',
+    'yoon_position': 'やゆよ',
+}
+# Last release supported by the historical whole-font comparison.
+CASE_COMMIT = 'def988885120a7921c940073ee1bd2454ecdeb92'
+CASE_HASHES = {
+    '.ttf': '77f3b2578241b14901e588b5a5b8b18f2550e1d194fad9ea9a0af136da32b103',
+    '.woff2': '6176de13df6add27114abb581913c3d9ed515dbfc83fd672638f38547d381c73',
+}
+
 
 def digest(value):
     return hashlib.sha256(repr(value).encode('utf-8')).hexdigest()
@@ -51,7 +70,7 @@ def manifest():
     return json.loads(MANIFEST.read_text(encoding='utf-8'))
 
 
-def verify_sources(characters=TARGETS):
+def verify_sources(characters=TARGETS, *, historical_case=False):
     m=manifest()
     assert m['base_main']==BASE_MAIN and m['version']=='1.025'
     assert len(TARGETS)==46 and set(MASTER_SOURCES)==set(TARGETS)==set(m['glyphs'])
@@ -74,6 +93,13 @@ def verify_sources(characters=TARGETS):
         assert {'scale_x':t.scale,'scale_y':t.scale,'dx':t.dx,'dy':t.dy}==record['optical_transform'],f'{c}: stale optical transform'
         assert t.scale_x is None and t.scale_y is None,f'{c}: non-uniform distortion'
     katakana={c:digest(s) for c,s in VERSION_1_025_KANA_STROKES.items() if 0x30a1<=ord(c)<=0x30ff}
+    if historical_case:
+        # Check the exact 1.045 ヲ junction repair before comparing the earlier
+        # stroke recipe to the immutable 1.025 manifest. Never edit source data.
+        assert katakana['ヲ'] == 'ed091c713ee061701db98353df0425d33b5f1d32c93fd2c982ecf31980edc8e2', '1.045 ヲ recipe changed'
+        first, second, third = VERSION_1_025_KANA_STROKES['ヲ']
+        assert third.points[:3] == ((735, 718), (735, 675), (725, 610))
+        katakana['ヲ'] = digest((first, second, replace(third, points=third.points[3:])))
     assert katakana==m['baseline']['katakana'],'STOP: Katakana source/pressure/position drift'
     from verify_kanji_odoru_optical import verify_transform_record
     verify_transform_record()
@@ -82,7 +108,7 @@ def verify_sources(characters=TARGETS):
     assert {c:list(v) for c,v in VERSION_1_025_YOON_OFFSETS.items()}==m['yoon_offsets']
     for c in 'ャュョ':
         assert list(VERSION_1_025_YOON_OFFSETS[c])==m['baseline']['yoon_offsets'][c]
-    print('PASS: complete 46-glyph Master v2 source hashes/precedence; both reference hashes; accepted Katakana stage and Han preservation')
+    print(f'PASS: {len(characters)} Master v2 source hashes/precedence; both reference hashes; accepted Katakana stage and Han preservation')
 
 
 def verify_derivatives():
@@ -109,10 +135,30 @@ def verify_determinism():
     print('PASS: canonical rebuild produces byte-identical TTF and WOFF2')
 
 
-def main():
+def verify_case(case):
+    import verify_kana_kanji_scale_balance as balance
+
+    print(f'Checking {case} ({CASES[case]}) sources and 1.036 release fonts at {CASE_COMMIT}')
+    verify_sources(CASES[case], historical_case=True)
+    with tempfile.TemporaryDirectory() as directory:
+        ttf = Path(directory) / TTF.name
+        for extension, expected in CASE_HASHES.items():
+            path = Path(FONT_REL).with_suffix(extension).as_posix()
+            data = subprocess.check_output(['git', 'show', f'{CASE_COMMIT}:{path}'], cwd=ROOT)
+            assert hashlib.sha256(data).hexdigest() == expected, f'Unexpected 1.036 {extension} file'
+            ttf.with_suffix(extension).write_bytes(data)
+        balance.verify_derivatives(ttf=ttf)
+        balance.verify_font_scope(ttf=ttf, woff2=ttf.with_suffix('.woff2'))
+
+
+def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--skip-rebuild',action='store_true')
-    args=parser.parse_args()
+    parser.add_argument('--case', choices=CASES, help='Historical 1.036 check without rebuilding')
+    args=parser.parse_args(argv)
+    if args.case:
+        verify_case(args.case)
+        return 0
     verify_sources();verify_derivatives();verify_font_scope();verify_fidelity()
     from verify_hiragana_metrics import verify_metrics
     verify_metrics()

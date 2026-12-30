@@ -3,15 +3,13 @@
 
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from _proof import run
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-CURRENT_FONT = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-japanese-optical-alignment-proof.png"
+
 SIZES = (16, 20, 24, 32, 48, 72)
 INK = "#251c36"
 MUTED = "#72677e"
@@ -55,14 +53,7 @@ def draw_glyph_cell(
     draw.text((x + width / 2, y + 218), label, font=face(font_path, 21), fill=MUTED, anchor="mm")
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--before-font", type=Path, required=True)
-    parser.add_argument("--after-font", type=Path, default=CURRENT_FONT)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    args = parser.parse_args()
-    if not args.before_font.is_file() or not args.after_font.is_file():
-        raise SystemExit("Both before/after TTF files must exist")
+def main(args) -> int:
 
     image = Image.new("RGB", (2700, 3320), PAPER)
     draw = ImageDraw.Draw(image)
@@ -117,11 +108,12 @@ def main() -> int:
         y = draw_text_row(draw, args.before_font, args.after_font, y, size, "優しい風が吹く　寄り添う二人")
 
     draw.text((45, 3275), "Review codepoints: す U+3059 / 恋 U+604B / 哀 U+54C0 / 奧 U+5967 / 優 U+512A / 寄 U+5BC4 — 奥 U+5965 verified separately with its Version 1.020 optical copy", font=face(args.after_font, 19), fill=MUTED)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
     image.save(args.output)
-    print(args.output)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run(
+        main, before="1.014", after="1.015",
+        filename="quanfangwei-japanese-optical-alignment-proof.png",
+    ))

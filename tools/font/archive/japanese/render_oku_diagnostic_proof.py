@@ -3,17 +3,15 @@
 
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
+from _proof import run
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-CURRENT_FONT = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-oku-optical-diagnostic-proof.png"
+
 REFERENCE_CENTER_Y = 354.0
 PAPER = "#fffdf9"
 INK = "#251c36"
@@ -103,27 +101,21 @@ def panel(draw: ImageDraw.ImageDraw, path: Path, data: dict[str, object], left: 
     draw.line((center_x, center_y - 22, center_x, center_y + 22), fill=CENTER, width=3)
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--before-font", type=Path, required=True)
-    parser.add_argument("--after-font", type=Path, default=CURRENT_FONT)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    args = parser.parse_args()
-    if not args.before_font.is_file() or not args.after_font.is_file():
-        raise SystemExit("Both before/after TTF files must exist")
+def main(args) -> int:
 
     image = Image.new("RGB", (3700, 1280), PAPER)
     draw = ImageDraw.Draw(image)
     draw.text((55, 35), "U+5965 奥 vs U+5967 奧 — optical metric diagnostic", font=face(args.after_font, 42), fill=INK)
     draw.text((55, 95), "Blue: advance box   Pink: ink bounds   Green: ink center   Orange: authoritative 奧 center y=354", font=face(args.after_font, 22), fill=MUTED)
-    panel(draw, args.before_font, measure(args.before_font, "奥"), 55, "Before 奥 — origin/main 1.018")
+    panel(draw, args.before_font, measure(args.before_font, "奥"), 55, "Before 奥 — Version 1.018")
     panel(draw, args.after_font, measure(args.after_font, "奧"), 1260, "Reference 奧 — authoritative target")
     panel(draw, args.after_font, measure(args.after_font, "奥"), 2465, "After 奥 — optical derived copy 1.020")
-    args.output.parent.mkdir(parents=True, exist_ok=True)
     image.save(args.output)
-    print(args.output)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run(
+        main, before="1.018", after="1.020",
+        filename="quanfangwei-oku-optical-diagnostic-proof.png",
+    ))
