@@ -7,18 +7,20 @@ http://localhost:8000/admin.html
 https://chou-chuan-chuan.github.io/pastexam_supabase_google_login/admin.html
 ```
 
-完整 Supabase、Google OAuth、schema、Storage 與 migration 說明請見 `README.md`。
+請先對照 [Supabase 安裝與升級指南](supabase/README.md)選擇適用的 SQL。Google OAuth、資料表與 Storage 設定見[網站說明](README.md)。
 
 ## 建立管理員
 
-1. 新 project 執行 `supabase/setup.sql`；舊 project 執行 `supabase/lyrics_library_migration.sql`。
+1. 新建專案或從考古題系統升級時，依[安裝步驟](supabase/README.md#新建或從考古題系統升級)執行主腳本及 [song_display_order_migration.sql](supabase/song_display_order_migration.sql)。
 2. 啟用 Google Provider，讓預定管理員登入一次。
-3. 修改 `supabase/admin_setup.sql` 中的 email（若需要），再執行該檔案。
-4. 確認最後查詢回傳帳號。
+3. 將 [admin_setup.sql](supabase/admin_setup.sql) 中的兩處電子郵件改成該帳號，再執行該檔案。
+4. 確認最後查詢回傳該帳號。
 
-非管理員完成 Google 登入後會看到明確 Access denied。這代表 authentication 成功、authorization 被 RLS 正確拒絕。
+非管理員完成 Google 登入後應看到 Access denied。驗收時也請確認一般帳號無法透過資料庫或 RPC 執行管理操作。
 
-`admin_setup.sql` 只用於建立第一位管理員。網站更新並另行執行 `supabase/admin_user_management_migration.sql` 後，既有管理員可在管理頁的「使用者管理」區查看安全的帳號欄位與投稿統計，並升級或移除其他管理員。已部署前版 RPC 的環境另需執行一次 `supabase/admin_user_management_remove_uuid_search_migration.sql`，讓 server-side 搜尋與目前介面一致。該區只透過受保護的 RPC 操作；migration 未部署時會顯示提示，不影響既有歌曲與標籤管理。
+`admin_setup.sql` 只用於建立第一位管理員。現行主腳本已包含「使用者管理」功能。既有管理員可在管理頁查看安全的帳號欄位與投稿統計，並升級或移除其他管理員。該區只透過受保護的 RPC 操作。
+
+舊站缺少管理功能時，依[既有站台指南](supabase/README.md#既有站台)補上使用者管理 RPC。若已部署舊版 RPC 且搜尋仍比對 UUID，只需更新查詢函式。管理功能尚未部署時，該區會顯示提示，不影響既有歌曲與標籤管理。
 
 ## 審核歌曲
 

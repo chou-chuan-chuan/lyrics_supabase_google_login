@@ -116,6 +116,22 @@ test("rotation normalizes to quarters and swaps page dimensions", () => {
   assert.deepEqual(rotatedPageDimensions(0, 792, 90), { width: 0, height: 0 });
 });
 
+test("browser fixtures resolve their stylesheets, frame, script and viewer module", async () => {
+  const fixtures = new URL("./fixtures/", import.meta.url);
+  for (const [file, pattern] of [
+    ["playlist-fixture.html", /href="([^"]+style\.css)"/],
+    ["pdf-viewer-fixture.html", /href="([^"]+style\.css)"/],
+    ["pdf-viewer-fixture.html", /src="([^"]+pdf-viewer-fixture\.js)"/],
+    ["pdf-viewer-responsive-fixture.html", /frame\.src\s*=\s*"([^"]+pdf-viewer-fixture\.html)"/],
+    ["pdf-viewer-fixture.js", /from "([^"]+pdf-viewer\.js)"/]
+  ]) {
+    const source = await readFile(new URL(file, fixtures), "utf8");
+    const link = source.match(pattern)?.[1];
+    assert.ok(link, `Missing reference in ${file}`);
+    await readFile(new URL(link, fixtures));
+  }
+});
+
 test("shared viewer pins matching PDF.js main and worker versions and owns lifecycle", async () => {
   const viewer = await readFile(new URL("../assets/pdf-viewer.js", import.meta.url), "utf8");
   assert.match(viewer, /PDFJS_VERSION = "4\.10\.38"/);

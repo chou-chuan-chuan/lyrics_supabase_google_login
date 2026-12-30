@@ -3,10 +3,20 @@ begin;
 -- This migration intentionally resets the existing public display positions
 -- once to establish the new language-based default. Manual ordering performed
 -- before this migration will therefore be replaced.
+-- For a deliberate reset, back up the order and change confirm_reset only
+-- in your SQL Editor copy. Normal installs use song_display_order_migration.sql.
 do $$
+declare
+  confirm_reset constant boolean := false;
 begin
   if to_regclass('public.song_display_order') is null then
     raise exception 'public.song_display_order must exist before applying this migration';
+  end if;
+
+  -- Keep concurrent edits out between the check and the reseed.
+  lock table public.song_display_order in share row exclusive mode;
+  if not confirm_reset and exists (select 1 from public.song_display_order) then
+    raise exception 'Existing song order protected. See supabase/README.md before resetting positions.';
   end if;
 end;
 $$;

@@ -41,7 +41,7 @@ https://hxzbuupsbawfeosnboie.supabase.co
 
 2026-08-02 複查時，這個主機已從 DNS `NXDOMAIN` 恢復。`/auth/v1/settings` 使用 publishable key 回覆 HTTP 200，Google Provider 已啟用。當時舊 `exams` REST endpoint 回覆 200，新 `songs` endpoint 回覆 404。
 
-部署前請確認目標專案的 schema 與 migration 狀態。若仍使用舊考古題系統，請依[升級步驟](#既有舊-project-migration)執行 `supabase/lyrics_library_migration.sql`，再以真實帳號驗收 Google 登入、PDF 上傳、審核與公開讀取的 RLS 權限。URL 與 key 必須屬於同一個專案。
+部署前請確認目標專案的 schema 與 migration 狀態。若仍使用舊考古題系統，請依[升級步驟](#既有舊-project-migration)建立歌曲資料與公開排序，再以真實帳號驗收 Google 登入、PDF 上傳、審核與公開讀取的 RLS 權限。URL 與 key 必須屬於同一個專案。
 
 瀏覽器端只可使用 `sb_publishable_...` 或 legacy anon key。不要把 Database password、`service_role`、`sb_secret_...` 或 Google Client Secret 放進 repository 或對話。
 
@@ -88,23 +88,21 @@ user-id/unique-file-name.pdf
 
 ## 新 Supabase project 安裝
 
-1. 在 SQL Editor 執行 `supabase/setup.sql`。
-2. 設定 Google Provider，並讓預定管理員先登入一次，使帳號出現在 `auth.users`。
-3. 如需更換管理員 email，先編輯 `supabase/admin_setup.sql` 最後的 email，再執行該檔案。
-4. 確認 SQL 最後查詢回傳管理員 email。
-5. 更新 `config.js` 的 Project URL 與匹配的 browser-safe publishable/anon key。
-6. 執行本機測試與真實 OAuth／上傳／審核驗收後才 merge 或部署。
-
-`setup.sql` 會建立完整 lyrics schema、indexes、functions、policies、triggers 與 `lyrics-pdfs` bucket。
+1. 在 SQL Editor 執行 [setup.sql](supabase/setup.sql)，建立歌曲資料表、權限、函式與 `lyrics-pdfs` 儲存空間。
+2. 執行 [song_display_order_migration.sql](supabase/song_display_order_migration.sql)，建立公開歌曲排序表、核准時的排序觸發器與管理員調序功能。重跑會保留已有的位置。
+3. 更新 `config.js` 的專案網址與對應的 publishable 或 anon key，設定 Google 登入，讓預定管理員登入一次。
+4. 將 [admin_setup.sql](supabase/admin_setup.sql) 的兩處電子郵件改成該帳號，執行後確認最後的查詢回傳正確帳號。
+5. 合併或部署前完成本機測試與真實 OAuth、上傳、審核及排序驗收。
 
 ## 既有舊 project migration
 
-在已經有 `public.exams` 與 `past-exams` bucket 的 project，執行：
+如果專案仍在使用 `public.exams` 與 `past-exams`，請依序執行下列步驟。
 
-1. `supabase/lyrics_library_migration.sql`
-2. `supabase/admin_setup.sql`
+1. 執行 [lyrics_library_migration.sql](supabase/lyrics_library_migration.sql)。這會新增歌曲系統並保留舊資料表及儲存空間，舊 PDF 留在原處。
+2. 執行 [song_display_order_migration.sql](supabase/song_display_order_migration.sql)，補齊公開歌曲排序功能。
+3. 依[新建步驟](#新-supabase-project-安裝)設定登入、確認第一位管理員並驗收。
 
-Migration 是可重複執行且自包含的版本，會在舊 schema 旁新增 lyrics schema。它不會 drop `exams`、刪除 `past-exams`，也不搬移舊 PDF。新版前端只使用 `songs` 與 `lyrics-pdfs`。
+已使用歌曲系統的站台請查看 [Supabase 安裝與升級指南](supabase/README.md)。舊版標籤政策若仍用 `st.tag_id = id`，請套用[標籤讀取修補](supabase/tag_playlist_read_policy_migration.sql)。**一般安裝和升級請跳過 `default_language_song_order_migration.sql`**，它專門用於重設人工排序。
 
 確認新版資料與備份無誤後，可日後由 project owner 在維護時段人工評估是否移除舊 table/bucket；repository 不提供自動永久刪除舊資料的 migration。
 
@@ -206,6 +204,14 @@ http://localhost:8000/
 http://localhost:8000/song.html?id=VALID_SONG_UUID
 http://localhost:8000/admin.html
 ```
+
+瀏覽器測試素材集中在 [tests/fixtures/](tests/fixtures/)。啟動上述伺服器後可直接檢查以下頁面。
+
+- [12 頁 PDF 檢視器](http://localhost:8000/tests/fixtures/pdf-viewer-fixture.html)
+- [PDF 手機版面](http://localhost:8000/tests/fixtures/pdf-viewer-responsive-fixture.html?width=390&height=844)，可調整 `width` 與 `height`。
+- [歌單版面與長標題](http://localhost:8000/tests/fixtures/playlist-fixture.html)
+
+安裝 Playwright 與 Chromium 後，可另執行 `node tests/upload-reference.browser.mjs`，以模擬後端測試上傳流程。
 
 自動化與語法檢查：
 
