@@ -372,7 +372,7 @@ Large normalization precedes all small derivation. After reviewing the normalize
 
 The former live `け` measurement used for `気／付` is frozen at its accepted Version 1.024 bounds `(276,6,740,659)`, preventing unrelated Han movement. All Han output, including `壁／堅`, and all Latin/French/German output remains identical. The global engine, metrics and web code are unchanged.
 
-如需重現 1.025 的完整建置與驗證，請在獨立工作目錄切換至 `e19227d`，再依照 [1.025 的建置說明](https://github.com/chou-chuan-chuan/pastexam_supabase_google_login/blob/e19227dbb31666e8373045a2edeb3456d00bd373/tools/font/README.md) 操作。現行工具提供[平假名字組驗證](#平假名字組驗證)，可單獨檢查手稿來源與衍生字。
+如需重現 1.025 的完整建置與驗證，請在獨立工作目錄切換至 `e19227d`，再依照 [1.025 的建置說明](https://github.com/chou-chuan-chuan/lyrics_supabase_google_login/blob/e19227dbb31666e8373045a2edeb3456d00bd373/tools/font/README.md) 操作。現行工具提供[平假名字組驗證](#平假名字組驗證)，可單獨檢查手稿來源與衍生字。
 
 The 1.025 revision was verified against immutable base `d89ee8b2b5f4c858e5dade853972194892037f93`. Exactly 84 dependent outputs changed (46 bases + 12 small + 26 voiced), with all 46 drawings independently checked against reference pixels and a byte-identical rebuild. Those source hashes, normalization records and proofs are retained. The 1.026 checks used the scale contract described above, with accepted 1.025 geometry as the shape oracle.
 
@@ -427,7 +427,7 @@ python tools/font/verify_hiragana_master_v2.py --case o
 | `ya` | や |
 | `yoon_position` | や、ゆ、よ |
 
-`--case` 會核對工作目錄內指定字組的第二版母稿資料，並從 Git 讀取固定的 [1.036 發行檔](https://github.com/chou-chuan-chuan/pastexam_supabase_google_login/tree/def988885120a7921c940073ee1bd2454ecdeb92/assets/fonts/quanfangwei-supplement) 檢查衍生字與整套字型的變更範圍。這項檢查不會重建字型。
+`--case` 會核對工作目錄內指定字組的第二版母稿資料，並從 Git 讀取固定的 [1.036 發行檔](https://github.com/chou-chuan-chuan/lyrics_supabase_google_login/tree/def988885120a7921c940073ee1bd2454ecdeb92/assets/fonts/quanfangwei-supplement) 檢查衍生字與整套字型的變更範圍。這項檢查不會重建字型。
 
 驗證目前發行版請使用 `verify_supplement_font.py`。省略 `--case` 直接執行 `verify_hiragana_master_v2.py` 會啟動舊版完整驗證，預設包含重建，請只在對應的歷史工作目錄執行。
 
