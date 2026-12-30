@@ -1,10 +1,10 @@
 {
   "font": "QuanFangweiSupplementScript-Regular.ttf",
-  "version": "Version 1.036",
-  "font_revision": 1.0359954833984375,
-  "sha256": "77f3b2578241b14901e588b5a5b8b18f2550e1d194fad9ea9a0af136da32b103",
+  "version": "Version 1.051",
+  "font_revision": 1.050994873046875,
+  "sha256": "6efe8a4fd3595cccf3ccc36166c23750df0e302aeba13337fcf4f0a2f87cd804",
   "scope": "45 independent P0/P1/P2/P3 codepoints; not an exhaustive lecture-folder audit",
-  "total_unicode_codepoints": 10382,
+  "total_unicode_codepoints": 10412,
   "expected_count": 45,
   "present_count": 45,
   "priorities": {

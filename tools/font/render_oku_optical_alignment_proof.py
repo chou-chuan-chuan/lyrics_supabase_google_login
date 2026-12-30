@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CURRENT_FONT = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/quanfangwei-oku-optical-alignment-proof.png"
+DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-oku-optical-alignment-proof.png"
 SIZES = (16, 20, 24, 32, 48, 72)
 LINES = ("奥", "奧", "奥奧", "目の奥奧に", "目の奥奧にずっと写るシルエット")
 PAPER = "#fffdf9"

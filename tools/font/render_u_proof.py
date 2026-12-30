@@ -19,7 +19,7 @@ if hasattr(sys.stdout, "reconfigure"):
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FONT_PATH = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
 REFERENCE_PATH = Path(__file__).resolve().parent / "references/U+3046-u-maintainer-handwritten.png"
-PROOF_PATH = Path(__file__).resolve().parent / "proofs/quanfangwei-hiragana-u-proof.png"
+PROOF_PATH = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-hiragana-u-proof.png"
 BASELINE_GIT_PATH = "origin/main:assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
 PAPER = "#fffdf9"
 INK = "#17131a"

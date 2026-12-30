@@ -13,7 +13,7 @@ from fontTools.ttLib import TTFont
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CURRENT_FONT = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/quanfangwei-oku-optical-diagnostic-proof.png"
+DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-oku-optical-diagnostic-proof.png"
 REFERENCE_CENTER_Y = 354.0
 PAPER = "#fffdf9"
 INK = "#251c36"

@@ -18,7 +18,6 @@ FONT_PATH = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSuppleme
 PROOF_DIR = TOOLS_DIR / "proofs"
 OPTICAL_PROOF_PATH = PROOF_DIR / "quanfangwei-optical-proof.png"
 NATURAL_PROOF_PATH = PROOF_DIR / "quanfangwei-natural-proof.png"
-LEGACY_PROOF_PATH = PROOF_DIR / "quanfangwei-supplement-proof.png"
 ANALYSIS_PROOF_PATH = PROOF_DIR / "quanfangwei-glyph-analysis.png"
 ANALYSIS_JSON_PATH = PROOF_DIR / "quanfangwei-glyph-analysis.json"
 CEDILLA_PROOF_PATH = PROOF_DIR / "quanfangwei-cedilla-proof.png"
@@ -305,7 +304,6 @@ def render_natural() -> None:
             text_y += line_step
         y += block_height
     image.save(NATURAL_PROOF_PATH, "PNG", optimize=True)
-    image.save(LEGACY_PROOF_PATH, "PNG", optimize=True)
 
 
 def render_cedilla(derived: TTFont) -> None:
@@ -707,7 +705,6 @@ def main() -> int:
         ANALYSIS_JSON_PATH,
         OPTICAL_PROOF_PATH,
         NATURAL_PROOF_PATH,
-        LEGACY_PROOF_PATH,
         CEDILLA_PROOF_PATH,
         CEDILLA_PROOF_TEXT_PATH,
         GERMAN_PROOF_PATH,
