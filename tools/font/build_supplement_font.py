@@ -686,25 +686,25 @@ def main() -> int:
         build_quantum_symbols(font)
         from math_refinement import refine_math
         refine_math(font)
-        from katakana_junction_refinement import refine_katakana_junctions
-        from handakuten_spacing import refine_handakuten_spacing
+        from glyphs.katakana_junction_refinement import refine_katakana_junctions
+        from glyphs.handakuten_spacing import refine_handakuten_spacing
         refine_katakana_junctions(font)
         refine_handakuten_spacing(font)
-        from german_ipa import build_german_ipa
+        from glyphs.german_ipa import build_german_ipa
         build_german_ipa(font)
-        from umlaut_clearance import refine_umlaut_clearance
+        from glyphs.umlaut_clearance import refine_umlaut_clearance
         refine_umlaut_clearance(font)
-        from german_quotes import refine_german_quotes
+        from glyphs.german_quotes import refine_german_quotes
         refine_german_quotes(font)
         # Append the new 1.044 glyph after every existing derived glyph so all
         # 1.043 glyph IDs remain stable.
         build_exclamdown(font)
-        from han_you_refinement import refine_han_you
+        from glyphs.han_you_refinement import refine_han_you
         refine_han_you(font)
         refine_fullwidth_square_brackets(font)
-        from build_simulator_symbols import build_simulator_symbols
+        from glyphs.build_simulator_symbols import build_simulator_symbols
         build_simulator_symbols(font)
-        from french_ipa import build_french_ipa
+        from glyphs.french_ipa import build_french_ipa
         build_french_ipa(font)
         build_gao_floret(font)
         set_name_records(font)

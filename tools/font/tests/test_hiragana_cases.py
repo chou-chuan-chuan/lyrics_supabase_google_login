@@ -10,8 +10,8 @@ from unittest.mock import ANY, Mock, call, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import verify_hiragana_master_v2 as master
-import verify_hiragana_metrics as metrics
-import verify_kana_kanji_scale_balance as balance
+import checks.japanese.verify_hiragana_metrics as metrics
+import checks.japanese.verify_kana_kanji_scale_balance as balance
 
 
 class HiraganaCases(unittest.TestCase):

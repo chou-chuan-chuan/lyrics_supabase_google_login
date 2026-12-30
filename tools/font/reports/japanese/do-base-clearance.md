@@ -33,7 +33,7 @@ The focused verifier pins merged Version 1.029 main `b2e1d1613eedfa432cdd4580e81
 
 - [Focused 20/32/64/192 px proof](../../proofs/quanfangwei-do-base-clearance.png)
 - [Machine-readable measurements](do-base-clearance.json)
-- [Focused verifier](../../verify_do_base_clearance.py)
+- [Focused verifier](../../checks/japanese/verify_do_base_clearance.py)
 
 No external font outline, CSS/JavaScript workaround, SQL/migration, or production database operation is involved.
 

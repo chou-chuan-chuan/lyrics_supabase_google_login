@@ -376,7 +376,7 @@ def verify() -> list[str]:
                 f"WOFF2 Japanese metrics differ for {glyph_name}")
         require(bounds(ttf, glyph_name) == bounds(woff2, glyph_name), f"WOFF2 Japanese bounds differ for {glyph_name}")
 
-    from verify_kana_bottom_alignment import verify_metrics as verify_bottom_metrics
+    from checks.japanese.verify_kana_bottom_alignment import verify_metrics as verify_bottom_metrics
     verify_bottom_metrics()
 
     def median_optical_center(characters: str) -> float:
@@ -665,7 +665,7 @@ def verify() -> list[str]:
     require(ttf_order == woff2.getGlyphOrder(), "WOFF2 glyph order differs from TTF")
 
     source_lookups = source["GPOS"].table.LookupList.Lookup
-    from verify_umlaut_clearance import original_umlaut_layout
+    from checks.ipa_latin.verify_umlaut_clearance import original_umlaut_layout
     restored = original_umlaut_layout(ttf)
     derived_lookups = restored["GPOS"].table.LookupList.Lookup
     require(len(derived_lookups) == len(source_lookups) + 5, "Derived GPOS should append exactly five lookups (cedilla, Japanese marks, scoped operator hats, basic IPA marks and French nasal marks)")
