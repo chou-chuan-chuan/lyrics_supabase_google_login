@@ -1,6 +1,8 @@
 # 荃方位補寫體建置工具
 
-[字型版本沿革](HISTORY.md) · [校樣索引與歷史存檔](proofs/README.md) · [驗證報告](reports/README.md) · [建置環境與命令](#環境與命令) · [授權](../../assets/fonts/quanfangwei-supplement/OFL.txt)
+[建置環境與命令](#環境與命令) · [平假名字組驗證](#平假名字組驗證) · [日文歷史工具](archive/japanese/README.md) · [字型版本沿革](HISTORY.md) · [校樣索引](proofs/README.md) · [驗證報告](reports/README.md) · [授權](../../assets/fonts/quanfangwei-supplement/OFL.txt)
+
+要驗證目前的字型，請使用下方的[建置命令](#環境與命令)及[專案 CI](../../.github/workflows/font-qa.yml)。各版本章節保留當時的流程。重現舊版時，請在獨立工作目錄使用該版本的程式與字型，以免覆寫現有檔案。
 
 ## Shared quantum-note layout
 
@@ -345,18 +347,7 @@ Large normalization precedes all small derivation. After reviewing the normalize
 
 The former live `け` measurement used for `気／付` is frozen at its accepted Version 1.024 bounds `(276,6,740,659)`, preventing unrelated Han movement. All Han output, including `壁／堅`, and all Latin/French/German output remains identical. The global engine, metrics and web code are unchanged.
 
-```sh
-python tools/font/build_supplement_font.py
-python tools/font/render_hiragana_master_v2_proofs.py
-python tools/font/render_hiragana_metrics_proof.py
-python tools/font/verify_hiragana_metrics.py
-python tools/font/verify_supplement_font.py
-python tools/font/verify_hiragana_master_v2.py
-python tools/font/verify_handwritten_hiragana_svg.py
-python tools/font/verify_yoon_position.py
-python tools/font/verify_japanese_weight.py
-python tools/font/verify_japanese_optical_alignment.py
-```
+如需重現 1.025 的完整建置與驗證，請在獨立工作目錄切換至 `e19227d`，再依照 [1.025 的建置說明](https://github.com/chou-chuan-chuan/pastexam_supabase_google_login/blob/e19227dbb31666e8373045a2edeb3456d00bd373/tools/font/README.md) 操作。現行工具提供[平假名字組驗證](#平假名字組驗證)，可單獨檢查手稿來源與衍生字。
 
 The 1.025 revision was verified against immutable base `d89ee8b2b5f4c858e5dade853972194892037f93`: exactly 84 dependent outputs changed (46 bases + 12 small + 26 voiced), with all 46 drawings independently checked against reference pixels and a byte-identical rebuild. Those source hashes, normalization records and proofs are retained. Current verifier entry points use the 1.026 scale contract described above, with accepted 1.025 geometry as the shape oracle.
 
@@ -393,33 +384,45 @@ python analysis/audit_font_coverage.py
 python analysis/test_font_coverage.py
 ```
 
+### 平假名字組驗證
+
+七組檢查已整合到 [verify_hiragana_master_v2.py](verify_hiragana_master_v2.py)。在專案根目錄執行以下指令即可檢查 `お`。
+
+```sh
+python tools/font/verify_hiragana_master_v2.py --case o
+```
+
+| `--case` | 手稿字組 |
+| --- | --- |
+| `ke_u_optical` | け、う、こ、わ |
+| `maintainer_batch` | あ、い、さ、き、と、り |
+| `o` | お |
+| `su` | す |
+| `u` | う |
+| `ya` | や |
+| `yoon_position` | や、ゆ、よ |
+
+`--case` 會核對工作目錄內指定字組的第二版母稿資料，並從 Git 讀取固定的 [1.036 發行檔](https://github.com/chou-chuan-chuan/pastexam_supabase_google_login/tree/def988885120a7921c940073ee1bd2454ecdeb92/assets/fonts/quanfangwei-supplement) 檢查衍生字與整套字型的變更範圍。這項檢查不會重建字型。
+
+驗證目前發行版請使用 `verify_supplement_font.py`。省略 `--case` 直接執行 `verify_hiragana_master_v2.py` 會啟動舊版完整驗證，預設包含重建，請只在對應的歷史工作目錄執行。
+
 ### 個別校樣與歷史檢查
 
-以下命令可按需要選用。產圖程式會覆寫對應的校樣。重現舊版時，請先在獨立工作目錄準備該版的字型和對照基準。參閱[校樣索引](proofs/README.md)。
+初期假名母稿工具及 17 支日文校樣程式已移至 [archive/japanese/](archive/japanese/README.md)。歷史對照取自固定的 Git 版本，需要完整提交紀錄。這批工具預設將結果寫入系統暫存目錄，保留[已存檔的校樣](proofs/README.md)。
 
-```powershell
+以下工具仍在 `tools/font/`，按需要單獨執行。產圖與稽核程式會寫入專案內的校樣或報告，若要保留原檔，請在獨立工作目錄操作。
+
+```sh
 python tools/font/render_proof.py
 python tools/font/render_oe_proof.py
-python tools/font/render_ki_proof.py
-python tools/font/render_ya_proof.py
-python tools/font/render_yoon_position_proofs.py
-python tools/font/verify_yoon_position.py
-python tools/font/render_o_proof.py
-python tools/font/verify_hiragana_o.py
-python tools/font/render_handwriting_fidelity_proof.py
-python tools/font/verify_handwriting_fidelity.py
-python tools/font/render_su_proof.py
-python tools/font/verify_hiragana_su.py
-python tools/font/render_cjk_vertical_alignment_proof.py
-python tools/font/verify_cjk_vertical_alignment.py
 python tools/font/analyze_glyphs.py
 python tools/font/audit_japanese_coverage.py
-python tools/font/audit_japanese_kanji.py [optional TXT/LRC/JSON paths]
+python tools/font/audit_japanese_kanji.py
 python tools/font/audit_japanese_weight.py
-python tools/font/verify_japanese_weight.py
 python tools/font/analyze_oku_optical_alignment.py
-python tools/font/verify_oku_optical_alignment.py
 ```
+
+`audit_japanese_kanji.py` 可另帶本機 TXT、LRC 或 JSON 路徑。重現歷史驗證時，請依該版本選用 `verify_cjk_vertical_alignment.py`、`verify_japanese_weight.py`、`verify_oku_optical_alignment.py` 或 `verify_handwriting_fidelity.py`。
 
 建置腳本會先輸出每個參考字元、Unicode code point、Unicode name 與預期 glyph name，並驗證兩張 reference PNG 可開啟。來源 TTF 的 SHA-256 也會被核對；不符合已審核的官方檔案時建置會失敗。所有暫存輸出先寫入衍生目錄，完成後才替換正式檔案，不會修改原始 TTF。
 
@@ -442,19 +445,8 @@ python tools/font/verify_oku_optical_alignment.py
 - `render_exclamdown.py`／`exclamdown-proof.html`：產生 `¡` 的靜態與瀏覽器校樣。
 - `render_proof.py`：以輸出 TTF 產生 glyph analysis、16／24／32／48／72 px 輔助線 proof 與自然文字 proof。
 - `render_oe_proof.py`：確認 U+0152／U+0153 cmap 後，以目前輸出 TTF 產生 `Œ`／`œ`、法文單字、production phrase，以及 `O E`／`OE`／`Œ` 和 `o e`／`oe`／`œ` 多尺寸 proof。
-- `render_ki_proof.py`：將 `origin/main` 舊版與 Version 1.021 新版 `き`／`ぎ` 並列，並輸出 24／32／48／72 px 的 `きき`、`ぎき`、`ぎん`、`きれい`、`好き`、`大きい`。
-- `render_ya_proof.py`：並列維護者 raster reference、`origin/main` 舊版 `や` 與 Version 1.022 新版 `や`／`ゃ`，並驗收常見 yōon 與自然文字組合。
-- `render_yoon_position_proofs.py`：產生 Version 1.023 平假名／片假名 YA・YU・YO 完整 proof grid、六字 960-unit cell diagnostic 與 origin/main before/after proof。
-- `verify_yoon_position.py`：驗證 `ゃゅょャュョ` 只作 scoped translation、advance 不變、大字 source 與非 yōon 小假名不變，以及 TTF／WOFF2 一致。
-- `render_o_proof.py`：並列 maintainer reference、origin/main 1.023 舊 `お`、Version 1.024 repaired `お／ぉ`、個別 cell、普通小母音對與自然文字。
-- `verify_hiragana_o.py`：驗證 `お` 三筆 `[6,29,4]` photo-coordinate topology、`ぉ` 普通 0.72-scale derivation、無 yōon offset、控制字不變，以及 TTF／WOFF2 一致。
-- `render_su_proof.py`：並列 origin/main 1.023 與 Version 1.024 `す／ず`，並顯示平假名字重 row 與自然文字。
-- `verify_hiragana_su.py`：驗證 `す` 只作局部 pressure repair、兩筆 center-line／optical placement 不變、`ず` 繼承新版 base 且 dakuten transform 不變。
-- `render_u_proof.py`：並列 maintainer reference、origin/main 舊 `う` 與 Version 1.024 `う／ぅ／ゔ`，並顯示 glyph cells、自然文字與 voiced-vowel sequences。
-- `verify_hiragana_u.py`：驗證 `う` 權威兩筆 source、`ぅ` 一般 0.72-scale 衍生、無 yōon offset、`ゔ` bounds-derived dakuten placement、控制字不變與 TTF／WOFF2 一致。
-- `render_hiragana_maintainer_batch_proof.py`：並列兩張新 reference sheets、origin/main 舊字與新版 `あ／い／さ／き／と／り`，並顯示衍生字、yōon 組合、五十音 family rows 與自然文字。
-- `verify_hiragana_maintainer_batch.py`：驗證六個新 source topology／bounds、identity transforms、`ぁ／ぃ` 普通小假名、`ざ／ぎ／ど` composite、`き／り` yōon composition、非 target source 不變及 TTF／WOFF2 parity。
-- `render_cjk_vertical_alignment_proof.py`：產生 `壁／堅` 個別 glyph box 與日文／中文完整行文字 before/after proof。
+- [日文歷史工具與舊指令對照](archive/japanese/README.md)收錄早期母稿、單字、拗音、筆畫和漢字對齊校樣。`render_japanese_weight_proof.py` 仍在本層，其他量測和校樣程式會匯入它的共用文字。
+- [verify_hiragana_master_v2.py](verify_hiragana_master_v2.py) 可用 [`--case`](#平假名字組驗證) 選擇要查的手稿字組。
 - `verify_cjk_vertical_alignment.py`：驗證 `壁／堅` 只作 `dy +97／+55` source-identical translation，advance、x 位置、topology、全域 line metrics 與 control Han 不變，TTF／WOFF2 一致且無 clipping。
 - `analyze_glyphs.py`：列出 TTF／WOFF2 指定 cmap、advance、bounds、components、glyph count 與 cedilla anchors。
 - `browser-proof.html`：本機瀏覽器 Rendered Fonts 驗收頁。
@@ -489,8 +481,8 @@ Known limitations：Phase 1 不保證所有 Jōyō Kanji 日本字形變體、ve
 - `壁`／`堅`：Version 1.023 將官方來源輪廓以 identity scale 複製到獨立 `.qfwJaOptical` glyph，只套用 `dy +45／+35`。兩字的 source drawing、topology、x placement、advance 不變；沒有 global CJK baseline／line metrics 或 CSS／JS 位移。
 - Version 1.024 repair：`お／あ／い／う／さ／き／と／り` 依原照片座標手工採樣 pen paths，單一等比例縮放入字格，八字 optical transforms 均為 identity（取消 `う` 舊軸向拉伸）；筆壓與收筆交由既有 renderer。`す` 保留兩筆來源及局部 taper 修正；新版 `き` supersede 1.021；`ぁ／ぃ／ぅ／ぉ` 保持普通小假名路徑，`ざ／ぎ／ど／ず／ゔ` 繼承 base。`壁／堅` dy +97／+55、bottom 同為 -15；沒有全域 weight／baseline 修改。
 - `kana_sources/maintainer_photo_sources.py`：八字原照片座標、獨立 glyph crops、單一等比 normalization 與輕度筆壓。正式 build 不讀取 raster pixel data。
-- `render_handwriting_fidelity_proof.py`：原圖／immutable previous PR／實際新 TTF／紅藍疊圖，沒有 x/y 分開拉伸；另輸出 ink-overlap metrics JSON（診斷數值，不是主觀相似度）。
-- `verify_handwriting_fidelity.py`：以真實 reference pixels 驗證輪廓貼合，逐一比對整份 font，限定八個 base 加八個衍生 glyph 可變；其他字形、yōon、`す／ず`、`壁／堅` 與 global metrics 必須相同。
+- [手稿疊圖程式](archive/japanese/render_handwriting_fidelity_proof.py) 以原始照片和兩版字形產生對照圖及墨跡重疊量測 JSON，保留原始長寬比。
+- [verify_handwriting_fidelity.py](verify_handwriting_fidelity.py) 使用第二版母稿的來源、字形保留與整套字型差異檢查。要查看早期八個字與照片的逐字疊圖，請參閱[手稿校樣](proofs/archive/quanfangwei-handwriting-fidelity-proof.png)。
 - `OE`：U+0152 LATIN CAPITAL LIGATURE OE，Version 1.021 新增。只組合官方來源中未修改的大寫 `O`／`E` identity components，保持原生 cap-height、stroke weight 與 baseline；`E` 依實測 `O` ink width 的 10% 向左 tuck，並以 final ink xMax 加來源 `E` right side bearing 決定 advance。
 - `oe`：U+0153 LATIN SMALL LIGATURE OE，同版新增。只組合未修改的小寫 `o`／`e` identity components，以相同 bounds-derived 規則形成緊湊連字。`Œ`／`œ` 都是衍生版的法文補寫字元，不是原始辰宇落雁體既有字形；未載入或複製外部 outline，也未用 CSS／JavaScript 改寫 `Œuvre` 或 `cœur`。
 - `questiondown`：第一版是將原字型 `question` 機械式旋轉 180°。本次仍以該輪廓為唯一來源，但旋轉後平移 +3 x／-12 y font units，並將圓點再下移 8 units；這讓上端落在 cap height 內、底部接近其他句首符號，並把點與主筆間距由機械鏡射調成 60 units。原始 `question` 未修改，advance width 仍為 312。
@@ -516,11 +508,11 @@ Known limitations：Phase 1 不保證所有 Jōyō Kanji 日本字形變體、ve
 - `proofs/quanfangwei-german-proof.png` 與 `.txt`（16／20／24／32／48／72／120 px Umlaut 及真實德文）
 - `proofs/quanfangwei-sharp-s-proof.png`（144 px ß／ẞ、baseline、x-height、cap-height、ascender、descender 與 advance box）
 - `proofs/quanfangwei-oe-proof.png`（18／28／44／72／120 px 的 `Œ`／`œ`、法文單字、baseline、大小寫 spacing 比較與 production phrase）
-- `proofs/archive/quanfangwei-ki-proof.png`（維護者 raster reference、origin/main 舊版、Version 1.021 新版與 `き`／`ぎ` 多尺寸混排）
-- `proofs/archive/quanfangwei-hiragana-ya-redesign-proof.png`（維護者 raster reference、origin/main 舊版、Version 1.022 `や`／`ゃ`、yōon 與自然文字混排）
+- `proofs/archive/quanfangwei-ki-proof.png`（手稿、1.020 與 1.021 的 `き`／`ぎ` 多尺寸混排）
+- `proofs/archive/quanfangwei-hiragana-ya-redesign-proof.png`（手稿、1.021 與 1.022 的 `や`／`ゃ`、拗音與自然文字混排）
 - `proofs/archive/quanfangwei-yoon-position-proof.png`（平假名／片假名完整 K、SH、CH、N、H、M、R、G、J、B、P 網格）
 - `proofs/archive/quanfangwei-yoon-cell-diagnostic.png`（六字 advance origin、cell edge、baseline、ink bounds 與 sidebearing）
-- `proofs/archive/quanfangwei-yoon-before-after-proof.png`（origin/main 1.022 與 Version 1.023 左下位移對照）
+- `proofs/archive/quanfangwei-yoon-before-after-proof.png`（1.022 與 1.023 左下位移對照）
 - `proofs/archive/quanfangwei-hiragana-o-proof.png`（maintainer reference、OLD/NEW `お`、derived `ぉ`、glyph cell、小母音對與自然文字）
 - `proofs/archive/quanfangwei-hiragana-su-proof.png`（OLD/NEW `す／ず`、Hiragana family weight 與自然文字）
 - `proofs/archive/quanfangwei-cjk-vertical-alignment-proof.png`（`壁／堅` bounds/optical-center diagnostics 與日文／中文行文字 before/after）
@@ -547,7 +539,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - 來源稿沒有 `わ／を／ん`；這三字與片假名仍沿用既有 project-local center-line 設計。
 - `ぁぃぅぇぉゃゅょっゕゖ` 由對應 SVG 基底作確定性縮放；濁音／半濁音繼續共用 base 與 mark components。
 - 來源、SVG hash、轉換參數與逐字 cell mapping 記錄於 `references/user-hiragana-template-manifest.json`。
-- 驗收指令：`python tools/font/verify_handwritten_hiragana_svg.py` 與 `python tools/font/render_handwritten_hiragana_proof.py`。
+- SVG 驗證使用 `verify_handwritten_hiragana_svg.py`。後續手寫稿的校樣請參閱[歷史平假名校樣程式](archive/japanese/render_handwritten_hiragana_proof.py)。
 
 
 ### Refined user-handwriting Hiragana（Version 1.011）
@@ -605,7 +597,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - `わ` U+308F is the explicit Version 1.016 user-reference topology rewrite: two project-local center-line strokes rendered by the existing variable-width engine. `ゎ` derives at the existing 0.72 scale, then receives an additional `+14 x / -14 y` right/down optical shift.
 - The other 45 Hiragana source topologies and all unlisted transforms remain unchanged. Small kana continue deriving from the normalized large forms.
 - Proof: `proofs/archive/quanfangwei-ke-u-optical-proof.png` at 16／20／24／32／48／72 px.
-- Verification: `python tools/font/verify_hiragana_ke_u_optical.py`.
+- 這組手稿的現行檢查指令為 `python tools/font/verify_hiragana_master_v2.py --case ke_u_optical`。要重現 1.016 的字形，請使用[日文歷史工具](archive/japanese/README.md)。
 
 ### Version 1.017 Japanese stroke-weight harmonization
 

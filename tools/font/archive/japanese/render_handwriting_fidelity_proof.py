@@ -4,37 +4,27 @@
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 from io import BytesIO
-from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy.ndimage import distance_transform_edt
 
+from _proof import FONTS, TOOLS_DIR, run
+
+sys.path.insert(0, str(TOOLS_DIR))
 from kana_sources.maintainer_photo_sources import PHOTO_SOURCES
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 
-ROOT = Path(__file__).resolve().parents[2]
-FONT = ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-REFERENCES = ROOT / "tools/font/references"
-PROOFS = ROOT / "tools/font/proofs" / "archive"
-# Immutable PR state rejected by the maintainer, not a moving origin/main.
-BEFORE_REVISION = "a2a57059a4c1d9b9d8cbd15c5b6fe5003e58e1f8"
+REFERENCES = TOOLS_DIR / "references"
+BEFORE = "1.024-pr"
 
 
-def before_font():
-    return subprocess.check_output([
-        "git", "-c", f"safe.directory={ROOT.as_posix()}", "show",
-        f"{BEFORE_REVISION}:assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf",
-    ], cwd=ROOT)
-
-
-def masks(character, old_bytes):
+def masks(character, old_bytes, font_path):
     source = PHOTO_SOURCES[character]
     zoom = 4
     crop = source.crop
@@ -46,7 +36,7 @@ def masks(character, old_bytes):
     font_size = round(1024 * zoom / source.scale)
     factor = font_size / 1024
     ImageDraw.Draw(current).text((-x * factor, (y - 145) * factor), character,
-        font=ImageFont.truetype(str(FONT), font_size), fill=255, anchor="ls")
+        font=ImageFont.truetype(str(font_path), font_size), fill=255, anchor="ls")
 
     # Previous shape is fitted with ONE uniform scale, never stretched to match.
     old_font = ImageFont.truetype(BytesIO(old_bytes), 1024)
@@ -74,21 +64,20 @@ def measurements(reference, candidate):
     return {"ink_iou": round(overlap, 4), "mean_ink_distance_photo_px": round(distance, 4)}
 
 
-def main():
-    PROOFS.mkdir(parents=True, exist_ok=True)
-    old_bytes = before_font()
+def main(args):
+    old_bytes = args.before_font.read_bytes()
     image = Image.new("RGB", (1600, 2570), "#fffdf9")
     draw = ImageDraw.Draw(image)
     label = ImageFont.load_default(size=24)
     small = ImageFont.load_default(size=19)
-    kana = ImageFont.truetype(str(FONT), 32)
+    kana = ImageFont.truetype(str(args.after_font), 32)
     draw.text((30, 22), "Handwriting fidelity: original photo / previous PR / revised font / overlay", font=label, fill="#23202a")
     draw.text((30, 60), "Uniform scale only. Red = reference, blue = font, dark = overlap. Ink overlap is not a perceived-similarity score.", font=small, fill="#635966")
     for i, text in enumerate(("YOUR PHOTO", "PREVIOUS PR", "REVISED TTF", "PHOTO + TTF")):
         draw.text((35 + i * 395, 105), text, font=label, fill="#635966")
-    report = {"before_revision": BEFORE_REVISION, "glyphs": {}}
+    report = {"before_revision": FONTS[BEFORE][0], "glyphs": {}}
     for row, character in enumerate("おあいうさきとり"):
-        reference, previous, current = masks(character, old_bytes)
+        reference, previous, current = masks(character, old_bytes, args.after_font)
         old_score, new_score = measurements(reference, previous), measurements(reference, current)
         ref = np.asarray(reference, dtype=float) / 255
         ink = np.asarray(current, dtype=float) / 255
@@ -108,8 +97,8 @@ def main():
         draw.line((30, y + 290, 1570, y + 290), fill="#ddd5df")
         report["glyphs"][character] = {"previous": old_score, "revised": new_score,
             "reference": source_path(character), "uniform_scale": PHOTO_SOURCES[character].scale}
-    image.save(PROOFS / "quanfangwei-handwriting-fidelity-proof.png")
-    (PROOFS / "quanfangwei-handwriting-fidelity-metrics.json").write_text(
+    image.save(args.output_dir / "quanfangwei-handwriting-fidelity-proof.png")
+    (args.output_dir / "quanfangwei-handwriting-fidelity-metrics.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
@@ -119,4 +108,4 @@ def source_path(character):
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run(main, before=BEFORE, after="1.024"))

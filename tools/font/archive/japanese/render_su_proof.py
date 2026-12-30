@@ -3,19 +3,13 @@
 
 from __future__ import annotations
 
-import subprocess
-from io import BytesIO
-from pathlib import Path
-
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
+from _proof import run
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-FONT_PATH = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-PROOF_PATH = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-hiragana-su-proof.png"
-BASELINE_GIT_PATH = "origin/main:assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
+
 PAPER = "#fffdf9"
 INK = "#17131a"
 MUTED = "#716477"
@@ -36,12 +30,10 @@ def bounds(font: TTFont, character: str) -> tuple[int, int, int, int]:
     return tuple(round(value) for value in pen.bounds)
 
 
-def main() -> int:
-    before_bytes = subprocess.check_output(
-        ["git", "-c", f"safe.directory={REPO_ROOT.as_posix()}", "show", BASELINE_GIT_PATH], cwd=REPO_ROOT)
-    before = face(BytesIO(before_bytes), 245)
-    after = face(str(FONT_PATH), 245)
-    ttf = TTFont(FONT_PATH, recalcTimestamp=False)
+def main(args) -> int:
+    before = face(str(args.before_font), 245)
+    after = face(str(args.after_font), 245)
+    ttf = TTFont(args.after_font, recalcTimestamp=False)
     try:
         su_bounds, zu_bounds = bounds(ttf, "す"), bounds(ttf, "ず")
     finally:
@@ -49,16 +41,16 @@ def main() -> int:
 
     image = Image.new("RGB", (1900, 1660), PAPER)
     draw = ImageDraw.Draw(image)
-    title = face(str(FONT_PATH), 42)
-    label = face(str(FONT_PATH), 25)
-    sample = face(str(FONT_PATH), 76)
+    title = face(str(args.after_font), 42)
+    label = face(str(args.after_font), 25)
+    sample = face(str(args.after_font), 76)
     draw.text((50, 38), "QuanFangwei 1.024 — scoped す stroke-pressure repair / derived ず", font=title, fill=ACCENT)
     draw.text((50, 95), f"す bounds={su_bounds}, ず bounds={zu_bounds}; topology and optical placement retained", font=label, fill=MUTED)
 
     panels = ((50, 150, 920, 620), (980, 150, 1850, 620))
     for panel in panels:
         draw.rounded_rectangle(panel, radius=18, outline=GRID, width=2, fill="white")
-    draw.text((90, 190), "OLD — origin/main 1.023", font=label, fill=MUTED)
+    draw.text((90, 190), "OLD — Version 1.023", font=label, fill=MUTED)
     draw.line((100, 535, 870, 535), fill=GRID, width=2)
     draw.text((220, 535), "す ず", font=before, fill=INK, anchor="ls")
     draw.text((1020, 190), "NEW 1.024 — harmonized pressure", font=label, fill=ACCENT)
@@ -67,7 +59,7 @@ def main() -> int:
 
     draw.text((55, 690), "HIRAGANA FAMILY WEIGHT", font=label, fill=ACCENT)
     draw.line((55, 830, 1845, 830), fill=GRID, width=1)
-    draw.text((130, 830), "あ  お  き  す  ず  や  え  か", font=face(str(FONT_PATH), 105), fill=INK, anchor="ls")
+    draw.text((130, 830), "あ  お  き  す  ず  や  え  か", font=face(str(args.after_font), 105), fill=INK, anchor="ls")
 
     rows = (
         ("isolated", "す   ず"),
@@ -81,12 +73,13 @@ def main() -> int:
         draw.text((330, y + 70), text, font=sample, fill=INK, anchor="ls")
         y += 190
 
-    PROOF_PATH.parent.mkdir(parents=True, exist_ok=True)
-    image.save(PROOF_PATH)
-    print(f"Wrote {PROOF_PATH.relative_to(REPO_ROOT)}")
+    image.save(args.output)
     print(f"す bounds={su_bounds}, ず bounds={zu_bounds}, advances=960")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run(
+        main, before="1.023", after="1.024",
+        filename="quanfangwei-hiragana-su-proof.png",
+    ))

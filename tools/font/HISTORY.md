@@ -195,8 +195,8 @@ U+61D0 `懐` 結合辰宇落雁體原生 `懷` 的上／左結構與原生 `衣`
 - `ゃゅょ`／`ャュョ` 保留原有 0.72 scale 與筆畫 topology，只在 scale 後套用六字專用 translation，將 ink 移向各自 960-unit cell 的左下光學位置。
 - `やゆよ`／`ヤユヨ` 的來源輪廓不變；非 yōon 小假名 `ぁぃぅぇぉっゎゕゖ／ァィゥェォッヮヵヶ` 的大小、位置、metrics 與 outline 不變。
 - 這是字型輪廓在自身 glyph cell 內的定位，不是 ligature、negative advance、pair-specific kerning 或 CSS／JavaScript workaround；未使用外部日文字型 outline。
-- Proof：[quanfangwei-yoon-position-proof.png](proofs/archive/quanfangwei-yoon-position-proof.png)、[quanfangwei-yoon-cell-diagnostic.png](proofs/archive/quanfangwei-yoon-cell-diagnostic.png)、[quanfangwei-yoon-before-after-proof.png](proofs/archive/quanfangwei-yoon-before-after-proof.png)；verifier：`python tools/font/verify_yoon_position.py`。
-- 同版另有獨立授權的 `お` source-topology revision：維護者手寫 reference 取代舊 8-branch source，`ぉ` 由新 source 以普通小假名路徑重建，不進入 `YOON_SMALL_KANA_OFFSETS`。Proof：[quanfangwei-hiragana-o-proof.png](proofs/archive/quanfangwei-hiragana-o-proof.png)；verifier：`python tools/font/verify_hiragana_o.py`。
+- Proof：[quanfangwei-yoon-position-proof.png](proofs/archive/quanfangwei-yoon-position-proof.png)、[quanfangwei-yoon-cell-diagnostic.png](proofs/archive/quanfangwei-yoon-cell-diagnostic.png)、[quanfangwei-yoon-before-after-proof.png](proofs/archive/quanfangwei-yoon-before-after-proof.png)；[現行字組檢查](archive/japanese/README.md#平假名字組驗證)使用 `--case yoon_position`。
+- 同版另有獨立授權的 `お` source-topology revision：維護者手寫 reference 取代舊 8-branch source，`ぉ` 由新 source 以普通小假名路徑重建，不進入 `YOON_SMALL_KANA_OFFSETS`。Proof：[quanfangwei-hiragana-o-proof.png](proofs/archive/quanfangwei-hiragana-o-proof.png)；[現行字組檢查](archive/japanese/README.md#平假名字組驗證)使用 `--case o`。
 - `壁`、`堅` 另各自使用 scale 1.00、dx 0 的 source-preserving optical copy；Version 1.024 再把 dy 調至 +97／+55，只修正混合 CJK 行文字中過低的位置。source glyph 仍完整保留，未改輪廓 topology、advance、全域 baseline 或 line metrics。Proof：[quanfangwei-cjk-vertical-alignment-proof.png](proofs/archive/quanfangwei-cjk-vertical-alignment-proof.png)；verifier：`python tools/font/verify_cjk_vertical_alignment.py`。
 
 ### 1.024 — 依手稿修整假名與漢字

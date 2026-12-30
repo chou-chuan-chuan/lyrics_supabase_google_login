@@ -161,8 +161,8 @@ def verify_metrics():
             assert report['final']==measure_groups(accepted) and report['balance']==data['balance'],'Stale historical report'
 
 
-def verify_font_scope():
-    with old_font() as old,TTFont(TTF) as new,TTFont(WOFF2) as web:
+def verify_font_scope(*, ttf=TTF, woff2=WOFF2):
+    with old_font() as old,TTFont(ttf) as new,TTFont(woff2) as web:
         from verify_kanji_odoru_optical import extend_historical_han_oracle
         extend_historical_han_oracle(old)
         assert old.getBestCmap()==historical_cmap(new)==historical_cmap(web)
@@ -203,7 +203,7 @@ def verify_font_scope():
         print(f'PASS: exactly {len(changed)} kana/related glyphs scaled, two unmapped mark variants; all other glyphs and line metrics unchanged; entire TTF/WOFF2 parity')
 
 
-def verify_derivatives():
+def verify_derivatives(*, ttf=TTF):
     for small,large in SMALL_HIRAGANA_BASES.items():
         dx,dy=SMALL_HIRAGANA_OPTICAL_SHIFTS.get(small,(0,0))
         expected=scale(KANA_STROKES[large],.72,center=(480,500),shift=(dx,-12+dy))
@@ -218,7 +218,7 @@ def verify_derivatives():
             expected = translate_strokes(expected, *SMALL_KATAKANA_VOWEL_OFFSETS[small])
         assert KANA_STROKES[small] == expected, (small, 'Katakana derivation')
     from verify_supplement_font import mark_to_base_anchors, outlines_intersect
-    with TTFont(TTF) as font:
+    with TTFont(ttf) as font:
         for c in 'ゃゅょャュョ':
             assert bounds(font,glyph_name(c))[:2]==(180,24+JAPANESE_BOTTOM_ALIGNMENT_SHIFT),(c,'lower-left placement')
         for c,strokes in ITERATION_STROKES.items():
@@ -267,8 +267,8 @@ def verify_derivatives():
                 delta = tuple(a+b for a,b in zip(delta, HANDAKUTEN_OFFSET))
             assert (p[0].x_advance+p[1].x_offset,p[1].y_offset)==delta,(c,'shaping')
             assert sum(q.x_advance for q in p)==960,c
-    hbfont=hb.Font(hb.Face(TTF.read_bytes()));hbfont.scale=(1024,1024)
-    with TTFont(TTF) as font:
+    hbfont=hb.Font(hb.Face(ttf.read_bytes()));hbfont.scale=(1024,1024)
+    with TTFont(ttf) as font:
         for pair in YOON+KATAKANA_YOON:
             buf=hb.Buffer();buf.add_str(pair);buf.guess_segment_properties();hb.shape(hbfont,buf)
             assert [font.getGlyphName(i.codepoint) for i in buf.glyph_infos]==[glyph_name(c) for c in pair],pair

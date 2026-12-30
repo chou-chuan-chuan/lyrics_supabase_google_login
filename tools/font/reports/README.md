@@ -52,4 +52,5 @@
 ## 查找舊路徑與重現結果
 
 - 舊路徑 `tools/font/reports/<檔名>` 保留原檔名，依上表加上主題目錄即可。受歷史版本逐位元比對的 [build_kana.py](../japanese/build_kana.py) 註解中，兩份舊報告都在 [japanese/](japanese/)。
+- 早期日文報告保留原始程式名稱。重跑校樣或字組驗證時，請參考[舊指令對照](../archive/japanese/README.md)。
 - 舊版報告中的 GitHub 連結固定在當時的 commit。要重現某次量測，請在該版本的獨立工作目錄執行當時的程式。驗證目前版本請依照[建置與驗證說明](../README.md)操作。

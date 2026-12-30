@@ -3,15 +3,13 @@
 
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from _proof import run
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-CURRENT_FONT = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-ke-u-optical-proof.png"
+
 SIZES = (16, 20, 24, 32, 48, 72)
 INK = "#251c36"
 MUTED = "#72677e"
@@ -68,14 +66,7 @@ def section(draw: ImageDraw.ImageDraw, before: Path, after: Path, y: int,
     return y
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--before-font", type=Path, required=True)
-    parser.add_argument("--after-font", type=Path, default=CURRENT_FONT)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    args = parser.parse_args()
-    if not args.before_font.is_file() or not args.after_font.is_file():
-        raise SystemExit("Both before/after TTF files must exist")
+def main(args) -> int:
 
     image = Image.new("RGB", (2400, 6900), PAPER)
     draw = ImageDraw.Draw(image)
@@ -118,11 +109,12 @@ def main() -> int:
     draw.text((35, 6860),
               "The native 変 outline is preserved; わ is the sole reviewed handwritten topology rewrite and ゎ derives from it.",
               font=face(args.after_font, 18), fill=MUTED)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
     image.save(args.output)
-    print(args.output)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run(
+        main, before="1.015", after="1.016",
+        filename="quanfangwei-ke-u-optical-proof.png",
+    ))

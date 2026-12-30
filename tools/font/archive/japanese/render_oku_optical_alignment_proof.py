@@ -3,15 +3,13 @@
 
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from _proof import run
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-CURRENT_FONT = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-oku-optical-alignment-proof.png"
+
 SIZES = (16, 20, 24, 32, 48, 72)
 LINES = ("奥", "奧", "奥奧", "目の奥奧に", "目の奥奧にずっと写るシルエット")
 PAPER = "#fffdf9"
@@ -25,14 +23,7 @@ def face(path: Path, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(path), size)
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--before-font", type=Path, required=True)
-    parser.add_argument("--after-font", type=Path, default=CURRENT_FONT)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    args = parser.parse_args()
-    if not args.before_font.is_file() or not args.after_font.is_file():
-        raise SystemExit("Both before/after TTF files must exist")
+def main(args) -> int:
 
     image = Image.new("RGB", (2600, 2600), PAPER)
     draw = ImageDraw.Draw(image)
@@ -43,7 +34,7 @@ def main() -> int:
         font=face(args.after_font, 22),
         fill=MUTED,
     )
-    draw.text((190, 150), "Before (origin/main 1.018)", font=face(args.after_font, 27), fill=MUTED)
+    draw.text((190, 150), "Before (Version 1.018)", font=face(args.after_font, 27), fill=MUTED)
     draw.text((1410, 150), "After (optical derived copy 1.020)", font=face(args.after_font, 27), fill=ACCENT)
     draw.line((55, 200, 2545, 200), fill=GRID, width=2)
 
@@ -64,11 +55,12 @@ def main() -> int:
         font=face(args.after_font, 20),
         fill=MUTED,
     )
-    args.output.parent.mkdir(parents=True, exist_ok=True)
     image.save(args.output)
-    print(args.output)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run(
+        main, before="1.018", after="1.020",
+        filename="quanfangwei-oku-optical-alignment-proof.png",
+    ))

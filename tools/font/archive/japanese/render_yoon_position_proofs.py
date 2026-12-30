@@ -3,22 +3,16 @@
 
 from __future__ import annotations
 
-import subprocess
-from io import BytesIO
-from pathlib import Path
-
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
+from _proof import run
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-FONT_PATH = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-PROOF_DIR = Path(__file__).resolve().parent / "proofs" / "archive"
-GRID_PATH = PROOF_DIR / "quanfangwei-yoon-position-proof.png"
-CELL_PATH = PROOF_DIR / "quanfangwei-yoon-cell-diagnostic.png"
-COMPARE_PATH = PROOF_DIR / "quanfangwei-yoon-before-after-proof.png"
-BASELINE_GIT_PATH = "origin/main:assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
+
+GRID_PATH = "quanfangwei-yoon-position-proof.png"
+CELL_PATH = "quanfangwei-yoon-cell-diagnostic.png"
+COMPARE_PATH = "quanfangwei-yoon-before-after-proof.png"
 UPM = 1024
 ADVANCE = 960
 PAPER = "#fffdf9"
@@ -48,13 +42,6 @@ def face(source, size: int):
     return ImageFont.truetype(source, size)
 
 
-def baseline_font_bytes() -> bytes:
-    return subprocess.check_output(
-        ["git", "-c", f"safe.directory={REPO_ROOT.as_posix()}", "show", BASELINE_GIT_PATH],
-        cwd=REPO_ROOT,
-    )
-
-
 def draw_pair(draw: ImageDraw.ImageDraw, xy: tuple[int, int], text: str, font, size: int) -> None:
     x, baseline = xy
     cell = ADVANCE / UPM * size
@@ -67,17 +54,17 @@ def draw_pair(draw: ImageDraw.ImageDraw, xy: tuple[int, int], text: str, font, s
     draw.text((x, baseline), text, font=font, fill=INK, anchor="ls")
 
 
-def render_grid(after_font) -> None:
+def render_grid(after_font, output) -> None:
     image = Image.new("RGB", (1540, 2380), PAPER)
     draw = ImageDraw.Draw(image)
-    title = face(str(FONT_PATH), 44)
-    label = face(str(FONT_PATH), 25)
-    sample = face(str(FONT_PATH), 72)
+    title = face(after_font, 44)
+    label = face(after_font, 25)
+    sample = face(after_font, 72)
     draw.text((55, 42), "QuanFangwei 1.023 — yōon lower-left in-cell positioning", font=title, fill=ACCENT)
     draw.text((55, 100), "Each faint box is one 960-unit advance cell; no ligatures or pair-specific spacing.", font=label, fill=MUTED)
     for block, heading, offset in ((0, "HIRAGANA", 0), (1, "KATAKANA", 3)):
         block_x = 55 + block * 750
-        draw.text((block_x, 165), heading, font=face(str(FONT_PATH), 32), fill=ACCENT)
+        draw.text((block_x, 165), heading, font=face(after_font, 32), fill=ACCENT)
         for col, heading2 in enumerate(("YA", "YU", "YO")):
             draw.text((block_x + 100 + col * 210, 220), heading2, font=label, fill=MUTED)
         for row_index, row in enumerate(ROWS):
@@ -85,8 +72,7 @@ def render_grid(after_font) -> None:
             draw.text((block_x, baseline - 25), row[0], font=label, fill=MUTED)
             for col in range(3):
                 draw_pair(draw, (block_x + 80 + col * 210, baseline), row[1 + offset + col], sample, 72)
-    PROOF_DIR.mkdir(parents=True, exist_ok=True)
-    image.save(GRID_PATH)
+    image.save(output)
 
 
 def glyph_bounds(font: TTFont, character: str) -> tuple[int, int, int, int]:
@@ -98,13 +84,13 @@ def glyph_bounds(font: TTFont, character: str) -> tuple[int, int, int, int]:
     return tuple(round(value) for value in pen.bounds)
 
 
-def render_cells() -> None:
+def render_cells(after_font, output) -> None:
     image = Image.new("RGB", (1660, 1160), PAPER)
     draw = ImageDraw.Draw(image)
-    title = face(str(FONT_PATH), 42)
-    label = face(str(FONT_PATH), 22)
-    glyph_face = face(str(FONT_PATH), 300)
-    font = TTFont(FONT_PATH, recalcTimestamp=False)
+    title = face(after_font, 42)
+    label = face(after_font, 22)
+    glyph_face = face(after_font, 300)
+    font = TTFont(after_font, recalcTimestamp=False)
     try:
         draw.text((48, 38), "Yōon individual-cell diagnostic — 1024 UPM / 960 advance", font=title, fill=ACCENT)
         for index, character in enumerate("ゃゅょャュョ"):
@@ -132,39 +118,36 @@ def render_cells() -> None:
             draw.text((x, y + 435), f"LSB {lsb} | RSB {rsb} | red=origin/baseline | blue=ink", font=label, fill=MUTED)
     finally:
         font.close()
-    image.save(CELL_PATH)
+    image.save(output)
 
 
-def render_comparison(before_font, after_font) -> None:
+def render_comparison(before_font, after_font, output) -> None:
     image = Image.new("RGB", (1560, 1120), PAPER)
     draw = ImageDraw.Draw(image)
-    title = face(str(FONT_PATH), 42)
-    label = face(str(FONT_PATH), 26)
+    title = face(after_font, 42)
+    label = face(after_font, 26)
     before = face(before_font, 105)
     after = face(after_font, 105)
     draw.text((48, 38), "Yōon optical positioning — before / after", font=title, fill=ACCENT)
     draw.text((48, 98), "Only the small-kana ink moves left/down; every character keeps its own cell.", font=label, fill=MUTED)
     samples = ("きゃ   きゅ   きょ", "しゃ   しゅ   しょ", "キャ   キュ   キョ", "シャ   シュ   ショ")
-    for col, (heading, font) in enumerate((("BEFORE — origin/main 1.022", before), ("AFTER — Version 1.023", after))):
+    for col, (heading, font) in enumerate((("BEFORE — Version 1.022", before), ("AFTER — Version 1.023", after))):
         x = 55 + col * 760
         draw.text((x, 185), heading, font=label, fill=ACCENT if col else MUTED)
         for row, text in enumerate(samples):
             baseline = 340 + row * 190
             draw.line((x, baseline, x + 690, baseline), fill=GRID, width=1)
             draw.text((x, baseline), text, font=font, fill=INK, anchor="ls")
-    image.save(COMPARE_PATH)
+    image.save(output)
 
 
-def main() -> int:
-    before_bytes = baseline_font_bytes()
-    render_grid(str(FONT_PATH))
-    render_cells()
-    render_comparison(BytesIO(before_bytes), str(FONT_PATH))
-    print(f"Wrote {GRID_PATH.relative_to(REPO_ROOT)}")
-    print(f"Wrote {CELL_PATH.relative_to(REPO_ROOT)}")
-    print(f"Wrote {COMPARE_PATH.relative_to(REPO_ROOT)}")
+def main(args) -> int:
+    after = str(args.after_font)
+    render_grid(after, args.output_dir / GRID_PATH)
+    render_cells(after, args.output_dir / CELL_PATH)
+    render_comparison(str(args.before_font), after, args.output_dir / COMPARE_PATH)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run(main, before="1.022", after="1.023"))
