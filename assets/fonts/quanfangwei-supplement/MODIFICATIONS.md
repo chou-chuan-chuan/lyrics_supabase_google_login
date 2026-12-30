@@ -6,7 +6,7 @@
 - 原始字型官方來源：https://github.com/Chenyu-otf/chenyuluoyan_thin
 - 原始授權：SIL Open Font License 1.1
 - Reserved Font Name：原字型保留名稱「辰宇落雁」與「Chenyuluoyan」未用作衍生 Family Name
-- 修改者：`pastexam_supabase_google_login` 專案維護者（衍生版維護者，不是原字型作者）
+- 修改者：`lyrics_supabase_google_login` 專案維護者（專案原名 `pastexam_supabase_google_login`，負責衍生版維護）
 - 修改日期：2026-12-18
 - 版本：Version 1.051
 - 1.051 新增「吿」（U+543F）與「❖」（U+2756）。「吿」沿用「告」的輪廓與字距，保留獨立編碼。「❖」由四個縮小的「◆」組成。

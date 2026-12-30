@@ -2,11 +2,11 @@
 
 使用者可以搜尋歌曲、上傳獲授權的歌詞 PDF，在閱讀頁播放 YouTube 影片並跟著同步歌詞閱讀。管理員負責審核投稿、編輯同步歌詞與管理標籤。網站以 GitHub Pages 部署，使用 Supabase 處理登入、資料與檔案儲存。
 
-[開啟網站](https://chou-chuan-chuan.github.io/pastexam_supabase_google_login/) · [本機測試](#本機測試) · [安裝 Supabase](#新-supabase-project-安裝) · [從考古題系統升級](#既有舊-project-migration) · [管理員操作](README_ADMIN.md) · [字型](#荃方位補寫體)
+[開啟網站](https://chou-chuan-chuan.github.io/lyrics_supabase_google_login/) · [本機測試](#本機測試) · [安裝 Supabase](#新-supabase-project-安裝) · [管理員操作](README_ADMIN.md) · [字型](#荃方位補寫體) · [專案沿革](#專案沿革)
 
 ## 功能
 
-- Google OAuth PKCE、session persistence、安全 callback 清理與首頁／管理頁 redirect。
+- Google OAuth PKCE、session persistence、安全 callback 清理與首頁／管理頁／歌單頁登入回跳。
 - `pending`、`approved`、`rejected` 審核流程與 RLS 權限邊界。
 - 私有 `lyrics-pdfs` bucket、短效 signed URL PDF 預覽與下載。
 - 共用 PDF.js 多頁閱讀器，提供頁碼、縮放、整頁／頁寬、旋轉與原檔列印控制。
@@ -45,17 +45,21 @@ PDF 列印會從閱讀器已取得的原始 PDF bytes 建立暫時 Blob URL，�
 
 頁首採用[透明背景的唱片標誌](assets/branding/logo-retro.png)，CSS 依螢幕寬度等比例縮放並裁切留白。瀏覽器分頁使用同圖案的 [256 × 256 圖示](assets/branding/favicon.png)。
 
+## 專案沿革
+
+本專案最初是考古題測試站，儲存庫原名為 `pastexam_supabase_google_login`。2026-08-02 透過 [PR #1](https://github.com/chou-chuan-chuan/lyrics_supabase_google_login/pull/1) 轉型為歌曲歌詞 PDF 資料庫，後來將儲存庫改名為 `lyrics_supabase_google_login`。
+
+[考古題站原始碼快照](https://github.com/chou-chuan-chuan/lyrics_supabase_google_login/tree/2ff898061a7a254783ee2f77b7b0f196af9af81f)保留了新增歌曲資料表前的版本。舊站的 `public.exams` 與 `past-exams` 留作歷史紀錄。仍在使用考古題系統的其他站台可參考[升級步驟](#既有舊-project-migration)。
+
 ## Supabase 連線與歷史檢查
 
-`config.js` 目前仍指向：
+正式站使用 Supabase 專案「歌曲歌詞 PDF 資料庫」。更名後沿用原來的專案識別碼，`config.js` 的連線網址維持不變。
 
 ```text
 https://hxzbuupsbawfeosnboie.supabase.co
 ```
 
-2026-08-02 複查時，這個主機已從 DNS `NXDOMAIN` 恢復。`/auth/v1/settings` 使用 publishable key 回覆 HTTP 200，Google Provider 已啟用。當時舊 `exams` REST endpoint 回覆 200，新 `songs` endpoint 回覆 404。
-
-部署前請確認目標專案的 schema 與 migration 狀態。若仍使用舊考古題系統，請依[升級步驟](#既有舊-project-migration)建立歌曲資料與公開排序，再以真實帳號驗收 Google 登入、PDF 上傳、審核與公開讀取的 RLS 權限。URL 與 key 必須屬於同一個專案。
+[2026-08-02 的連線檢查紀錄](https://github.com/chou-chuan-chuan/lyrics_supabase_google_login/blob/3fde4985a273b4353ee80a21837e1a62777bf600/README.md#L25)記載了舊站升級前的狀態。部署前請依 [Supabase 安裝與升級指南](supabase/README.md)核對目標專案的 schema 與 migration 狀態，確認 URL 與 key 屬於同一個專案，再以真實帳號驗收 Google 登入、PDF 上傳、審核與公開讀取的 RLS 權限。
 
 瀏覽器端只可使用 `sb_publishable_...` 或 legacy anon key。不要把 Database password、`service_role`、`sb_secret_...` 或 Google Client Secret 放進 repository 或對話。
 
@@ -110,7 +114,7 @@ user-id/unique-file-name.pdf
 
 ## 既有舊 project migration
 
-如果專案仍在使用 `public.exams` 與 `past-exams`，請依序執行下列步驟。
+只有尚未建立歌曲系統的考古題站需要以下步驟。已上線的歌詞站請直接查看[既有站台指南](supabase/README.md#既有站台)。
 
 1. 執行 [lyrics_library_migration.sql](supabase/lyrics_library_migration.sql)。這會新增歌曲系統並保留舊資料表及儲存空間，舊 PDF 留在原處。
 2. 執行 [song_display_order_migration.sql](supabase/song_display_order_migration.sql)，補齊公開歌曲排序功能。
@@ -118,26 +122,16 @@ user-id/unique-file-name.pdf
 
 已使用歌曲系統的站台請查看 [Supabase 安裝與升級指南](supabase/README.md)。舊版標籤政策若仍用 `st.tag_id = id`，請套用[標籤讀取修補](supabase/tag_playlist_read_policy_migration.sql)。**一般安裝和升級請跳過 `default_language_song_order_migration.sql`**，它專門用於重設人工排序。
 
-確認新版資料與備份無誤後，可日後由 project owner 在維護時段人工評估是否移除舊 table/bucket；repository 不提供自動永久刪除舊資料的 migration。
-
 ## Google OAuth 設定
 
-Google Cloud Console 的 Web application OAuth client：
-
-Authorized JavaScript origins（只能是 origin）：
+在 Google Cloud Console 的 Web application OAuth client 設定 **Authorized JavaScript origins**。只填通訊協定、主機與連接埠，省略儲存庫路徑。
 
 ```text
 http://localhost:8000
 https://chou-chuan-chuan.github.io
 ```
 
-Authorized redirect URI 必須是實際 Supabase callback，不是 GitHub Pages：
-
-```text
-https://ACTUAL_PROJECT_REFERENCE.supabase.co/auth/v1/callback
-```
-
-若原 project 恢復，預期 callback 是：
+**Authorized redirect URIs** 填入 Supabase 的 Google 回呼網址。正式站沿用以下網址，其他部署請換成該專案的回呼網址。
 
 ```text
 https://hxzbuupsbawfeosnboie.supabase.co/auth/v1/callback
@@ -147,22 +141,27 @@ Google Client Secret 只貼到 Supabase Dashboard → Authentication → Provide
 
 ## Supabase URL Configuration
 
-Site URL：
+在 Supabase Dashboard → Authentication → URL Configuration 將 **Site URL** 設為正式站首頁。
 
 ```text
-https://chou-chuan-chuan.github.io/pastexam_supabase_google_login/
+https://chou-chuan-chuan.github.io/lyrics_supabase_google_login/
 ```
 
-Redirect URLs：
+在 **Redirect URLs** 逐筆加入正式站的首頁、管理頁與歌單頁。前端僅接受這三種固定的同源登入回跳目的地。
+
+```text
+https://chou-chuan-chuan.github.io/lyrics_supabase_google_login/
+https://chou-chuan-chuan.github.io/lyrics_supabase_google_login/admin.html
+https://chou-chuan-chuan.github.io/lyrics_supabase_google_login/playlists.html
+```
+
+如需在本機測試登入，另加入對應的 localhost 網址。
 
 ```text
 http://localhost:8000/
 http://localhost:8000/admin.html
-https://chou-chuan-chuan.github.io/pastexam_supabase_google_login/
-https://chou-chuan-chuan.github.io/pastexam_supabase_google_login/admin.html
+http://localhost:8000/playlists.html
 ```
-
-首頁與管理頁分別傳入固定、同 origin 的 return destination；任意外部 return-to 會被拒絕。
 
 ## 上傳歌曲
 
@@ -217,6 +216,7 @@ python -m http.server 8000
 http://localhost:8000/
 http://localhost:8000/song.html?id=VALID_SONG_UUID
 http://localhost:8000/admin.html
+http://localhost:8000/playlists.html
 ```
 
 瀏覽器測試素材集中在 [tests/fixtures/](tests/fixtures/)。啟動上述伺服器後可直接檢查以下頁面。
@@ -247,7 +247,7 @@ PowerShell 若阻擋 `npm.ps1`，使用 `npm.cmd test`。
 
 ## GitHub Pages 部署
 
-在有效 Supabase project 完成真實首頁／管理頁 OAuth、上傳、signed PDF、審核、RLS、YouTube 播放與同步測試後，才將 feature branch merge。然後在 GitHub Settings → Pages 選擇 `main` 與 `/(root)`。不要從未驗證的 feature branch 部署。
+在有效 Supabase project 完成真實首頁／管理頁／歌單頁 OAuth、上傳、signed PDF、審核、RLS、YouTube 播放與同步測試後，才將 feature branch merge。然後在 GitHub Settings → Pages 選擇 `main` 與 `/(root)`。不要從未驗證的 feature branch 部署。
 
 ## 版權與內容限制
 

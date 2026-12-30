@@ -11,7 +11,7 @@ import {
 
 const LOCAL_HOME = "http://localhost:8000/";
 const LOCAL_ADMIN = "http://localhost:8000/admin.html";
-const PRODUCTION_HOME = "https://chou-chuan-chuan.github.io/pastexam_supabase_google_login/";
+const PRODUCTION_HOME = "https://chou-chuan-chuan.github.io/lyrics_supabase_google_login/";
 const PRODUCTION_ADMIN = `${PRODUCTION_HOME}admin.html`;
 const PRODUCTION_PLAYLISTS = `${PRODUCTION_HOME}playlists.html`;
 

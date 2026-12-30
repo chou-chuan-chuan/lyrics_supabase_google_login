@@ -4,10 +4,10 @@
 
 ```text
 http://localhost:8000/admin.html
-https://chou-chuan-chuan.github.io/pastexam_supabase_google_login/admin.html
+https://chou-chuan-chuan.github.io/lyrics_supabase_google_login/admin.html
 ```
 
-請先對照 [Supabase 安裝與升級指南](supabase/README.md)選擇適用的 SQL。Google OAuth、資料表與 Storage 設定見[網站說明](README.md)。
+請先對照 [Supabase 安裝與升級指南](supabase/README.md)選擇適用的 SQL。設定登入時，請核對 [Google OAuth 回呼](README.md#google-oauth-設定)與 [Supabase 登入回跳網址](README.md#supabase-url-configuration)。資料表與 Storage 設定見[網站說明](README.md)。
 
 ## 建立管理員
 
@@ -47,4 +47,4 @@ https://chou-chuan-chuan.github.io/pastexam_supabase_google_login/admin.html
 
 僅審核並發布已取得權利、授權或依法可使用的歌詞 PDF／同步歌詞。管理頁不提供從 YouTube 或第三方網站抓取、下載或規避限制的功能。
 
-2026-08-02 重測時，`hxzbuupsbawfeosnboie.supabase.co` 已可解析，Auth settings 使用目前 publishable key 回覆 200 且 Google Provider 已啟用；但 `songs` REST endpoint 回覆 404，而舊 `exams` endpoint 回覆 200。這表示 project 已恢復連線、lyrics migration 尚未套用。執行 `supabase/lyrics_library_migration.sql` 前，不得宣稱真實歌曲、Storage、RLS 或管理員流程已通過。
+舊考古題測試站的原始碼快照與轉型紀錄見[專案沿革](README.md#專案沿革)。
