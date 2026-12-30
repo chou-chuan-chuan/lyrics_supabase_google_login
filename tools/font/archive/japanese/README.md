@@ -15,7 +15,7 @@ python tools/font/archive/japanese/render_yoon_position_proofs.py --output-dir .
 
 - **輸入**　工具從 [版本清單](_proof.py) 讀取固定 commit 的 TTF，逐一比對 SHA-256，再將字型寫入暫存目錄。執行結束後會清除這些輸入檔。
 - **本機字型**　可用 `--before-font`（或舊參數 `--baseline-font`）和 `--after-font` 指定已下載的同版檔案。兩個參數都會核對雜湊，傳錯版本會停止。單一版本的工具只需 `--after-font`。
-- **輸出**　預設會建立獨立的系統暫存目錄，結束時印出結果位置。需長期保存時可指定 `--output-dir`。只產出一張圖的工具也接受 `--output` 指定 PNG 路徑。請選擇新的輸出位置，避免自行覆寫原始存檔。
+- **輸出**　預設會建立獨立的系統暫存目錄，結束時印出結果位置。需長期保存時可指定 `--output-dir`。僅產出單一 PNG 檔的工具也接受 `--output` 指定檔案路徑。同時產出 TTF 或 JSON 的工具請用 `--output-dir`。請選擇新的輸出位置，避免自行覆寫原始存檔。
 
 ### 版本與檔名
 
