@@ -24,7 +24,7 @@ FONT_REL = "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regu
 TTF = ROOT / FONT_REL
 WOFF2 = TTF.with_suffix(".woff2")
 SOURCE = ROOT / "assets/fonts/chenyuluoyan/ChenYuluoyan-2.0-Thin.ttf"
-REPORT = ROOT / "tools/font/reports/french-guillemets.json"
+REPORT = ROOT / "tools/font/reports/ipa-latin/french-guillemets.json"
 BASE_MAIN = "4a65b8be24216aa3cf5d23b9e2ba783c0b66090c"
 BASE_HASHES = {
     "ttf": "3f55c6f6ab16bf5a070ec67bd88027ec595c50597ec68a3ae5f0c78fbc426f39",

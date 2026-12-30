@@ -14,7 +14,7 @@
 | ∇ | 6.75 px | 4.75 px | 4.75 px |
 | ∏ | 5.50 px | 4.75 px | 4.75 px |
 
-20／32／64／96 px 的新筆畫皆落在原生中位數的 1.00–1.083 倍；候選內縮 A=8/8/3、B=10/10/5、C=12/12/7 中選 B。[候選圖](../proofs/quanfangwei-math-weight-candidates.png)；[正式前後比較](../proofs/quanfangwei-math-refinement.png)。
+20／32／64／96 px 的新筆畫皆落在原生中位數的 1.00–1.083 倍；候選內縮 A=8/8/3、B=10/10/5、C=12/12/7 中選 B。[候選圖](../../proofs/quanfangwei-math-weight-candidates.png)；[正式前後比較](../../proofs/quanfangwei-math-refinement.png)。
 
 ## 帽號
 
@@ -37,7 +37,7 @@
 - 完整字型檢查、歷史促音回歸、127 項網站測試通過；canonical rebuild 的兩個檔案逐 byte 相同。
 - 建置環境為 Python 3.9 與 `requirements.txt` 固定版本；未使用其他字型的 outline。
 
-機器可讀：[完整回歸與筆畫量測](math-refinement.json)、[分數校準](math-layout-proof.json)、[coverage](../../../analysis/font-coverage.json)。執行命令見 [工具 README](../README.md)。
+機器可讀：[完整回歸與筆畫量測](math-refinement.json)、[分數校準](math-layout-proof.json)、[coverage](../../../../analysis/font-coverage.json)。執行命令見 [工具 README](../../README.md)。
 
 | 檔案 | SHA-256 |
 |---|---|

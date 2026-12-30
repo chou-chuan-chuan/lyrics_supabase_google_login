@@ -154,7 +154,7 @@ def verify_metrics():
             target=data['balance'][script]['target_height_em']
             assert abs(measured-target)<=1/1024,(script,measured,target)
             print(f"PASS: {script} final Han-height ratio {final[script]['relative_to_han']['height_em']:.9f}; scale {data['balance'][script]['scale']:.12f}")
-        report=json.loads((ROOT/'tools/font/reports/kana-kanji-scale-balance.json').read_text())
+        report=json.loads((ROOT/'tools/font/reports/japanese/kana-kanji-scale-balance.json').read_text())
         # This report is the immutable accepted 1.026 size stage.
         from render_kana_bottom_alignment_proof import baseline_bytes
         with TTFont(BytesIO(baseline_bytes())) as accepted:

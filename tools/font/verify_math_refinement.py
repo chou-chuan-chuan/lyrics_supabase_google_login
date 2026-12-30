@@ -152,7 +152,7 @@ def verify(rebuild=True):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--skip-rebuild',action='store_true');p.add_argument('--write-report',action='store_true');a=p.parse_args()
     r=verify(not a.skip_rebuild)
-    if a.write_report:(ROOT/'tools/font/reports/math-refinement.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
+    if a.write_report:(ROOT/'tools/font/reports/math/math-refinement.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
     print(f"PASS: only three authorized outlines changed; {r['preserved_glyphs']} glyphs frozen; all advances/cmaps unchanged")
     print('PASS: native combining hats; scoped GPOS; MATH axis/fraction rules; 45-codepoint coverage; measured weight')
     print('SHA-256:',r['hashes']);print('Deterministic rebuild:',r['deterministic_rebuild'])

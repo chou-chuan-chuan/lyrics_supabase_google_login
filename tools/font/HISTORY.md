@@ -2,17 +2,17 @@
 
 各節記錄該次發行的字形、量測值與驗收方式。初期手稿和中間版本可供比較，現行建置依據請見[建置工具](README.md)、[字形清單](glyph_manifest.json)和[修改紀錄](../../assets/fonts/quanfangwei-supplement/MODIFICATIONS.md)。
 
-[回到網站說明](../../README.md) · [校樣索引](proofs/README.md) · [驗證報告](reports/)
+[回到網站說明](../../README.md) · [校樣索引](proofs/README.md) · [驗證報告](reports/README.md)
 
 ## 近期補字與標點
 
 ### 1.051 — 補上「吿」與「❖」
 
-「吿」保留獨立編碼，顯示時與「告」同形、同寬。「❖」由四枚縮小的手寫菱形組成。[字樣對照](proofs/quanfangwei-gao-floret.png)｜[驗證紀錄](reports/gao-floret.md)
+「吿」保留獨立編碼，顯示時與「告」同形、同寬。「❖」由四枚縮小的手寫菱形組成。[字樣對照](proofs/quanfangwei-gao-floret.png)｜[驗證紀錄](reports/han-symbols/gao-floret.md)
 
 ### 1.049 — 法語音標
 
-補上 ɑ、ɲ 與連音符 ‿，四個鼻母音 ɑ̃、ɛ̃、ɔ̃、œ̃ 共用原字型的手寫波浪符。[驗證紀錄](reports/french-ipa.md)
+補上 ɑ、ɲ 與連音符 ‿，四個鼻母音 ɑ̃、ɛ̃、ɔ̃、œ̃ 共用原字型的手寫波浪符。[驗證紀錄](reports/ipa-latin/french-ipa.md)
 
 ### 1.048 — 天文公式符號
 
@@ -24,52 +24,52 @@
 
 ### 1.046 — 「憂」多餘斜線修正
 
-移除 U+6182 輪廓中伸出字格的控制點，保留原有手寫筆畫、字距與垂直原點。[前後樣張](proofs/quanfangwei-han-you.png)、[驗證紀錄](reports/han-you.md)。
+移除 U+6182 輪廓中伸出字格的控制點，保留原有手寫筆畫、字距與垂直原點。[前後樣張](proofs/quanfangwei-han-you.png)、[驗證紀錄](reports/han-symbols/han-you.md)。
 
 ### 1.045 — 片假名「ヲ」右上接筆修正
 
-將 `ヲ`（U+30F2）的右側主筆延伸到第一條橫筆右端，形成自然、連續的右上接點，避免在小尺寸看成 `ラ`；下方橫筆、主筆後半曲線與 960-unit advance 保留。[樣張](proofs/quanfangwei-katakana-wo-junction.png)、[QA 報告](reports/katakana-wo-junction.md)。
+將 `ヲ`（U+30F2）的右側主筆延伸到第一條橫筆右端，形成自然、連續的右上接點，避免在小尺寸看成 `ラ`；下方橫筆、主筆後半曲線與 960-unit advance 保留。[樣張](proofs/quanfangwei-katakana-wo-junction.png)、[QA 報告](reports/japanese/katakana-wo-junction.md)。
 
 ### 1.044 — 補齊倒驚嘆號
 
-新增 `¡`（U+00A1，INVERTED EXCLAMATION MARK），將字型原有 `!` 旋轉 180° 製成，保留手寫輪廓、字高、字距及點與主筆間距；其餘字形與排版表保留。[樣張](proofs/quanfangwei-exclamdown.png)、[QA 報告](reports/exclamdown.md)。
+新增 `¡`（U+00A1，INVERTED EXCLAMATION MARK），將字型原有 `!` 旋轉 180° 製成，保留手寫輪廓、字高、字距及點與主筆間距；其餘字形與排版表保留。[樣張](proofs/quanfangwei-exclamdown.png)、[QA 報告](reports/ipa-latin/exclamdown.md)。
 
 ### 1.043 — 補齊 ɥ
 
-新增 `ɥ`（U+0265，倒置 h），直接旋轉字型原有 `h` 製成，保留手寫筆觸與字距；支援既有組合符號定位，其餘字形保留。[樣張](proofs/quanfangwei-turned-h.png)、[QA 報告](reports/turned-h.md)。
+新增 `ɥ`（U+0265，倒置 h），直接旋轉字型原有 `h` 製成，保留手寫筆觸與字距；支援既有組合符號定位，其餘字形保留。[樣張](proofs/quanfangwei-turned-h.png)、[QA 報告](reports/ipa-latin/turned-h.md)。
 
 ### 1.037 至 1.042 — 德語 IPA、引號與變音符號
 
 | 版本 | 調整內容 | 校樣與驗證 |
 | --- | --- | --- |
-| 1.042 | 以原生 e 旋轉重製 ə，調整 ɐ 上方字腔與短尾。 | [母音](reports/turned-a.md) |
-| 1.041 | 以低引號 „ 的原始輪廓製作高引號 “ 和 ”。 | [引號](reports/german-quotes.md) |
-| 1.040 | 上移 Ü、ü 的雙點 30 個字型單位，並同步調整分解形式。 | [雙點間距](reports/umlaut-clearance.md) |
+| 1.042 | 以原生 e 旋轉重製 ə，調整 ɐ 上方字腔與短尾。 | [母音](reports/ipa-latin/turned-a.md) |
+| 1.041 | 以低引號 „ 的原始輪廓製作高引號 “ 和 ”。 | [引號](reports/ipa-latin/german-quotes.md) |
+| 1.040 | 上移 Ü、ü 的雙點 30 個字型單位，並同步調整分解形式。 | [雙點間距](reports/ipa-latin/umlaut-clearance.md) |
 | 1.039 | 將長音符號 ː 的寬、高分別縮至 48%、65%，保留字距。 | [長音校樣](german-ipa-proof.html) |
-| 1.038 | 加粗 13 個音標，微調 7 個音標的傾斜。 | [筆畫](reports/german-ipa.md) |
-| 1.037 | 補上 19 個基礎德語 IPA 碼位，以 GPOS 定位 U+0329、U+032F。 | [原始清單](reports/german-ipa-baseline.json) |
+| 1.038 | 加粗 13 個音標，微調 7 個音標的傾斜。 | [筆畫](reports/ipa-latin/german-ipa.md) |
+| 1.037 | 補上 19 個基礎德語 IPA 碼位，以 GPOS 定位 U+0329、U+032F。 | [原始清單](reports/ipa-latin/german-ipa-baseline.json) |
 
 ## 假名、數學與法語符號
 
-- **1.036** 修整 マ、ス 的接筆與半濁點間距。[驗證紀錄](reports/kana-refinements.md)
-- **1.035** 調整小片假名母音的左下位置。[驗證紀錄](reports/small-katakana-vowel-position.md)
-- **1.034** 調整 ∑、∇、∏ 的筆畫粗細與帽號位置，設定分數軸線。[驗證紀錄](reports/math-refinement.md)
+- **1.036** 修整 マ、ス 的接筆與半濁點間距。[驗證紀錄](reports/japanese/kana-refinements.md)
+- **1.035** 調整小片假名母音的左下位置。[驗證紀錄](reports/japanese/small-katakana-vowel-position.md)
+- **1.034** 調整 ∑、∇、∏ 的筆畫粗細與帽號位置，設定分數軸線。[驗證紀錄](reports/math/math-refinement.md)
 
 ### 1.033 — 量子物理數學符號
 
-P0–P3 全部 **45 個碼位**原生支援；10,467 個既有 glyph 的輪廓 bytes、字寬與垂直 metrics 完全不變。新增 cmap／coverage 稽核、原生字型校準頁與完整回歸比對。[45 字校準圖](proofs/quanfangwei-quantum-glyphs.png)、[公式混排](proofs/quanfangwei-quantum-context-40.png)、[版本／雜湊／驗證報告](reports/quantum-symbols.md)。
+P0–P3 全部 **45 個碼位**原生支援；10,467 個既有 glyph 的輪廓 bytes、字寬與垂直 metrics 完全不變。新增 cmap／coverage 稽核、原生字型校準頁與完整回歸比對。[45 字校準圖](proofs/quanfangwei-quantum-glyphs.png)、[公式混排](proofs/quanfangwei-quantum-context-40.png)、[版本／雜湊／驗證報告](reports/math/quantum-symbols.md)。
 
 ### 1.032 — 促音假名靠左下定位
 
-`っ` 平移 **(-107,-138)**、`ッ` 平移 **(-155,-88)**，使 final ink anchor 與已審核的 `ゃゅょ／ャュョ` 同為 **(180,-32)**。保留既有尺寸、拓撲、筆壓與 **960-unit advance**；`つ／ツ`、其他所有小假名及全域 bottom alignment 不變。[可見字格校樣](proofs/quanfangwei-sokuon-cell-position.png)、[20／32／64／192 px 前後比較](proofs/quanfangwei-sokuon-before-after.png)、[量測與驗證報告](reports/sokuon-position.md)。
+`っ` 平移 **(-107,-138)**、`ッ` 平移 **(-155,-88)**，使 final ink anchor 與已審核的 `ゃゅょ／ャュョ` 同為 **(180,-32)**。保留既有尺寸、拓撲、筆壓與 **960-unit advance**；`つ／ツ`、其他所有小假名及全域 bottom alignment 不變。[可見字格校樣](proofs/quanfangwei-sokuon-cell-position.png)、[20／32／64／192 px 前後比較](proofs/quanfangwei-sokuon-before-after.png)、[量測與驗證報告](reports/japanese/sokuon-position.md)。
 
 ### 1.031 — 法文雙角引號
 
-新增原生 `« »`，使 `et pleins d’ennuis, personne ne murmure « je t’aime »` 全句使用荃方位手寫字型。來源字型缺少 `« » ‹ ›`，因此僅由原始 `< >` 輪廓組成 compact 雙角引號；沒有使用外部字型 outline，既有 glyphs 全部不變。[16／20／32／64／192 px 校樣](proofs/quanfangwei-french-guillemets.png)、[來源與驗證報告](reports/french-guillemets.md)。
+新增原生 `« »`，使 `et pleins d’ennuis, personne ne murmure « je t’aime »` 全句使用荃方位手寫字型。來源字型缺少 `« » ‹ ›`，因此僅由原始 `< >` 輪廓組成 compact 雙角引號；沒有使用外部字型 outline，既有 glyphs 全部不變。[16／20／32／64／192 px 校樣](proofs/quanfangwei-french-guillemets.png)、[來源與驗證報告](reports/ipa-latin/french-guillemets.md)。
 
 ### 1.030 — 縮小「と」並拉開「ど」的濁點間距
 
-standalone `と` 繞水平中心與固定 `yMin=-14` 作 **0.98 等比縮小**；`ど` 內的無 Unicode mapping helper `uni3068.qfwDoBase` 再縮為新版 `と` 的 **0.92**，相對 1.029 原字身的有效比例為 **0.9016**。兩者皆保留 960 advance 與底線；共用 dakuten 設計、anchor 與 `(708,-160)` 位置不變。`ど` 的最短輪廓間距由 `54.800 → 78.800 units`（20 px 約 1.54 px），無 embolden。[量測與驗證報告](reports/do-base-clearance.md)、[20／32／64／192 px CURRENT／A／B／C／FINAL 校樣](proofs/quanfangwei-do-base-clearance.png)。
+standalone `と` 繞水平中心與固定 `yMin=-14` 作 **0.98 等比縮小**；`ど` 內的無 Unicode mapping helper `uni3068.qfwDoBase` 再縮為新版 `と` 的 **0.92**，相對 1.029 原字身的有效比例為 **0.9016**。兩者皆保留 960 advance 與底線；共用 dakuten 設計、anchor 與 `(708,-160)` 位置不變。`ど` 的最短輪廓間距由 `54.800 → 78.800 units`（20 px 約 1.54 px），無 embolden。[量測與驗證報告](reports/japanese/do-base-clearance.md)、[20／32／64／192 px CURRENT／A／B／C／FINAL 校樣](proofs/quanfangwei-do-base-clearance.png)。
 
 ### 1.029 — 「ど」的濁點間距
 
@@ -77,7 +77,7 @@ standalone `と` 繞水平中心與固定 `yMin=-14` 作 **0.98 等比縮小**�
 
 ### 1.028 — 漢字「踊」
 
-將「踊」（U+8E0A）等比放大 1.208475 倍，高度 713，字底 −14，字寬 826。[量測報告](reports/kanji-odoru-optical-size.md)
+將「踊」（U+8E0A）等比放大 1.208475 倍，高度 713，字底 −14，字寬 826。[量測報告](reports/japanese/kanji-odoru-optical-size.md)
 
 ### 1.027 — 假名與漢字的字底對齊
 
@@ -85,19 +85,19 @@ standalone `と` 繞水平中心與固定 `yMin=-14` 作 **0.98 等比縮小**�
 
 平假名 scale `0.894078195335`、片假名 scale `0.946843040146` 保持不變。最終 TrueType 座標只加 `(0,−56)`，不再縮放或重新取整；字寬、字高、筆壓、x 座標與 960-unit advance 均不變。小假名、iteration、長音與濁點／半濁點一起移動；六個 yōon 的左下 ink anchor 由 `(180,24)` 隨全體移至 `(180,−32)`，相對位置與兩格結構不變。GPOS 的 base／mark anchors 同步平移，再對 `て` 加入上述局部間距修正，預組合與分解組合位置一致。
 
-[整體位移階段的 32 px 前後 proof](proofs/quanfangwei-kana-bottom-alignment.png)、[20 px](proofs/quanfangwei-kana-bottom-alignment-small.png)、[64 px](proofs/quanfangwei-kana-bottom-alignment-large.png)、[字底輔助線](proofs/quanfangwei-kana-bottom-alignment-guides.png)與[完整量測／驗證報告](reports/kana-bottom-alignment.md)記錄候選值、頂部位置、small kana、yōon 和 marks 檢查。所有 Han（含 `壁／堅`）、Latin／French／German、全域 ascent／descent／line metrics 不變；沒有 CSS／JS workaround、SQL／migration 或 production DB 修改。
+[整體位移階段的 32 px 前後 proof](proofs/quanfangwei-kana-bottom-alignment.png)、[20 px](proofs/quanfangwei-kana-bottom-alignment-small.png)、[64 px](proofs/quanfangwei-kana-bottom-alignment-large.png)、[字底輔助線](proofs/quanfangwei-kana-bottom-alignment-guides.png)與[完整量測／驗證報告](reports/japanese/kana-bottom-alignment.md)記錄候選值、頂部位置、small kana、yōon 和 marks 檢查。所有 Han（含 `壁／堅`）、Latin／French／German、全域 ascent／descent／line metrics 不變；沒有 CSS／JS workaround、SQL／migration 或 production DB 修改。
 
-Version 1.025 的[主要 41 字手寫稿](references/hiragana-maintainer-master-v2.png)及[補充 na-row 手寫稿](references/hiragana-maintainer-master-v2-na-row.png)仍是完整 Master v2 authority，全部 source points、topology、reference hashes 及逐字 optical transforms 不變。[1.026 大小比例報告](reports/kana-kanji-scale-balance.md)保留為已驗收的大小基準，[1.025 revision report](reports/hiragana-master-v2.md)與[absolute metric report](reports/hiragana-standard-metrics.md)保留為歷史紀錄。
+Version 1.025 的[主要 41 字手寫稿](references/hiragana-maintainer-master-v2.png)及[補充 na-row 手寫稿](references/hiragana-maintainer-master-v2-na-row.png)仍是完整 Master v2 authority，全部 source points、topology、reference hashes 及逐字 optical transforms 不變。[1.026 大小比例報告](reports/japanese/kana-kanji-scale-balance.md)保留為已驗收的大小基準，[1.025 revision report](reports/japanese/hiragana-master-v2.md)與[absolute metric report](reports/japanese/hiragana-standard-metrics.md)保留為歷史紀錄。
 
-Version **1.027** 同時包含局部 `て／で` 濁點間距修正：`て` 專用 anchor offset 由 `+17 → +82`，在既有 anchor scale 後相當於只把它的濁點上移 58 units。最短輪廓間距由 7.81 增至 51.225 units（20 px 約 1 px）；`て` 本體、共用濁點、其他濁音與整體 −56 位移完全不變。預組合 `で` 與分解 `で` 共用相同位置。[量測報告](reports/de-dakuten-clearance.md)與[20／32／64／192 px 專用校樣](proofs/quanfangwei-de-dakuten-clearance.png)。
+Version **1.027** 同時包含局部 `て／で` 濁點間距修正：`て` 專用 anchor offset 由 `+17 → +82`，在既有 anchor scale 後相當於只把它的濁點上移 58 units。最短輪廓間距由 7.81 增至 51.225 units（20 px 約 1 px）；`て` 本體、共用濁點、其他濁音與整體 −56 位移完全不變。預組合 `で` 與分解 `で` 共用相同位置。[量測報告](reports/japanese/de-dakuten-clearance.md)與[20／32／64／192 px 專用校樣](proofs/quanfangwei-de-dakuten-clearance.png)。
 
 ### 1.026 — 假名與漢字的相對大小
 
-以漢字的字面高度為基準，調整平假名和片假名在同一行的大小。[混排校樣](proofs/quanfangwei-kana-kanji-scale-balance.png) · [量測報告](reports/kana-kanji-scale-balance.md)
+以漢字的字面高度為基準，調整平假名和片假名在同一行的大小。[混排校樣](proofs/quanfangwei-kana-kanji-scale-balance.png) · [量測報告](reports/japanese/kana-kanji-scale-balance.md)
 
 ### 1.025 — 平假名手寫母稿第二版
 
-整合主稿 41 字與な行 5 字，重建 46 個基本平假名及其衍生字形。[完整字表](proofs/quanfangwei-hiragana-master-v2-full-46.png) · [驗證報告](reports/hiragana-master-v2.md)
+整合主稿 41 字與な行 5 字，重建 46 個基本平假名及其衍生字形。[完整字表](proofs/quanfangwei-hiragana-master-v2-full-46.png) · [驗證報告](reports/japanese/hiragana-master-v2.md)
 
 ## 拉丁字母與組合符號
 
@@ -233,4 +233,4 @@ python tools/font/verify_supplement_font.py
 - [幾何量測](proofs/quanfangwei-glyph-analysis.json) · [字形分析](proofs/quanfangwei-glyph-analysis.png) · [輔助線](proofs/quanfangwei-optical-proof.png) · [自然文字](proofs/quanfangwei-natural-proof.png)
 - [下加符校樣](proofs/quanfangwei-cedilla-proof.png) · [下加符量測](proofs/quanfangwei-cedilla-proof.txt) · [德文校樣](proofs/quanfangwei-german-proof.png) · [德文量測](proofs/quanfangwei-german-proof.txt) · [ß 與 ẞ](proofs/quanfangwei-sharp-s-proof.png) · [Œ 與 œ](proofs/quanfangwei-oe-proof.png)
 - [き](proofs/archive/quanfangwei-ki-proof.png) · [假名總表](proofs/quanfangwei-kana-master-proof.png) · [平假名](proofs/quanfangwei-hiragana-proof.png) · [片假名](proofs/quanfangwei-katakana-proof.png) · [濁音](proofs/quanfangwei-dakuten-proof.png) · [歌詞](proofs/quanfangwei-japanese-lyrics-proof.png) · [中日對齊](proofs/quanfangwei-cjk-kana-alignment-proof.png)
-- [日文覆蓋率](reports/japanese_coverage.md) · [漢字缺字清單](reports/japanese_kanji_missing.md)
+- [日文覆蓋率](reports/japanese/japanese_coverage.md) · [漢字缺字清單](reports/japanese/japanese_kanji_missing.md)

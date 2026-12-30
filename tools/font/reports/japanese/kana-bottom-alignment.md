@@ -86,12 +86,12 @@ Moved glyph bounds span Y `-52 … 837`, within the existing hhea/Windows clippi
 
 ## Proofs inspected
 
-- [Primary 32 px before/after](../proofs/quanfangwei-kana-bottom-alignment.png)
-- [20 px lyric size](../proofs/quanfangwei-kana-bottom-alignment-small.png)
-- [64 px enlarged view](../proofs/quanfangwei-kana-bottom-alignment-large.png)
-- [−64 / −56 / −48 candidate comparison](../proofs/quanfangwei-kana-bottom-alignment-candidates.png)
-- [Common baseline and Han/old/new median-bottom guides](../proofs/quanfangwei-kana-bottom-alignment-guides.png)
-- [Small kana, all requested yōon and marks](../proofs/quanfangwei-kana-bottom-alignment-derivatives.png)
+- [Primary 32 px before/after](../../proofs/quanfangwei-kana-bottom-alignment.png)
+- [20 px lyric size](../../proofs/quanfangwei-kana-bottom-alignment-small.png)
+- [64 px enlarged view](../../proofs/quanfangwei-kana-bottom-alignment-large.png)
+- [−64 / −56 / −48 candidate comparison](../../proofs/quanfangwei-kana-bottom-alignment-candidates.png)
+- [Common baseline and Han/old/new median-bottom guides](../../proofs/quanfangwei-kana-bottom-alignment-guides.png)
+- [Small kana, all requested yōon and marks](../../proofs/quanfangwei-kana-bottom-alignment-derivatives.png)
 
 The mixed proofs contain all eight requested lines plus six existing lyric fixtures and four Chinese/Japanese alignment fixtures. Baselines, letter sizes and advances are equal in each before/after pair. Guides show `漢字日本音楽世界鉄壁`, `あいうえおかきくけこ` and `アイウエオカキクケコ`. Visual inspection at 20/32/64 px found intact terminals/counters, readable kana, coherent marks, unchanged Han and a more consistent bottom rhythm.
 
@@ -102,7 +102,7 @@ The mixed proofs contain all eight requested lines plus six existing lyric fixtu
 
 ## Initial bottom-stage validation (current follow-up results in the focused report)
 
-All **20 font verifier entry points passed**: the 19 existing verifiers plus [verify_kana_bottom_alignment.py](../verify_kana_bottom_alignment.py). The new verifier uses immutable 1.026 as an independent point-by-point oracle. Historical center gates still check the accepted pre-translation stage and also enforce the new bottom target.
+All **20 font verifier entry points passed**: the 19 existing verifiers plus [verify_kana_bottom_alignment.py](../../verify_kana_bottom_alignment.py). The new verifier uses immutable 1.026 as an independent point-by-point oracle. Historical center gates still check the accepted pre-translation stage and also enforce the new bottom target.
 
 The master, scale-balance and bottom-alignment verifiers each ran their default canonical rebuild sequentially and confirmed byte-identical TTF and WOFF2. Full-glyph TTF/WOFF2 parity, source preservation, shaping, collision and clipping checks passed.
 

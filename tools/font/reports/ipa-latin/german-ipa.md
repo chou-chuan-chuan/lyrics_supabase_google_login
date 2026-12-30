@@ -16,7 +16,7 @@
 
 直接基底為已合併的 1.038 commit `67dbcd6ebb14ce2c3aa69610dc86c9f09ba71b57`，TTF SHA-256 `90c121d22a3a80282496ff11c13e1e13f9469dc7686e4259bdbbc5ff0ef1b339`。Verifier 除保留最初 1.036 回歸外，也對 1.038 比較：只允許長音符號輪廓及其 side bearing／top bearing 改變；確保寬 48%／高 65% 大小、中心不變（整數座標容差 1 unit）、兩個輪廓、水平／垂直 advance 及垂直原點不變。cmap、hhea／vhea、GPOS／GDEF／GSUB／MATH 完全一致，全部轉寫情境的 shaping 位置一致。
 
-[同字級對照](../proofs/quanfangwei-german-ipa-style.png) 現在比較原 Latin、1.038 與 1.039；另有[長音符號局部對照](../proofs/quanfangwei-ipa-length.png)。瀏覽器與 PDF 樣張也已更新。本版沒有增加 IPA 覆蓋範圍。
+[同字級對照](../../proofs/quanfangwei-german-ipa-style.png) 現在比較原 Latin、1.038 與 1.039；另有[長音符號局部對照](../../proofs/quanfangwei-ipa-length.png)。瀏覽器與 PDF 樣張也已更新。本版沒有增加 IPA 覆蓋範圍。
 
 ## 1.038 筆重修訂（歷史）
 
@@ -42,7 +42,7 @@
 | 子音 | ɡ U+0261、ʃ U+0283、ʒ U+0292、ŋ U+014B、ʁ U+0281、ʔ U+0294 |
 | 標記 | ˈ U+02C8、ˌ U+02CC、ː U+02D0、U+032F、U+0329 |
 
-- 依維護者要求，把第一版偏均勻、偏直、縮字後偏細的 IPA 再調得更接近辰宇落雁體。[風格對照](../proofs/quanfangwei-german-ipa-style.png) 隨目前版本更新；16 個新增 glyph 使用原字輪廓或片段作主要來源，僅 ə、ɐ、ʒ 保留原創中心線結構。
+- 依維護者要求，把第一版偏均勻、偏直、縮字後偏細的 IPA 再調得更接近辰宇落雁體。[風格對照](../../proofs/quanfangwei-german-ipa-style.png) 隨目前版本更新；16 個新增 glyph 使用原字輪廓或片段作主要來源，僅 ə、ɐ、ʒ 保留原創中心線結構。
 - ɛ、ɪ、ʏ 從既有 ε、I、Y 輪廓按 Latin x-height 衍生，分別補回 3／6／8 units 的邊界筆重，以免縮小後比原 Latin 過細。ɔ 反射原 c 並補償傾斜；ʊ 使用原 U 與旋轉的單引號作兩端橫筆；ʁ 上下反射原 R，局部收短長出筆並補償傾斜，保持倒置 small-cap R 的底部字腔。
 - ŋ 由原 n 與 g 的下伸尾巴聯集；ʃ 沿用 f 的上勾與直筆、去除橫畫，接上原 j 的下勾；ʔ 保留問號主輪廓並延伸其下段，移除點。其接合輪廓數有自動檢查，避免浮點、斷筆或字腔消失。
 - ø 沿用原 o 並加入手寫斜線，以輪廓聯集避免交叉處白洞。ɡ 為原單層 g 的獨立 glyph 副本；普通 g 保持不變。兩者外觀相同是既有單層手寫風格所致，Unicode / glyph ID 並未混用。
@@ -62,7 +62,7 @@
 - 兩格式分別驗證 76 個 base/mark 組合：零 x/y advance、base advance 不變、ink 中心偏差不超過 3 units、固定 45-unit gap、下緣不裁切。另檢查停用 mark feature 後定位確實不同，確認不是僅靠 renderer 猜測位置。
 - 全部 10,512 個既有 glyph 的順序、完整 glyf 資料、hmtx/vmtx 不變；全部既有 Unicode mapping 保留。移除唯一新增 lookup 與新增 glyph classes 後，GPOS/GDEF 與原版 byte-identical；GSUB、MATH 及既有行距、授權 metadata 保留。hhea/vhea 只有因新 glyph 導致的 metrics 記錄數改變。
 - [瀏覽器檢查](german-ipa-browser.json)：Chrome 154，29 個 sample nodes 均由自訂 QuanFangwei 字型繪製，無 fallback。Canvas 確認 TTF／WOFF2 的六組指定組合 advance 相同。DOM labels 使用系統字型，並非樣字的一部分。
-- [瀏覽器樣張](../proofs/quanfangwei-german-ipa-browser.png)、[兩頁 PDF](../proofs/quanfangwei-german-ipa.pdf)、[可重新開啟的 HTML](../german-ipa-proof.html)：檢視大字形、16/24/32 px、TTF／WOFF2 貼附與既有中／日／德／法／數學混排。PDF 經 Poppler 逐頁渲染檢視無裁切；19 個 Unicode 可抽取，QFW 字型子集已嵌入。
+- [瀏覽器樣張](../../proofs/quanfangwei-german-ipa-browser.png)、[兩頁 PDF](../../proofs/quanfangwei-german-ipa.pdf)、[可重新開啟的 HTML](../../german-ipa-proof.html)：檢視大字形、16/24/32 px、TTF／WOFF2 貼附與既有中／日／德／法／數學混排。PDF 經 Poppler 逐頁渲染檢視無裁切；19 個 Unicode 可抽取，QFW 字型子集已嵌入。
 - 網站測試：128 項通過；涵蓋既有網站功能與新增 IPA manifest／版本化 proof 引用。
 - 既有 `verify_supplement_font.py` 通過；新增 `verify_german_ipa.py` 通過。兩格式重新建置 SHA 完全一致。新增 GitHub Actions 將網站測試、這兩個 verifier 與 byte-identical release rebuild 設為 PR／main 的 CI 檢查。
 
@@ -74,7 +74,7 @@
 python -m pip install -r tools/font/requirements.txt
 python tools/font/build_supplement_font.py
 python tools/font/verify_supplement_font.py
-python tools/font/verify_german_ipa.py --output tools/font/reports/german-ipa-results.json
+python tools/font/verify_german_ipa.py --output tools/font/reports/ipa-latin/german-ipa-results.json
 npm test
 ```
 

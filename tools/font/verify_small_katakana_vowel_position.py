@@ -21,7 +21,7 @@ BASE_MAIN = 'c92e280b97b32c71ea17c0d974254761adc9a8ab'
 FONT_REL = 'assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf'
 TTF = ROOT / FONT_REL
 WOFF2 = TTF.with_suffix('.woff2')
-REPORT = ROOT / 'tools/font/reports/small-katakana-vowel-position.md'
+REPORT = ROOT / 'tools/font/reports/japanese/small-katakana-vowel-position.md'
 BASE_HASHES = {
     'ttf': 'e902a5e108c8da8e0ea75939148c5f55df01d5399487d760fd94bd8d0647656c',
     'woff2': '15a21205d545b1d4e97162eae0a48f6b9430914ba8305be4ab497f01fd9b84c9',
@@ -217,8 +217,8 @@ def verify():
             *[f'- `{text}`: PASS.' for text in SAMPLES], '',
             'Comparisons: ' + '; '.join(f'`{s}`' for s in COMPARISONS) + '.', '',
             '## Proofs', '',
-            '- [Visible cells, centers, baseline and ink bounds](../proofs/quanfangwei-small-katakana-vowels-cell.png).',
-            '- [Version 1.034 BEFORE / Version 1.035 AFTER at 20, 32, 64 and 192 px, all requested special sounds and family comparisons](../proofs/quanfangwei-small-katakana-vowels-before-after.png).', '',
+            '- [Visible cells, centers, baseline and ink bounds](../../proofs/quanfangwei-small-katakana-vowels-cell.png).',
+            '- [Version 1.034 BEFORE / Version 1.035 AFTER at 20, 32, 64 and 192 px, all requested special sounds and family comparisons](../../proofs/quanfangwei-small-katakana-vowels-before-after.png).', '',
             'No external font outline used. No CSS/JS workaround (only the existing font URL cache token is bumped). No SQL/migration or production database changes.', '',
         ])
     print('PASS: only ァィゥェォ translated; exact dimensions/topology/960 advances retained')

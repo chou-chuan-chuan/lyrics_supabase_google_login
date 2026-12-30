@@ -158,7 +158,7 @@ def main():
     parser.add_argument('--output',type=Path);args=parser.parse_args()
     raw=args.baseline.read_bytes() if args.baseline else subprocess.check_output(['git','show',f'{BASE_COMMIT}:{REL}'],cwd=ROOT)
     assert hashlib.sha256(raw).hexdigest()==BASE_SHA
-    audit=json.loads((ROOT/'tools/font/reports/german-ipa-baseline.json').read_text())
+    audit=json.loads((ROOT/'tools/font/reports/ipa-latin/german-ipa-baseline.json').read_text())
     assert len(audit['rows'])==93 and audit['sha256']==BASE_SHA
     baseline=TTFont(BytesIO(raw)); cmap=baseline.getBestCmap()
     for row in audit['rows']:

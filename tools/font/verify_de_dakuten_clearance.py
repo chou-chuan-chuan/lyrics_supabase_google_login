@@ -113,7 +113,7 @@ def verify():
             assert positions == [('uni3066',960,0,0,0),('uni3099',0,0,-265,-87)],positions
             assert (positions[0][1]+positions[1][3],positions[1][4]) == (695,-87)
 
-        report=json.loads((ROOT/'tools/font/reports/de-dakuten-clearance.json').read_text())
+        report=json.loads((ROOT/'tools/font/reports/japanese/de-dakuten-clearance.json').read_text())
         assert report['base_main'] == BASE_MAIN and report['version'] == '1.027'
         assert report['old_offset'] == OLD_OFFSET and report['new_offset'] == EXPECTED_OFFSET
         assert report['additional_source_offset'] == 65 and report['additional_rendered_y'] == EXPECTED_RENDERED_DELTA

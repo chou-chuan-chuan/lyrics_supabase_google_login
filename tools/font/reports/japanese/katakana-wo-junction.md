@@ -34,4 +34,4 @@ python tools/font/verify_katakana_wo_junction.py
 python tools/font/render_katakana_wo_junction.py
 ```
 
-Visual proof: [`quanfangwei-katakana-wo-junction.png`](../proofs/quanfangwei-katakana-wo-junction.png).
+Visual proof: [`quanfangwei-katakana-wo-junction.png`](../../proofs/quanfangwei-katakana-wo-junction.png).

@@ -54,9 +54,9 @@ The selected dakuten remains compact at 32/64/192 px and visibly separates at 20
 
 ## Visual proofs
 
-- [20 / 32 / 64 / 192 px before/after](../proofs/quanfangwei-de-dakuten-clearance.png)
-- [+17 / +72 / +82 / +92 candidates](../proofs/quanfangwei-de-dakuten-clearance-candidates.png)
-- [Actual contours and nearest-distance witnesses](../proofs/quanfangwei-de-dakuten-clearance-geometry.png)
+- [20 / 32 / 64 / 192 px before/after](../../proofs/quanfangwei-de-dakuten-clearance.png)
+- [+17 / +72 / +82 / +92 candidates](../../proofs/quanfangwei-de-dakuten-clearance-candidates.png)
+- [Actual contours and nearest-distance witnesses](../../proofs/quanfangwei-de-dakuten-clearance-geometry.png)
 - [Machine-readable measurements](de-dakuten-clearance.json)
 
 Each size includes `て`, `で`, forced-decomposed `で`, and `け げ／せ ぜ／て で／と ど／へ べ`. **20/32/64 px visual QA: PASS**, with the 192 px diagnostic reviewed for compactness and outline identity.
@@ -65,7 +65,7 @@ The focused proof explicitly uses **HarfBuzz shaping and FreeType rasterization*
 
 ## Verification
 
-The focused [verifier](../verify_de_dakuten_clearance.py) checks the merged baseline hash, a positive geometric gap, the two exact permitted changes, all other glyphs/anchors/metrics, and forced precomposed/decomposed parity in both TTF and WOFF2. The bottom-alignment verifier retains its exact −56 oracle with one explicit +58 local `で` exception and invokes this focused check. Reverting to +17 fails the clearance requirement even though outlines technically do not intersect.
+The focused [verifier](../../verify_de_dakuten_clearance.py) checks the merged baseline hash, a positive geometric gap, the two exact permitted changes, all other glyphs/anchors/metrics, and forced precomposed/decomposed parity in both TTF and WOFF2. The bottom-alignment verifier retains its exact −56 oracle with one explicit +58 local `で` exception and invokes this focused check. Reverting to +17 fails the clearance requirement even though outlines technically do not intersect.
 
 All **21 font verifiers passed** (20 existing plus the focused clearance verifier). The master, bottom-alignment and scale-balance verifiers each ran the default canonical rebuild sequentially; all three reproduced TTF and WOFF2 byte-for-byte. Every other verifier ran against the completed output.
 

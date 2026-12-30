@@ -60,11 +60,11 @@ Yōon translations after derivation: `{'ゃ': (-79, -77), 'ゅ': (-105, -77), '�
 
 ## Proofs
 
-- [Normal lyric size, 32 px](../proofs/quanfangwei-kana-kanji-scale-balance.png)
-- [Small text, 20 px](../proofs/quanfangwei-kana-kanji-scale-balance-small.png)
-- [Large text, 64 px](../proofs/quanfangwei-kana-kanji-scale-balance-large.png)
-- [Identical 960-unit cell diagnostics](../proofs/quanfangwei-kana-kanji-same-em.png)
-- [Small kana, all 33 Hiragana yōon, voiced forms and marks](../proofs/quanfangwei-kana-kanji-derivatives.png)
+- [Normal lyric size, 32 px](../../proofs/quanfangwei-kana-kanji-scale-balance.png)
+- [Small text, 20 px](../../proofs/quanfangwei-kana-kanji-scale-balance-small.png)
+- [Large text, 64 px](../../proofs/quanfangwei-kana-kanji-scale-balance-large.png)
+- [Identical 960-unit cell diagnostics](../../proofs/quanfangwei-kana-kanji-same-em.png)
+- [Small kana, all 33 Hiragana yōon, voiced forms and marks](../../proofs/quanfangwei-kana-kanji-derivatives.png)
 
 Proofs use actual 1.025 and 1.026 TTFs at identical font sizes and baselines, with the original text unchanged. The measured factors were rendered before acceptance; no arbitrary alternative factor was substituted.
 

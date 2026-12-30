@@ -1,6 +1,6 @@
 # 荃方位補寫體 1.051 補字紀錄
 
-![上排依序為告和吿，下排是報告、報吿與裝飾符號](../proofs/quanfangwei-gao-floret.png)
+![上排依序為告和吿，下排是報告、報吿與裝飾符號](../../proofs/quanfangwei-gao-floret.png)
 
 | 字元 | 編碼 | 字形與排版 |
 | --- | --- | --- |

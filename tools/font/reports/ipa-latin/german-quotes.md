@@ -23,7 +23,7 @@ U+201D 的 ink 頂部比原來高 5 units，因此 top bearing 減 5，保持同
 - HarfBuzz 比對指定句子、德文／英文／法文引號、Ü／ü、IPA、中日文情境，glyph IDs、advances 與 offsets 不變。最初 1.036 QA 精確驗證並限定雙點與兩個上引號的例外，其他 glyph 維持完整比對。
 - 128 項網站測試、既有字型 verifier、19 個 IPA cmap 4/12 與 76 組組合定位。CI 要求正式 TTF／WOFF2 及 MODIFICATIONS 完全可重建。
 - [瀏覽器報告](german-quotes-browser.json)：六個樣字節點均使用自訂 QFW，TTF／WOFF2 字寬相同。包含指定句子、16／24／32 px、兩種引號配對。
-- [對照 PNG](../proofs/quanfangwei-german-quotes.png)、[HTML](../german-quotes-proof.html)、[PDF](../proofs/quanfangwei-german-quotes.pdf)。引號及 IPA PDF 重新渲染檢視，文字可抽取、QFW 子集嵌入。
+- [對照 PNG](../../proofs/quanfangwei-german-quotes.png)、[HTML](../../german-quotes-proof.html)、[PDF](../../proofs/quanfangwei-german-quotes.pdf)。引號及 IPA PDF 重新渲染檢視，文字可抽取、QFW 子集嵌入。
 - 版本、metadata、manifest、網站 CSS／字型快取引用統一 1.041。Ü／ü 間距與 IPA 瘦長音符號保留；無登入、資料庫或文字正規化改動。
 
 SHA 與比對證據：[1.041 的 german-ipa-results.json](https://github.com/chou-chuan-chuan/pastexam_supabase_google_login/blob/2e246a77524dacdfc338e337959f86b3976a8d0b/tools/font/reports/german-ipa-results.json) 的 `quote_revision`。
@@ -33,7 +33,7 @@ SHA 與比對證據：[1.041 的 german-ipa-results.json](https://github.com/cho
 ```sh
 python tools/font/build_supplement_font.py
 python tools/font/verify_supplement_font.py
-python tools/font/verify_german_ipa.py --output tools/font/reports/german-ipa-results.json
+python tools/font/verify_german_ipa.py --output tools/font/reports/ipa-latin/german-ipa-results.json
 npm test
 python tools/font/render_german_quotes.py
 node tools/font/render_german_quotes.cjs

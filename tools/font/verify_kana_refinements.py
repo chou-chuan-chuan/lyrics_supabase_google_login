@@ -19,7 +19,7 @@ BASE = '9b61867b073f1f90bce11ba0996f68febf7c47da'
 REL = 'assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf'
 TTF = ROOT / REL
 WOFF2 = TTF.with_suffix('.woff2')
-REPORT = ROOT / 'tools/font/reports/kana-refinements.md'
+REPORT = ROOT / 'tools/font/reports/japanese/kana-refinements.md'
 HASHES = {'ttf': '30ca99dfa4e828c8088afb7487404c00d3e4c7f56bcd14389d7064a61e6c4ccc',
           'woff2': 'dc4643763538bbcc26139acb12dc5aced48060632f503e640bebcf0c2955b204'}
 PATCHES = {'マ': (410, 105, 490, 180), 'ス': (490, 165, 535, 220)}
@@ -225,7 +225,7 @@ def verify():
         f'- All {count} other glyphs retain bit-identical outline bytes and metrics, including the five 1.035 small vowels and ャュョッ.',
         '- All source drawings, script scales, pressure, global alignment and spacing remain unchanged. Only the two handakuten GPOS mark anchors change in the layout tables.',
         '- TTF/WOFF2 parity; unchanged sample shaping; byte-identical canonical rebuild required by the default verifier.', '',
-        '[Junction before/after proof](../proofs/quanfangwei-katakana-junctions.png) · [Handakuten before/after proof](../proofs/quanfangwei-handakuten-spacing.png). Both include actual 20, 32, 64 and 192 px rendering.', '',
+        '[Junction before/after proof](../../proofs/quanfangwei-katakana-junctions.png) · [Handakuten before/after proof](../../proofs/quanfangwei-handakuten-spacing.png). Both include actual 20, 32, 64 and 192 px rendering.', '',
         '## Handakuten minimum ink clearance', '',
         '| Glyph | Before (units) | After (units) |', '|---|---|---|',
         *[f'| {c} | {a:.3f} | {b:.3f} |' for c, (a, b) in gaps.items()], '',

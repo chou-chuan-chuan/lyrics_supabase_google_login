@@ -26,7 +26,7 @@ from fontTools.ttLib.tables.ttProgram import Program
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_FONT = REPO_ROOT / "assets/fonts/chenyuluoyan/ChenYuluoyan-2.0-Thin.ttf"
 CURRENT_FONT = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-DEFAULT_REPORT = Path(__file__).resolve().parent / "reports/japanese_weight_audit.json"
+DEFAULT_REPORT = Path(__file__).resolve().parent / "reports/japanese/japanese_weight_audit.json"
 SOURCE_SHA256 = "1289e42a6d1ec995d0cb23aee89efc69fc95749fbd54a610057a3e992dc453db"
 SIZES = (16, 20, 24, 32, 48, 72, 96)
 SUPERSAMPLE = 4

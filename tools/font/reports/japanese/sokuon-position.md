@@ -35,8 +35,8 @@ Each sokuon translation is independently derived from its own accepted bounds an
 
 ## Visual QA
 
-- [Visible cells, guides, baseline and ink bounds](../proofs/quanfangwei-sokuon-cell-position.png).
-- [Version 1.031 / 1.032 at 20, 32, 64 and 192 px; all natural phrases and yōon comparisons](../proofs/quanfangwei-sokuon-before-after.png).
+- [Visible cells, guides, baseline and ink bounds](../../proofs/quanfangwei-sokuon-cell-position.png).
+- [Version 1.031 / 1.032 at 20, 32, 64 and 192 px; all natural phrases and yōon comparisons](../../proofs/quanfangwei-sokuon-before-after.png).
 - Both small forms now share the reviewed lower-left anchor; full-size bases and surrounding glyph placement remain unchanged.
 
 No external font outline, CSS/JS workaround, SQL or migration. Production database untouched.

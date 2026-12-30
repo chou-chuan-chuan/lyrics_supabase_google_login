@@ -14,7 +14,7 @@ from measure_hiragana_reference_metrics import measure
 from render_hiragana_master_v2_proofs import heading,FONT,PROOFS
 
 ROOT=Path(__file__).resolve().parents[2]
-REPORTS=ROOT/'tools/font/reports'
+REPORTS=ROOT/'tools/font/reports/japanese'
 KEYS=('width_em','height_em','center_x_em','center_y_em')
 REVIEWED_FLAGS={
     'う':'Tall narrow main gesture from the handwriting; width remains within the reference envelope.',
@@ -77,7 +77,7 @@ def main():
         writer=csv.writer(f,lineterminator='\n');writer.writerow(headers);writer.writerows(rows)
     lines=['# Version 1.025 — standard Japanese size normalization','',
         'Shape remains entirely from the complete maintainer Master v2. Absolute optical size is normalized against standard Japanese metrics; production 1.024 supplies continuity. The family renderer alone supplies stroke weight. No external font outline, curve, point, component or stroke is retained or installed. External font binaries were read from temporary files outside the repository.','',
-        '“Optical” measurements here mean actual ink bounding-box extent and its midpoint, not an ink-mass centroid. Coordinates are divided by each font’s UPM before comparison. Baseline bottom/top, normalized bounds and full-width cell occupancy are retained in the [scalar reference snapshot](../references/hiragana-metric-references.json).','',
+        '“Optical” measurements here mean actual ink bounding-box extent and its midpoint, not an ink-mass centroid. Coordinates are divided by each font’s UPM before comparison. Baseline bottom/top, normalized bounds and full-width cell occupancy are retained in the [scalar reference snapshot](../../references/hiragana-metric-references.json).','',
         '## References','']
     for key in ('noto','source_han'):
         r=refs[key];lines.append(f"- [{r['family']} {r['style']}]({r['provenance']}), {r['version']}, UPM {r['upm']}; SHA256 `{r['sha256']}`.")
@@ -101,7 +101,7 @@ def main():
     for c in TARGETS:
         r=refs['noto']['glyphs'][c];old=refs['production_1_024']['glyphs'][c];t=fits['glyphs'][c]['transform'];dev=summary['glyphs'][c]['deviation_em']
         lines.append(f"| {c} | Noto / Source Han JP Regular | 1000 | {r['width_em']:.4f} | {r['height_em']:.4f} | {r['center_x_em']:.4f} | {r['center_y_em']:.4f} | {fmt(old)} | {fmt(current[c])} | {t['scale']:.6f} | {t['dx']:+.4f} | {t['dy']:+.4f} | "+' / '.join(f'{dev[k]:+.6f}' for k in ('height_em','center_x_em','center_y_em'))+' |')
-    lines+=['','[Same-em metric-box proof](../proofs/quanfangwei-hiragana-standard-metrics.png): green reference box/center, blue new glyph/box/center, common gray em cell. No reference glyph outline is displayed.','',
+    lines+=['','[Same-em metric-box proof](../../proofs/quanfangwei-hiragana-standard-metrics.png): green reference box/center, blue new glyph/box/center, common gray em cell. No reference glyph outline is displayed.','',
         'Reproduce measurements with `measure_hiragana_reference_metrics.py --noto /outside/repo/NotoSansCJKjp-Regular.otf --source-han /outside/repo/SourceHanSansJP-Regular.otf`; run `normalize_hiragana_metrics.py`, rebuild canonically, render proofs, and verify with `verify_hiragana_metrics.py`. Measurement snapshots are reviewed data; the verifier does not regenerate them.']
     (REPORTS/'hiragana-standard-metrics.md').write_text('\n'.join(lines)+'\n')
     print(json.dumps(stats,indent=2));print('Rendered same-em proof, comparison CSV/Markdown and family/deviation JSON')

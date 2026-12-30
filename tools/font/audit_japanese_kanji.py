@@ -14,7 +14,7 @@ from fontTools.ttLib import TTFont
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FONT_PATH = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-REPORT_DIR = Path(__file__).resolve().parent / "reports"
+REPORT_DIR = Path(__file__).resolve().parent / "reports/japanese"
 JSON_REPORT = REPORT_DIR / "japanese_kanji_missing.json"
 MARKDOWN_REPORT = REPORT_DIR / "japanese_kanji_missing.md"
 INPUT_SUFFIXES = {".txt", ".lrc", ".json"}

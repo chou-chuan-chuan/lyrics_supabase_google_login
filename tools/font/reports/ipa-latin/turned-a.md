@@ -14,7 +14,7 @@
 - cmap、hmtx、vmtx、hhea、vhea、GPOS、GDEF、GSUB、MATH 逐表 byte-identical；HarfBuzz 比對 e／ə／ɐ、德語詞例、組合符號、引號、雙點與中日文的 glyph IDs、advances、offsets 不變。
 - 持續驗證最初 1.036 SHA 和 93 筆 audit，19 個基礎 IPA 的 cmap format 4／12 非零 glyph、76 組零 advance 組合定位；既有字型 verifier 與 128 項網站測試。
 - [瀏覽器報告](turned-a-browser.json)：六個樣字節點均確實使用 QFW，自訂 TTF／WOFF2 寬度相同，無頁面錯誤。包含 16／24／32 px 和 `ɐ̯`。
-- [前後對照 PNG](../proofs/quanfangwei-turned-a.png)、[HTML](../turned-a-proof.html)、[PDF](../proofs/quanfangwei-turned-a.pdf)。另重新輸出完整 IPA 樣張。PDF 共三頁逐頁渲染檢視，QFW 子集嵌入、Unicode 文字可抽取。
+- [前後對照 PNG](../../proofs/quanfangwei-turned-a.png)、[HTML](../../turned-a-proof.html)、[PDF](../../proofs/quanfangwei-turned-a.pdf)。另重新輸出完整 IPA 樣張。PDF 共三頁逐頁渲染檢視，QFW 子集嵌入、Unicode 文字可抽取。
 - 正式 TTF／WOFF2 與 MODIFICATIONS 必須可完全重建，CI 同樣檢查。版本 metadata、manifest、CSS 與網站引用快取版本統一為 1.042。
 
 最新 SHA 及逐字形結果：[1.042 的 german-ipa-results.json](https://github.com/chou-chuan-chuan/pastexam_supabase_google_login/blob/9b896f7a5475e05ab81f8163222968e67224d85c/tools/font/reports/german-ipa-results.json) 的 `turned_vowels_revision`。
@@ -24,7 +24,7 @@
 ```sh
 python tools/font/build_supplement_font.py
 python tools/font/verify_supplement_font.py
-python tools/font/verify_german_ipa.py --output tools/font/reports/german-ipa-results.json
+python tools/font/verify_german_ipa.py --output tools/font/reports/ipa-latin/german-ipa-results.json
 npm test
 python tools/font/render_turned_a.py
 node tools/font/render_turned_a.cjs

@@ -19,7 +19,7 @@ from japanese.build_kana import bounds
 from kana_sources.full_data import YOON_SMALL_KANA_OFFSETS
 
 PROOFS = ROOT / 'tools/font/proofs'
-REPORTS = ROOT / 'tools/font/reports'
+REPORTS = ROOT / 'tools/font/reports/japanese'
 FONT = ROOT / FONT_REL
 PAPER, INK, ACCENT, MUTED = '#fffdf9', '#211b28', '#72364d', '#736c76'
 
@@ -145,11 +145,11 @@ def report():
               'CSS/JS and application/database code remain unchanged.', '',
               'Yōon translations after derivation: `'+repr(YOON_SMALL_KANA_OFFSETS)+'`.', '',
               '## Proofs', '',
-              '- [Normal lyric size, 32 px](../proofs/quanfangwei-kana-kanji-scale-balance.png)',
-              '- [Small text, 20 px](../proofs/quanfangwei-kana-kanji-scale-balance-small.png)',
-              '- [Large text, 64 px](../proofs/quanfangwei-kana-kanji-scale-balance-large.png)',
-              '- [Identical 960-unit cell diagnostics](../proofs/quanfangwei-kana-kanji-same-em.png)',
-              '- [Small kana, all 33 Hiragana yōon, voiced forms and marks](../proofs/quanfangwei-kana-kanji-derivatives.png)', '',
+              '- [Normal lyric size, 32 px](../../proofs/quanfangwei-kana-kanji-scale-balance.png)',
+              '- [Small text, 20 px](../../proofs/quanfangwei-kana-kanji-scale-balance-small.png)',
+              '- [Large text, 64 px](../../proofs/quanfangwei-kana-kanji-scale-balance-large.png)',
+              '- [Identical 960-unit cell diagnostics](../../proofs/quanfangwei-kana-kanji-same-em.png)',
+              '- [Small kana, all 33 Hiragana yōon, voiced forms and marks](../../proofs/quanfangwei-kana-kanji-derivatives.png)', '',
               'Proofs use actual 1.025 and 1.026 TTFs at identical font sizes and baselines, with the original text unchanged. '
               'The measured factors were rendered before acceptance; no arbitrary alternative factor was substituted.', '',
               '## Provenance', '',

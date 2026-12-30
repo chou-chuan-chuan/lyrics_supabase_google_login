@@ -1274,7 +1274,7 @@
         "U+032F",
         "U+0329"
       ],
-      "style": "16 source-outline-based glyphs; schwa/turned-a/ezh authored with native-like pressure. See reports/german-ipa.md and proofs/quanfangwei-german-ipa-style.png"
+      "style": "16 source-outline-based glyphs; schwa/turned-a/ezh authored with native-like pressure. See reports/ipa-latin/german-ipa.md and proofs/quanfangwei-german-ipa-style.png"
     },
     "ipa_extensions": {
       "characters": "ɥ",
@@ -1294,7 +1294,7 @@
     ],
     "metric_references": "references/hiragana-metric-references.json",
     "metric_targets": "references/hiragana-metric-targets.json",
-    "metric_report": "reports/hiragana-standard-metrics.md"
+    "metric_report": "reports/japanese/hiragana-standard-metrics.md"
   },
   "kana_han_balance": {
     "version": "1.026",
@@ -1303,7 +1303,7 @@
     "source": "kana_sources/han_balance.py",
     "metrics": "references/kana-kanji-balance-metrics.json",
     "metrics_sha256": "30bd110983e4cc1348168b69b774e124995b5aef66f396c39a4a74e24180ee01",
-    "report": "reports/kana-kanji-scale-balance.md",
+    "report": "reports/japanese/kana-kanji-scale-balance.md",
     "proof": "proofs/quanfangwei-kana-kanji-scale-balance.png",
     "hiragana_scale": 0.894078195335,
     "katakana_scale": 0.946843040146,
@@ -1332,7 +1332,7 @@
     "moved_mapped_glyphs": 185,
     "moved_existing_unmapped_mark_variants": 2,
     "preserves": "All 1.026 source topology, scale factors, pressure, x coordinates, widths, heights, advances, Han glyphs and global metrics",
-    "report": "tools/font/reports/kana-bottom-alignment.md",
+    "report": "tools/font/reports/japanese/kana-bottom-alignment.md",
     "proof": "tools/font/proofs/quanfangwei-kana-bottom-alignment.png"
   },
   "de_dakuten_clearance": {
@@ -1348,7 +1348,7 @@
     "minimum_clearance_units": 51.22499389946279,
     "global_kana_shift": -56,
     "scope": "Only uni3067 mark-component Y and uni3066 GPOS base-anchor Y; all other glyphs, anchors and metrics unchanged",
-    "report": "tools/font/reports/de-dakuten-clearance.md",
+    "report": "tools/font/reports/japanese/de-dakuten-clearance.md",
     "proof": "tools/font/proofs/quanfangwei-de-dakuten-clearance.png"
   },
   "do_base_clearance": {
@@ -1376,7 +1376,7 @@
     "new_minimum_clearance": 78.80000000000001,
     "bottom_alignment_difference": 0,
     "embolden": 0,
-    "report": "tools/font/reports/do-base-clearance.md",
+    "report": "tools/font/reports/japanese/do-base-clearance.md",
     "proof": "tools/font/proofs/quanfangwei-do-base-clearance.png",
     "preserves": "Original と center-lines and topology, fixed kana bottom and advances, shared dakuten design and placement, all other kana/Han, Version 1.027 bottom and te/de correction, Version 1.028 odoru correction"
   },
@@ -1394,7 +1394,7 @@
     "dy": -17.499875,
     "embolden": 0,
     "advance": 826,
-    "report": "tools/font/reports/kanji-odoru-optical-size.md",
+    "report": "tools/font/reports/japanese/kanji-odoru-optical-size.md",
     "proof": "tools/font/proofs/quanfangwei-kanji-odoru-optical-size.png",
     "preserves": "Every existing glyph, all kana and 1.027 te/de attachment, all layout/global metrics; only U+8E0A cmap gains a source-preserving derived glyph"
   },
@@ -1418,7 +1418,7 @@
     },
     "construction": "Post-scale translation only; existing small-form geometry, pressure and 960-unit advances preserved. All other glyphs unchanged.",
     "verifier": "verify_sokuon_position.py",
-    "report": "reports/sokuon-position.md"
+    "report": "reports/japanese/sokuon-position.md"
   },
   "math_refinement": {
     "version": "1.034",
@@ -1465,14 +1465,14 @@
     },
     "construction": "Post-scale/pressure translation only, before unchanged global Japanese bottom alignment; size, topology, weight and 960-unit advances preserved. All other glyphs unchanged.",
     "verifier": "verify_small_katakana_vowel_position.py",
-    "report": "reports/small-katakana-vowel-position.md"
+    "report": "reports/japanese/small-katakana-vowel-position.md"
   },
   "katakana_junction_refinement": {
     "version": "1.036",
     "changed_bases": "マス",
     "inherited_composite": "ズ",
     "description": "Trim protruding approach terminal in マ and branch start in ス; preserve all edges outside local junction regions, original bounds, pressure and 960 advances.",
-    "report": "reports/kana-refinements.md",
+    "report": "reports/japanese/kana-refinements.md",
     "verifier": "verify_kana_refinements.py"
   },
   "handakuten_spacing": {

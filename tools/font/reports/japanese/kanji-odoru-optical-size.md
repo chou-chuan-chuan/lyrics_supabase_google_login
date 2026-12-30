@@ -74,7 +74,7 @@ All requested structural comparators are available. They are measured and shown 
 
 ## Visual QA
 
-[Production-like proof](../proofs/quanfangwei-kanji-odoru-optical-size.png) includes before, all three candidates and final, with all required lines at **20 / 32 / 64 px**, a **192 px** glyph diagnostic, and a large technical panel. The technical panel overlays old/new ink boxes in the same original 826-unit advance cell, ink-box center crosses, baseline and unchanged Han median bottom/top guides. Pink is old, blue is new.
+[Production-like proof](../../proofs/quanfangwei-kanji-odoru-optical-size.png) includes before, all three candidates and final, with all required lines at **20 / 32 / 64 px**, a **192 px** glyph diagnostic, and a large technical panel. The technical panel overlays old/new ink boxes in the same original 826-unit advance cell, ink-box center crosses, baseline and unchanged Han median bottom/top guides. Pink is old, blue is new.
 
 The proof uses the production font with HarfBuzz shaping and FreeType rasterization. A proof-only glyph-ID-to-PUA cmap permits faithful HarfBuzz offsets even on Pillow without libraqm; it does not alter repository font binaries. TTF/decoded WOFF2 glyph/layout equality is verified. These PNGs document this rasterizer; browser anti-aliasing can vary.
 

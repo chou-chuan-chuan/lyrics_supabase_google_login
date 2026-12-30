@@ -76,7 +76,7 @@ Comparisons: `ャ　ュ　ョ　ッ`; `ァ　ィ　ゥ　ェ　ォ`; `キャ　�
 
 ## Proofs
 
-- [Visible cells, centers, baseline and ink bounds](../proofs/quanfangwei-small-katakana-vowels-cell.png).
-- [Version 1.034 BEFORE / Version 1.035 AFTER at 20, 32, 64 and 192 px, all requested special sounds and family comparisons](../proofs/quanfangwei-small-katakana-vowels-before-after.png).
+- [Visible cells, centers, baseline and ink bounds](../../proofs/quanfangwei-small-katakana-vowels-cell.png).
+- [Version 1.034 BEFORE / Version 1.035 AFTER at 20, 32, 64 and 192 px, all requested special sounds and family comparisons](../../proofs/quanfangwei-small-katakana-vowels-before-after.png).
 
 No external font outline used. No CSS/JS workaround (only the existing font URL cache token is bumped). No SQL/migration or production database changes.
