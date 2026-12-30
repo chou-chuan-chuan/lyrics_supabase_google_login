@@ -2,7 +2,7 @@
 
 各節記錄該次發行的字形、量測值與驗收方式。初期手稿和中間版本可供比較，現行建置依據請見[建置工具](README.md)、[字形清單](glyph_manifest.json)和[修改紀錄](../../assets/fonts/quanfangwei-supplement/MODIFICATIONS.md)。
 
-[回到網站說明](../../README.md) · [校樣索引](proofs/README.md) · [驗證報告](reports/README.md)
+[回到網站說明](../../README.md) · [Python 工具索引](TOOLS.md) · [校樣索引](proofs/README.md) · [驗證報告](reports/README.md)
 
 ## 近期補字與標點
 
@@ -169,21 +169,21 @@ U+61D0 `懐` 結合辰宇落雁體原生 `懷` 的上／左結構與原生 `衣`
 - 使用 16／20／24／32／48／72／96 px、4× supersampling 與固定 alpha threshold 比對官方辰宇落雁 Han reference 的 horizontal／vertical effective stroke weight 與 ink density。
 - 新增 pressure-only normalization layer，只比例調整 `width`、`start_width`、`end_width`；大平假名 ×1.10、小平假名繼承 ×1.10、片假名 ×1.14、dakuten ×1.10、handakuten ×1.20、長音 `ー` ×1.10。
 - 46 個 `USER_HANDWRITING_REFINED` points、stroke count、topology hash，以及現有 per-glyph optical scale/dx/dy 全部保持不變。`ゝ ゞ ヽ ヾ`、`々`、`・`、`〆` 與 source-derived Han 不加粗。
-- Deterministic audit／verifier：`tools/font/audit_japanese_weight.py`、`tools/font/verify_japanese_weight.py`。人工 proof：[quanfangwei-japanese-weight-before-after-proof.png](proofs/archive/quanfangwei-japanese-weight-before-after-proof.png)。
+- Deterministic audit／verifier：[`audit_japanese_weight.py`](metrics/audit_japanese_weight.py)、[`verify_japanese_weight.py`](checks/japanese/verify_japanese_weight.py)。人工 proof：[quanfangwei-japanese-weight-before-after-proof.png](proofs/archive/quanfangwei-japanese-weight-before-after-proof.png)。
 
 ### 1.018 — 漢字「容」
 
 - U+5BB9 `容` 保留官方辰宇落雁來源 drawing，shared code point 只改映射到獨立 derived copy。
 - Derived copy 使用 `scale_x=1.00`、`scale_y=1.00`、`dx=+19.45`、`dy=+35`；advance 872 不變。因 outline 平移，LSB／RSB 由來源的 85／126 改為 104／107。
 - 不修改其他 Han，也不修改 `USER_HANDWRITING_REFINED` 46 平假名 topology。
-- Proof：[quanfangwei-yong-alignment-proof.png](proofs/archive/quanfangwei-yong-alignment-proof.png)；verifier：`python tools/font/verify_yong_alignment.py`。
+- Proof：[quanfangwei-yong-alignment-proof.png](proofs/archive/quanfangwei-yong-alignment-proof.png)；verifier：`(cd tools/font && python -m checks.japanese.verify_yong_alignment)`。
 
 ### 1.020 — 漢字「奥」
 
 - U+5965 `奥` 保留官方辰宇落雁 source drawing，shared code point 映射到獨立 derived optical copy；原始 `uni5965` drawing 與 glyph-order prefix 不變。
 - U+5967 `奧` 是主要視覺 reference：bounds `(122,-53,668,761)`、ink `546×814`、center `(395,354)`、advance 790、LSB／RSB 122／122。其他 Han sample 只作 secondary context。
 - Derived copy 使用 non-uniform `scale_x=0.921976`、`scale_y=0.855348`、`dx=+9`、`dy=+34.5`，再套用 4-unit boundary embolden；advance 790。Final bounds 約 `(122.75,-53,668,760.75)`、ink `545.25×813.75`、center `(395.375,353.875)`，LSB／RSB 122／122，與 authoritative `奧` 的 `546×814`、center `(395,354)`、LSB／RSB 122／122 僅剩 TrueType rounding 差異。
-- 不修改其他 Han、平假名、片假名或 stroke-weight layer。瀏覽器正式 WOFF2 proof `tools/font/oku-browser-proof.html` 是視覺驗收依據；Pillow PNG 僅作診斷。Verifier：`python tools/font/verify_oku_optical_alignment.py`。
+- 不修改其他 Han、平假名、片假名或 stroke-weight layer。瀏覽器正式 WOFF2 proof `tools/font/oku-browser-proof.html` 是視覺驗收依據；Pillow PNG 僅作診斷。Verifier：`(cd tools/font && python -m checks.japanese.verify_oku_optical_alignment)`。
 
 ### 1.021 至 1.022 — 手寫き與や
 
@@ -197,7 +197,7 @@ U+61D0 `懐` 結合辰宇落雁體原生 `懷` 的上／左結構與原生 `衣`
 - 這是字型輪廓在自身 glyph cell 內的定位，不是 ligature、negative advance、pair-specific kerning 或 CSS／JavaScript workaround；未使用外部日文字型 outline。
 - Proof：[quanfangwei-yoon-position-proof.png](proofs/archive/quanfangwei-yoon-position-proof.png)、[quanfangwei-yoon-cell-diagnostic.png](proofs/archive/quanfangwei-yoon-cell-diagnostic.png)、[quanfangwei-yoon-before-after-proof.png](proofs/archive/quanfangwei-yoon-before-after-proof.png)；[現行字組檢查](archive/japanese/README.md#平假名字組驗證)使用 `--case yoon_position`。
 - 同版另有獨立授權的 `お` source-topology revision：維護者手寫 reference 取代舊 8-branch source，`ぉ` 由新 source 以普通小假名路徑重建，不進入 `YOON_SMALL_KANA_OFFSETS`。Proof：[quanfangwei-hiragana-o-proof.png](proofs/archive/quanfangwei-hiragana-o-proof.png)；[現行字組檢查](archive/japanese/README.md#平假名字組驗證)使用 `--case o`。
-- `壁`、`堅` 另各自使用 scale 1.00、dx 0 的 source-preserving optical copy；Version 1.024 再把 dy 調至 +97／+55，只修正混合 CJK 行文字中過低的位置。source glyph 仍完整保留，未改輪廓 topology、advance、全域 baseline 或 line metrics。Proof：[quanfangwei-cjk-vertical-alignment-proof.png](proofs/archive/quanfangwei-cjk-vertical-alignment-proof.png)；verifier：`python tools/font/verify_cjk_vertical_alignment.py`。
+- `壁`、`堅` 另各自使用 scale 1.00、dx 0 的 source-preserving optical copy；Version 1.024 再把 dy 調至 +97／+55，只修正混合 CJK 行文字中過低的位置。source glyph 仍完整保留，未改輪廓 topology、advance、全域 baseline 或 line metrics。Proof：[quanfangwei-cjk-vertical-alignment-proof.png](proofs/archive/quanfangwei-cjk-vertical-alignment-proof.png)；verifier：`(cd tools/font && python -m checks.japanese.verify_cjk_vertical_alignment)`。
 
 ### 1.024 — 依手稿修整假名與漢字
 
@@ -209,7 +209,7 @@ U+61D0 `懐` 結合辰宇落雁體原生 `懷` 的上／左結構與原生 `衣`
 - `う` 採 `[4,15]` 兩筆 source，保留原圖窄長比例，取消舊 x/y 不同比例光學拉伸；`ぅ` 走一般 0.72 scale／shared `(0,-12)`；`ゔ` 共用新版 base 與原 `uni3099`，bounds-derived dakuten x=618、y=-125。
 - `あ／い／さ／き／と／り` 直接以新維護者 reference sheets 的黑色外框作幾何依據，量測外框後建立乾淨 center-lines，再由 renderer 套用專案筆觸。`あ／い／さ／き／と／り` 分別為 3／2／3／4／2／2 strokes，皆使用 identity optical transform；新版 `き` 明確取代 Version 1.021。`ぁ／ぃ` 是普通小假名衍生，`ざ／ぎ／ど` 共用原 dakuten，`きゃ／きゅ／きょ`、`ぎゃ／ぎゅ／ぎょ`、`りゃ／りゅ／りょ` 保留兩個獨立 full-width Unicode cells。
 - `壁／堅` 保留原 drawing、advance 與 x placement，只將 dy `+45／+35 → +97／+55`；final bounds `(90,-15,796,849)`／`(84,-15,742,764)`，bottom 對齊。沒有全域 CJK baseline／line metrics 變更。
-- 原圖忠實度 proof：[quanfangwei-handwriting-fidelity-proof.png](proofs/archive/quanfangwei-handwriting-fidelity-proof.png) 並排原圖、前次 PR、新 TTF 與疊圖，僅使用等比例對齊。Ink overlap 是輪廓診斷而非主觀相似度；`verify_handwriting_fidelity.py` 比較八個 base／八個衍生字以外的所有 outlines 和 metrics。
+- 原圖忠實度 proof：[quanfangwei-handwriting-fidelity-proof.png](proofs/archive/quanfangwei-handwriting-fidelity-proof.png) 並排原圖、前次 PR、新 TTF 與疊圖，僅使用等比例對齊。Ink overlap 是輪廓診斷而非主觀相似度；[`verify_handwriting_fidelity.py`](checks/japanese/verify_handwriting_fidelity.py) 比較八個 base／八個衍生字以外的所有 outlines 和 metrics。
 - 其他 proof：[quanfangwei-hiragana-o-proof.png](proofs/archive/quanfangwei-hiragana-o-proof.png)、[quanfangwei-hiragana-su-proof.png](proofs/archive/quanfangwei-hiragana-su-proof.png)、[quanfangwei-hiragana-u-proof.png](proofs/archive/quanfangwei-hiragana-u-proof.png)、[quanfangwei-hiragana-maintainer-batch-proof.png](proofs/archive/quanfangwei-hiragana-maintainer-batch-proof.png)、[quanfangwei-cjk-vertical-alignment-proof.png](proofs/archive/quanfangwei-cjk-vertical-alignment-proof.png)，位於 `tools/font/proofs/`。
 
 ## 來源與校樣驗證

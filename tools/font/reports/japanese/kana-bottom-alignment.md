@@ -102,7 +102,7 @@ The mixed proofs contain all eight requested lines plus six existing lyric fixtu
 
 ## Initial bottom-stage validation (current follow-up results in the focused report)
 
-All **20 font verifier entry points passed**: the 19 existing verifiers plus [verify_kana_bottom_alignment.py](../../verify_kana_bottom_alignment.py). The new verifier uses immutable 1.026 as an independent point-by-point oracle. Historical center gates still check the accepted pre-translation stage and also enforce the new bottom target.
+All **20 font verifier entry points passed**: the 19 existing verifiers plus [verify_kana_bottom_alignment.py](../../checks/japanese/verify_kana_bottom_alignment.py). The new verifier uses immutable 1.026 as an independent point-by-point oracle. Historical center gates still check the accepted pre-translation stage and also enforce the new bottom target.
 
 The master, scale-balance and bottom-alignment verifiers each ran their default canonical rebuild sequentially and confirmed byte-identical TTF and WOFF2. Full-glyph TTF/WOFF2 parity, source preservation, shaping, collision and clipping checks passed.
 

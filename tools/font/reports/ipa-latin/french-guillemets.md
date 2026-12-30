@@ -64,7 +64,7 @@ are inherited from their respective original source glyphs.
 ## Proof and visual review
 
 [Native-only PNG proof](../../proofs/quanfangwei-french-guillemets.png) and
-[renderer](../../render_french_guillemets_proof.py).
+[renderer](../../renderers/ipa_latin/render_french_guillemets_proof.py).
 
 All nine requested sample rows are rendered at actual 16, 20, 32, 64 and
 192 px, including isolated marks, `< / >` comparisons, all three French
@@ -88,7 +88,7 @@ the proof shows only the generated native AFTER glyphs.
 
 ## Regression validation
 
-[Dedicated verifier](../../verify_french_guillemets.py) and
+[Dedicated verifier](../../checks/ipa_latin/verify_french_guillemets.py) and
 [machine-readable measurements and immutable hashes](french-guillemets.json).
 
 The verifier checks every existing glyph's complete coordinates, flags,

@@ -22,17 +22,25 @@ jobs:
           node-version: '22'
       - run: pip install -r tools/font/requirements.txt
       - run: npm test
-      - name: Test historical proof tools and Hiragana cases
+      - name: Test font modules, historical proof tools and Hiragana cases
         run: python -m unittest discover -s tools/font/tests -v
       - run: python tools/font/verify_supplement_font.py
-      - run: python tools/font/verify_katakana_wo_junction.py
-      - run: python tools/font/verify_german_ipa.py
-      - run: python tools/font/verify_exclamdown.py
-      - run: python tools/font/verify_han_you.py
-      - run: python tools/font/verify_square_brackets.py
-      - run: python tools/font/verify_simulator_symbols.py
-      - run: python tools/font/verify_french_ipa.py
-      - run: python tools/font/verify_gao_floret.py
+      - run: python -m checks.japanese.verify_katakana_wo_junction
+        working-directory: tools/font
+      - run: python -m checks.ipa_latin.verify_german_ipa
+        working-directory: tools/font
+      - run: python -m checks.ipa_latin.verify_exclamdown
+        working-directory: tools/font
+      - run: python -m checks.han_symbols.verify_han_you
+        working-directory: tools/font
+      - run: python -m checks.han_symbols.verify_square_brackets
+        working-directory: tools/font
+      - run: python -m checks.math.verify_simulator_symbols
+        working-directory: tools/font
+      - run: python -m checks.ipa_latin.verify_french_ipa
+        working-directory: tools/font
+      - run: python -m checks.han_symbols.verify_gao_floret
+        working-directory: tools/font
       - name: Verify reproducible release artifacts
         run: |
           python tools/font/build_supplement_font.py

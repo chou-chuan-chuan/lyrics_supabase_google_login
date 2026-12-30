@@ -2,17 +2,42 @@
 
 [建置環境與命令](#環境與命令) · [平假名字組驗證](#平假名字組驗證) · [日文歷史工具](archive/japanese/README.md) · [字型版本沿革](HISTORY.md) · [校樣索引](proofs/README.md) · [驗證報告](reports/README.md) · [授權](../../assets/fonts/quanfangwei-supplement/OFL.txt)
 
-要驗證目前的字型，請使用下方的[建置命令](#環境與命令)及[專案 CI](../../.github/workflows/font-qa.yml)。各版本章節保留當時的流程。重現舊版時，請在獨立工作目錄使用該版本的程式與字型，以免覆寫現有檔案。
+驗證目前發行版請依[建置命令](#環境與命令)及[專案 CI](../../.github/workflows/font-qa.yml) 執行。各版本章節記錄當時的流程，指令已依現行目錄更新。部分檢查只適用於特定版本。重現舊版時，請在獨立工作目錄使用該版本的程式、字型及 README，以免覆寫現有檔案。
+
+## 工具導覽
+
+[92 支 Python 工具索引](TOOLS.md)列出各檔案的位置與用途。建置、主驗證、一般校樣與平假名 `--case` 四個入口仍在 `tools/font/`，歷史比對使用的 `math_refinement.py` 和 `quantum_symbols.py` 也留在原處。
+
+| 想做的事 | 目錄 |
+| --- | --- |
+| 建構與修整字形 | [glyphs/](glyphs/) |
+| 分析字形、量測或稽核覆蓋率 | [metrics/](metrics/) |
+| 調整筆記公式、註解與圖表排版 | [layout/](layout/) |
+| 產生校樣 | [renderers/](renderers/) |
+| 驗證字形與排版 | [checks/](checks/) |
+
+校樣和驗證各按主題分成 `japanese/`、`ipa_latin/`、`math/`、`han_symbols/`。產圖和稽核工具可能覆寫既有校樣與報告，[`glyphs/normalize_hiragana_metrics.py`](glyphs/normalize_hiragana_metrics.py) 會回寫手稿參數。
+
+在 `tools/font/` 內用 `python -m` 執行子目錄中的工具，例如 `python -m checks.ipa_latin.verify_german_ipa` 會檢查歷史發行版的德語 IPA。下方的 shell 指令從專案根目錄執行，括號內的 `cd` 只對該行生效。PowerShell 可改用以下寫法。
+
+```powershell
+Push-Location tools/font
+try {
+    python -m checks.ipa_latin.verify_german_ipa
+} finally {
+    Pop-Location
+}
+```
 
 ## Shared quantum-note layout
 
-[`note_math_layout.py`](note_math_layout.py) contains the geometry used by the reconstructed quantum notes: native U+0302 hats, vector accents, extensible radicals, relation spacing, full-size complex-conjugate stars, right-side integral/contour-integral bounds, native fraction axis, and ink-aware measurement. The note layout was calibrated with font version 1.036. Ordinary superscripts remain 65% in the notes, and sum limits remain stacked.
+[`layout/note_math_layout.py`](layout/note_math_layout.py) contains the geometry used by the reconstructed quantum notes: native U+0302 hats, vector accents, extensible radicals, relation spacing, full-size complex-conjugate stars, right-side integral/contour-integral bounds, native fraction axis, and ink-aware measurement. The note layout was calibrated with font version 1.036. Ordinary superscripts remain 65% in the notes, and sum limits remain stacked.
 
 The notes renderer imports a byte-identical local copy of this module. It passes measured `(width, ascent, descent)` tuples to `integral_geometry` only for `∫`/`∮`, draws the operator at 1.35× and limits at 0.55×, and uses the returned offsets in downward-positive canvas coordinates. For a conjugate, draw `*` at full math size at `base_width + 1` and `baseline - rise`, where `rise` comes from `conjugate_geometry(base_ascent, size)`. Keep ordinary exponents on their existing script path. Fractions use `fraction_axis` and `fraction_metrics` together so their enclosing boxes match the shifted line.
 
 ```sh
-python tools/font/verify_note_math_layout.py
-python tools/font/render_note_math_proof.py
+(cd tools/font && python -m checks.math.verify_note_math_layout)
+(cd tools/font && python -m renderers.math.render_note_math_proof)
 ```
 
 [Native proof](proofs/quanfangwei-note-operators.png) · [Integration report](reports/math/note-math-layout.json). All original 208 equation strings and six topic sheets are preserved; the general Gaussian identity adds one displayed equation. No lecture PDF or full note content is needed by this reusable module or committed with it.
@@ -51,14 +76,14 @@ The short hook is additionally lifted by 0.18 × equation size along the existin
 
 ### Figure label clearance
 
-[`note_figure_layout.py`](note_figure_layout.py) supplies small offsets for specific diagram label roles: fixed-position text below a sinusoid, spectrum/packet widths, a sinc zero, an optical angle, spreading widths, and the beat-envelope axis label. The renderer measures native label ink and reserves its actual bottom extent before placing the next paragraph. Curves, axes, label wording and font sizes are preserved.
+[`layout/note_figure_layout.py`](layout/note_figure_layout.py) supplies small offsets for specific diagram label roles: fixed-position text below a sinusoid, spectrum/packet widths, a sinc zero, an optical angle, spreading widths, and the beat-envelope axis label. The renderer measures native label ink and reserves its actual bottom extent before placing the next paragraph. Curves, axes, label wording and font sizes are preserved.
 
 `gaussian_comparison_panels` lays out the Fourier example (W05) with the spatial density on the left and the spectral density on the right. Both peaks have the same schematic height; the two arrows end exactly on the curves at 1/e of the peak. A deep-purple (#5B308B) “Example : Gaussian Wave Packet” heading sits directly to the left of the g(k) assumption on a shared baseline, with an 18-unit gap. The heading and formula retain their original sizes (22 and 20). The complete four-line inverse-Fourier derivation and boxed f(x) result precede this comparison. The substitution and completing-the-square steps use purple (#5B308B); the Gaussian identity and an added general form use deep green (#20552F); the boxed result retains dark red. The general identity includes linear and constant terms, with a > 0 and complex b,c, and is checked against numerical integration. The purple header gives |f(x)|² = (π/α) exp[−x²/(2α)] and, directly to its right, |g(k)|² = exp[−2α(k−k₀)²], at the same baseline and size. The captions give the analytical full widths, Δx = 2√(2α) and Δk = 2/√(2α). `spectrum_note_frame` reserves an upper-right area for the deep-green definition, distinguishing these widths from standard deviations. It explicitly identifies σx = √α as the position standard deviation and σk = 1/(2√α) as the wave-number standard deviation, and states Δx = 2√2 σx and Δk = 2√2 σk. The existing `spectrum_width_arrow_y` helper remains available to unpaired spectra.
 
 The local renderer measures every formula and annotation, checks 24 label rows against diagram strokes, and preserves all 208 original display equations and sizes. The paired diagram reserves 285 canvas units; the added integral expands the first sheet's left column. Page 1's right-column content and pages 2–6 are unchanged. There are still six pages. The first sheet grows from 2380 to 2460 canvas units for the added general identity; its right-column content is unchanged. The first sheet subtitle is black. Its first basic-relation equation is restored to dark red (#8B1E2D), and the second to purple (#5B308B), following the requested original palette.
 
 ```sh
-python tools/font/verify_gaussian_comparison.py
+(cd tools/font && python -m checks.math.verify_gaussian_comparison)
 ```
 
 [Fourier side note](proofs/note-fourier-side-annotation.png) · [Example heading](proofs/note-gaussian-example-heading.png) · [Gaussian density comparison](proofs/note-gaussian-comparison.png) · [Derivation and general identity](proofs/note-gaussian-derivation-order.png).
@@ -66,8 +91,8 @@ python tools/font/verify_gaussian_comparison.py
 The earlier label-offset integration audit checked 13 adjusted labels against the actual SVG strokes with 2 canvas units of clearance, including stroke thickness. It uses exact segment/box intersections and 64 samples per cubic curve, complemented by visual inspection of all 27 figure groups. Other text is not globally displaced.
 
 ```sh
-python tools/font/render_figure_label_proof.py
-python tools/font/verify_figure_label_clearance.py /path/to/quantum_notes/full_lecture
+(cd tools/font && python -m renderers.math.render_figure_label_proof)
+(cd tools/font && python -m checks.math.verify_figure_label_clearance /path/to/quantum_notes/full_lecture)
 ```
 
 [Before/after proof](proofs/note-figure-label-clearance.png) · [Current clearance report](reports/math/figure-label-clearance.json).
@@ -94,14 +119,14 @@ The PDF keeps all 208 equation strings and font sizes. Integration checks cover 
 
 ### English annotations with inline mathematics
 
-`note_annotation_layout.py` wraps prose with `$math$` spans using renderer-supplied native measurements. Math spans are indivisible; punctuation remains attached, each line uses a shared baseline, and tall fractions reserve their actual ascent/descent. The local notes adapter draws prose with the handwriting font and parses each math span through the existing math renderer, including hats, fractions and scripts.
+`layout/note_annotation_layout.py` wraps prose with `$math$` spans using renderer-supplied native measurements. Math spans are indivisible; punctuation remains attached, each line uses a shared baseline, and tall fractions reserve their actual ascent/descent. The local notes adapter draws prose with the handwriting font and parses each math span through the existing math renderer, including hats, fractions and scripts.
 
 All 51 green annotations use English prose in deep green (`#20552F`), with 61 native math spans. All non-green text, 208 display equations and their sizes are preserved. The fifth sheet grows from 2530 to 2570 canvas units to retain footer clearance; there are still six sheets. The bilingual audit stays with the local lecture project at `analysis/english-annotations.json`.
 
 ```sh
-python tools/font/verify_note_annotation_layout.py
+(cd tools/font && python -m checks.math.verify_note_annotation_layout)
 # Optional: check all 51 note paragraphs through the actual notes renderer.
-python tools/font/verify_note_annotation_layout.py /path/to/quantum_notes/full_lecture
+(cd tools/font && python -m checks.math.verify_note_annotation_layout /path/to/quantum_notes/full_lecture)
 ```
 
 The Fourier clarification is placed to the right of the integral and its blue explanatory sentence, using a 315-unit column at a smaller 15-unit size (previously 19). Its real wrapped height is reserved before the Gaussian example begins; the prose and math remain unchanged. The clarification states: with the negative-exponent forward convention, `g(k)` is the Fourier transform of `f(x)` with the lecture's `1/(2π)` normalization; the displayed positive-exponent integral reconstructs `f(x)` as the inverse transform. `ANNOTATION_COLOR` in the shared annotation module controls both annotation prose and math; ordinary blue explanations retain their color.
@@ -134,8 +159,8 @@ U+30F2 `ヲ` now extends its descending main stroke to the upper horizontal's ri
 
 ```sh
 python tools/font/build_supplement_font.py
-python tools/font/verify_katakana_wo_junction.py
-python tools/font/render_katakana_wo_junction.py
+(cd tools/font && python -m checks.japanese.verify_katakana_wo_junction)
+(cd tools/font && python -m renderers.japanese.render_katakana_wo_junction)
 ```
 
 The dedicated verifier pins the released 1.044 TTF/WOFF2 hashes, requires `uni30F2` to be the only changed glyph bytes, freezes every metric/mapping/layout table, checks the unchanged `ヺ` composite and raster-tests the connected ink at five actual sizes.
@@ -150,8 +175,8 @@ All ten `ぱぴぷぺぽ／パピプペポ` handakuten attachments move right 16
 
 ```sh
 python tools/font/build_supplement_font.py
-python tools/font/verify_kana_refinements.py
-python tools/font/render_kana_refinements_proof.py
+(cd tools/font && python -m checks.japanese.verify_kana_refinements)
+(cd tools/font && python -m renderers.japanese.render_kana_refinements_proof)
 ```
 
 The verifier pins the 1.035 font hashes, checks local edge and area differences, freezes unrelated glyph/table bytes, measures all ten clearances, checks native shaping and TTF/WOFF2 parity, and requires a byte-identical rebuild. Historical regression gates validate and undo this exact delta in memory before checking earlier stages.
@@ -167,8 +192,8 @@ Dimensions, contour topology, pressure and 960-unit advances are identical to 1.
 ```sh
 python tools/font/build_supplement_font.py
 python tools/font/verify_supplement_font.py
-python tools/font/verify_small_katakana_vowel_position.py
-python tools/font/render_small_katakana_vowel_position_proof.py
+(cd tools/font && python -m checks.japanese.verify_small_katakana_vowel_position)
+(cd tools/font && python -m renderers.japanese.render_small_katakana_vowel_position_proof)
 ```
 
 The dedicated verifier pins the merged 1.034 baseline, checks every contour point and every unrelated glyph, shapes all 33 required special-sound examples and family comparisons, and repeats the build to require byte-identical TTF/WOFF2 output. Historical regression gates validate and undo only this exact delta in memory before running their existing assertions.
@@ -181,12 +206,12 @@ All 45 P0–P3 symbols remain covered. The enlarged native derivatives `∑ ∇ 
 
 ```sh
 python tools/font/build_supplement_font.py
-python tools/font/verify_math_refinement.py --write-report
+(cd tools/font && python -m checks.math.verify_math_refinement --write-report)
 python tools/font/verify_supplement_font.py
 python analysis/audit_font_coverage.py --write
 python analysis/test_font_coverage.py
-python tools/font/render_math_refinement.py
-python tools/font/render_quantum_proof.py
+(cd tools/font && python -m renderers.math.render_math_refinement)
+(cd tools/font && python -m renderers.math.render_quantum_proof)
 ```
 
 The dedicated verifier pins 1.033, checks the exact scope of the appended hat lookup, preserves all source lookups, compares TTF/WOFF2 and requires a byte-identical rebuild. Historical checks validate this stage before restoring their original baselines in memory. MATH settings affect compatible math renderers; they cannot move a rule drawn independently by an unknown notebook generator. Stretchy operators and U+20D7 remain outside this release.
@@ -200,11 +225,11 @@ P0/P1/P2/P3 coverage is complete in TTF and WOFF2. All 10,467 pre-existing glyph
 ```sh
 python tools/font/build_supplement_font.py
 python tools/font/verify_supplement_font.py
-python tools/font/verify_quantum_symbols.py --write-report
+(cd tools/font && python -m checks.math.verify_quantum_symbols --write-report)
 python analysis/audit_font_coverage.py --write
 python analysis/audit_font_coverage.py
 python analysis/test_font_coverage.py
-python tools/font/render_quantum_proof.py
+(cd tools/font && python -m renderers.math.render_quantum_proof)
 ```
 
 The audit preserves P2/P3 as unverified lecture requirements while reporting their implemented glyph coverage. U+20D7 is excluded. Historical verifiers validate the 45-glyph extension before restoring the frozen 1.032 view in memory; their old regression oracles are retained.
@@ -222,8 +247,8 @@ The accepted sizes (401×351 / 337×370), center-line topology, pressure and 960
 ```sh
 python tools/font/build_supplement_font.py
 python tools/font/verify_supplement_font.py
-python tools/font/verify_sokuon_position.py
-python tools/font/render_sokuon_position_proof.py
+(cd tools/font && python -m checks.japanese.verify_sokuon_position)
+(cd tools/font && python -m renderers.japanese.render_sokuon_position_proof)
 ```
 
 The dedicated verifier pins Version 1.031 at `3a093edd962410d129c9955d2b28bddb0866070c`, checks every outline point and all other glyph bytes/metrics, source preservation, layout tables, sample shaping, TTF/WOFF2 parity and deterministic rebuilding. Historical whole-font gates validate and undo only these exact two translations in memory before applying their original historical assertions. Their frozen baseline hashes and reports remain unchanged.
@@ -237,8 +262,8 @@ Native U+00AB `«` (`guillemotleft`) and U+00BB `»` (`guillemotright`) use two 
 ```sh
 python tools/font/build_supplement_font.py
 python tools/font/verify_supplement_font.py
-python tools/font/verify_french_guillemets.py
-python tools/font/render_french_guillemets_proof.py
+(cd tools/font && python -m checks.ipa_latin.verify_french_guillemets)
+(cd tools/font && python -m renderers.ipa_latin.render_french_guillemets_proof)
 ```
 
 The dedicated verifier pins both 1.030 font binaries at base main `4a65b8be24216aa3cf5d23b9e2ba783c0b66090c`, independently checks the exact authorized component recipes, hashes every existing glyph and metric, checks all Unicode cmaps and HarfBuzz shaping, and rebuilds both outputs to require byte identity. Historical verifiers keep their original assertions and explicitly allow only this independently verified two-glyph extension. The proof renderer loads the generated TTF directly with Pillow/FreeType, checks every sample character, and cannot select a fallback font.
@@ -252,8 +277,8 @@ A narrow `ccmp` rule selects the helper only for decomposed U+3068 U+3099. GPOS 
 [Measurement / visual QA / validation report](reports/japanese/do-base-clearance.md), [CURRENT / A 0.99×0.92 / B 0.98×0.92 / C 0.97×0.92 / FINAL proof at 20/32/64/192 px](proofs/quanfangwei-do-base-clearance.png).
 
 ```sh
-python tools/font/render_do_base_clearance_proof.py
-python tools/font/verify_do_base_clearance.py
+(cd tools/font && python -m renderers.japanese.render_do_base_clearance_proof)
+(cd tools/font && python -m checks.japanese.verify_do_base_clearance)
 ```
 
 ## Retained Han stage: Version 1.028 — Scoped 踊 optical-size correction
@@ -263,8 +288,8 @@ Only U+8E0A maps to a new `uni8E0A.qfwJaOptical` copy of the unchanged original 
 [Complete measurement / visual QA / validation report](reports/japanese/kanji-odoru-optical-size.md), [before / three candidates / final proof at 20/32/64/192 px and cell guides](proofs/quanfangwei-kanji-odoru-optical-size.png).
 
 ```sh
-python tools/font/render_kanji_odoru_optical_proof.py
-python tools/font/verify_kanji_odoru_optical.py
+(cd tools/font && python -m renderers.japanese.render_kanji_odoru_optical_proof)
+(cd tools/font && python -m checks.japanese.verify_kanji_odoru_optical)
 ```
 
 The focused verifier pins merged 1.027 main `38f441c2bc0e2380c3cd7c1bf4afda1df2f3bc2f` and both original/accepted font SHA256 values. It verifies the independent rounded transform, sole cmap extension, every pre-existing glyph/metric, all 9,343 unrelated Han and 187 kana hashes, all layout tables, TTF/WOFF2 parity, lyric advances and positive adjacent ink gaps, and a byte-identical canonical rebuild. Older verifiers retain their historical oracles with only this independently generated and pinned Han extension; their previous source/scale/position assertions remain intact.
@@ -278,8 +303,8 @@ Version 1.027 also includes a scoped **て / で dakuten-clearance correction** 
 [Scoped clearance report](reports/japanese/de-dakuten-clearance.md), [20/32/64/192 px HarfBuzz-shaped proof](proofs/quanfangwei-de-dakuten-clearance.png), [contour-distance diagnostic](proofs/quanfangwei-de-dakuten-clearance-geometry.png), [candidates](proofs/quanfangwei-de-dakuten-clearance-candidates.png).
 
 ```sh
-python tools/font/render_de_dakuten_clearance_proof.py
-python tools/font/verify_de_dakuten_clearance.py
+(cd tools/font && python -m renderers.japanese.render_de_dakuten_clearance_proof)
+(cd tools/font && python -m checks.japanese.verify_de_dakuten_clearance)
 ```
 
 The focused verifier pins merged main `514297a9c801e981333fded9473d61489669b486`, allows only the `uni3067` mark component and `uni3066` GPOS base anchor to move by +58, and checks an actual positive clearance envelope. Its precomposed/decomposed checks force the GPOS path, and the proof uses HarfBuzz plus FreeType even on Pillow builds without libraqm. The bottom-alignment verifier includes the same explicit local exception and runs the focused check. The bottom-alignment proofs below retain the initially merged placement stage; the focused proof above shows the corrected final `で`.
@@ -292,13 +317,13 @@ The unchanged 59-Han sample has median ink yMin `-14`; the pooled 92-kana sample
 
 ```sh
 python tools/font/build_supplement_font.py
-python tools/font/render_kana_bottom_alignment_proof.py
-python tools/font/verify_kana_bottom_alignment.py
+(cd tools/font && python -m renderers.japanese.render_kana_bottom_alignment_proof)
+(cd tools/font && python -m checks.japanese.verify_kana_bottom_alignment)
 ```
 
 The new verifier pins main `19cf20cf94feb047245f630506ca909af2e7e49b` and its TTF SHA256. It checks all 187 moved glyphs (185 mapped plus two existing mark variants), every other glyph, all 9,344 mapped Han hashes, complete source/reference bytes, GPOS deltas, shaping, exact TTF/WOFF2 parity, clipping and byte-identical rebuild. All hhea/OS/2 globals and UPM remain unchanged. Six yōon lower-left anchors move from `(180,24)` to `(180,-32)` with the rest of the script; their internal offsets are unchanged. Existing standalone combining marks have a historical typographic-ascender overhang that is reduced by this shift; all outlines fit unchanged hhea/Windows bounds and attached text also fits the typographic box.
 
-The complete existing verifier suite remains supported. Old center gates now inspect the accepted pre-translation size stage and additionally check the current bottom target. The historical 1.025/1.026 reports and proofs below are intentionally unchanged; the kana renderers above document the retained 1.027 stages, while the 1.028 renderer at the top documents the current 踊 correction.
+In 1.027 the center checks covered both the accepted pre-translation size stage and the new bottom target. The 1.025/1.026 reports and proofs below are preserved. The kana renderers above document the retained 1.027 stages, and the 1.028 renderer documents the 踊 correction.
 
 ## Retained size stage: Version 1.026 — Kana–Han mixed-script optical balance
 
@@ -317,16 +342,16 @@ Version 1.025 shapes and per-glyph normalization are accepted and unchanged. The
 
 ```sh
 python tools/font/build_supplement_font.py
-python tools/font/verify_kana_kanji_scale_balance.py
+(cd tools/font && python -m checks.japanese.verify_kana_kanji_scale_balance)
 ```
 
 The new verifier pins immutable base `e19227dbb31666e8373045a2edeb3456d00bd373`, all accepted source files, exact scalar-reference SHA256, all glyphs, advances, both-script shaping and TTF/WOFF2 parity. Exactly 185 kana/related mapped glyphs may change; two unmapped mark-size variants are added. All 9,344 mapped Han glyphs remain identical. Default verification repeats the canonical build byte-for-byte; `--skip-rebuild` skips only that repeat.
 
-The existing verifier entry points remain supported. The master verifier retains 1.025 provenance gates and checks current output through the new balance verifier. The absolute-metric verifier checks its immutable 1.025 intermediate stage, then the current Han-relative ratios. The pressure verifier retains the accepted 1.025 weight gate and compares current kana to its uniformly scaled raster weight with explicit pixel-quantization tolerance. Source and taper hashes are still exact.
+For 1.026, the master verifier retained 1.025 provenance gates and checked output through the balance verifier. The absolute-metric verifier checked its immutable 1.025 intermediate stage, then the 1.026 Han-relative ratios. The pressure verifier retained the accepted 1.025 weight gate and compared 1.026 kana to its uniformly scaled raster weight with explicit pixel-quantization tolerance. Source and taper hashes remained exact.
 
-External font binaries are analysis-only, outside the repository. `measure_kana_kanji_balance.py --noto /path/to/NotoSansCJKjp-Regular.otf --source-han /path/to/SourceHanSansJP-Regular.otf` reproduces the scalar snapshot; it is not part of normal builds. No external contours or raster autotracing are used.
+External font binaries are analysis-only, outside the repository. `(cd tools/font && python -m metrics.measure_kana_kanji_balance --noto /path/to/NotoSansCJKjp-Regular.otf --source-han /path/to/SourceHanSansJP-Regular.otf)` reproduces the scalar snapshot; it is not part of normal builds. No external contours or raster autotracing are used.
 
-The following 1.025 discussion and proof links document the **accepted shape stage**, not 1.026 final optical size. Do not rerun its historical proof renderers over 1.026 output; use the current renderer above. The original absolute-metric targets and reference files are intentionally immutable.
+The following 1.025 discussion and proof links document the **accepted shape stage**. For the final 1.026 optical size, see the [kana–Han balance renderer](renderers/japanese/render_kana_kanji_balance.py). Keep the 1.025 proof renderers separate from 1.026 output. The original absolute-metric targets and reference files are intentionally immutable.
 
 ## Retained shape authority: Version 1.025 — Complete Maintainer Hiragana Master v2
 
@@ -349,7 +374,7 @@ The former live `け` measurement used for `気／付` is frozen at its accepted
 
 如需重現 1.025 的完整建置與驗證，請在獨立工作目錄切換至 `e19227d`，再依照 [1.025 的建置說明](https://github.com/chou-chuan-chuan/pastexam_supabase_google_login/blob/e19227dbb31666e8373045a2edeb3456d00bd373/tools/font/README.md) 操作。現行工具提供[平假名字組驗證](#平假名字組驗證)，可單獨檢查手稿來源與衍生字。
 
-The 1.025 revision was verified against immutable base `d89ee8b2b5f4c858e5dade853972194892037f93`: exactly 84 dependent outputs changed (46 bases + 12 small + 26 voiced), with all 46 drawings independently checked against reference pixels and a byte-identical rebuild. Those source hashes, normalization records and proofs are retained. Current verifier entry points use the 1.026 scale contract described above, with accepted 1.025 geometry as the shape oracle.
+The 1.025 revision was verified against immutable base `d89ee8b2b5f4c858e5dade853972194892037f93`. Exactly 84 dependent outputs changed (46 bases + 12 small + 26 voiced), with all 46 drawings independently checked against reference pixels and a byte-identical rebuild. Those source hashes, normalization records and proofs are retained. The 1.026 checks used the scale contract described above, with accepted 1.025 geometry as the shape oracle.
 
 [Complete measurements and validation report](reports/japanese/hiragana-master-v2.md). [Source manifest](references/hiragana-master-v2-manifest.json). Historical 1.025 proof files:
 
@@ -410,19 +435,19 @@ python tools/font/verify_hiragana_master_v2.py --case o
 
 初期假名母稿工具及 17 支日文校樣程式已移至 [archive/japanese/](archive/japanese/README.md)。歷史對照取自固定的 Git 版本，需要完整提交紀錄。這批工具預設將結果寫入系統暫存目錄，保留[已存檔的校樣](proofs/README.md)。
 
-以下工具仍在 `tools/font/`，按需要單獨執行。產圖與稽核程式會寫入專案內的校樣或報告，若要保留原檔，請在獨立工作目錄操作。
+以下指令可從專案根目錄分別執行。產圖與稽核程式會寫入專案內的校樣或報告，若要保留原檔，請在獨立工作目錄操作。
 
 ```sh
 python tools/font/render_proof.py
-python tools/font/render_oe_proof.py
-python tools/font/analyze_glyphs.py
-python tools/font/audit_japanese_coverage.py
-python tools/font/audit_japanese_kanji.py
-python tools/font/audit_japanese_weight.py
-python tools/font/analyze_oku_optical_alignment.py
+(cd tools/font && python -m renderers.ipa_latin.render_oe_proof)
+(cd tools/font && python -m metrics.analyze_glyphs)
+(cd tools/font && python -m metrics.audit_japanese_coverage)
+(cd tools/font && python -m metrics.audit_japanese_kanji)
+(cd tools/font && python -m metrics.audit_japanese_weight)
+(cd tools/font && python -m metrics.analyze_oku_optical_alignment)
 ```
 
-`audit_japanese_kanji.py` 可另帶本機 TXT、LRC 或 JSON 路徑。重現歷史驗證時，請依該版本選用 `verify_cjk_vertical_alignment.py`、`verify_japanese_weight.py`、`verify_oku_optical_alignment.py` 或 `verify_handwriting_fidelity.py`。
+`metrics/audit_japanese_kanji.py` 可指定專案內的 TXT、LRC 或 JSON 檔案，輸入路徑以專案根目錄為準。歷史驗證請依版本選用 [checks/japanese/](checks/japanese/) 下的 `verify_cjk_vertical_alignment`、`verify_japanese_weight`、`verify_oku_optical_alignment` 或 `verify_handwriting_fidelity`。
 
 建置腳本會先輸出每個參考字元、Unicode code point、Unicode name 與預期 glyph name，並驗證兩張 reference PNG 可開啟。來源 TTF 的 SHA-256 也會被核對；不符合已審核的官方檔案時建置會失敗。所有暫存輸出先寫入衍生目錄，完成後才替換正式檔案，不會修改原始 TTF。
 
@@ -441,19 +466,19 @@ python tools/font/analyze_oku_optical_alignment.py
 - `references/U+3068-U+308A-maintainer-handwritten.png`：Version 1.024 維護者 `と／り` 權威 reference sheet；使用相同 center-line → renderer 流程。
 - `build_supplement_font.py`：建立 TTF、WOFF2、OFL 與修改紀錄。
 - `verify_supplement_font.py`：驗證 cmap、glyph、metadata、授權與來源保存。
-- `verify_exclamdown.py`：以固定 1.043 發行字型逐字驗證 1.044 的單一 `¡` 新增與完整回歸保存。
-- `render_exclamdown.py`／`exclamdown-proof.html`：產生 `¡` 的靜態與瀏覽器校樣。
+- `checks/ipa_latin/verify_exclamdown.py`：以固定 1.043 發行字型逐字驗證 1.044 的單一 `¡` 新增與完整回歸保存。
+- `renderers/ipa_latin/render_exclamdown.py`／`exclamdown-proof.html`：產生 `¡` 的靜態與瀏覽器校樣。
 - `render_proof.py`：以輸出 TTF 產生 glyph analysis、16／24／32／48／72 px 輔助線 proof 與自然文字 proof。
-- `render_oe_proof.py`：確認 U+0152／U+0153 cmap 後，以目前輸出 TTF 產生 `Œ`／`œ`、法文單字、production phrase，以及 `O E`／`OE`／`Œ` 和 `o e`／`oe`／`œ` 多尺寸 proof。
-- [日文歷史工具與舊指令對照](archive/japanese/README.md)收錄早期母稿、單字、拗音、筆畫和漢字對齊校樣。`render_japanese_weight_proof.py` 仍在本層，其他量測和校樣程式會匯入它的共用文字。
+- `renderers/ipa_latin/render_oe_proof.py`：確認 U+0152／U+0153 cmap 後，以目前輸出 TTF 產生 `Œ`／`œ`、法文單字、production phrase，以及 `O E`／`OE`／`Œ` 和 `o e`／`oe`／`œ` 多尺寸 proof。
+- [日文歷史工具與舊指令對照](archive/japanese/README.md)收錄早期母稿、單字、拗音、筆畫和漢字對齊校樣。其他量測和校樣程式共用 `renderers/japanese/render_japanese_weight_proof.py` 裡的文字。
 - [verify_hiragana_master_v2.py](verify_hiragana_master_v2.py) 可用 [`--case`](#平假名字組驗證) 選擇要查的手稿字組。
-- `verify_cjk_vertical_alignment.py`：驗證 `壁／堅` 只作 `dy +97／+55` source-identical translation，advance、x 位置、topology、全域 line metrics 與 control Han 不變，TTF／WOFF2 一致且無 clipping。
-- `analyze_glyphs.py`：列出 TTF／WOFF2 指定 cmap、advance、bounds、components、glyph count 與 cedilla anchors。
+- `checks/japanese/verify_cjk_vertical_alignment.py`：驗證 `壁／堅` 只作 `dy +97／+55` source-identical translation，advance、x 位置、topology、全域 line metrics 與 control Han 不變，TTF／WOFF2 一致且無 clipping。
+- `metrics/analyze_glyphs.py`：列出 TTF／WOFF2 指定 cmap、advance、bounds、components、glyph count 與 cedilla anchors。
 - `browser-proof.html`：本機瀏覽器 Rendered Fonts 驗收頁。
-- `kana_sources/master_data.py`／`full_data.py`：可版本控制、可重建的原創假名 center-line source。
+- `kana_sources/master_data.py`／`kana_sources/full_data.py`：可版本控制、可重建的原創假名 center-line source。
 - `japanese/`：stroke renderer、假名／mark／標點 build 模組與 metrics／GPOS orchestration。
-- `audit_japanese_coverage.py`：掃描 Hiragana、Katakana、CJK Symbols and Punctuation 與 Katakana Phonetic Extensions。
-- `audit_japanese_kanji.py`：只分析本機 TXT／LRC／JSON；不抓取網路歌詞。
+- `metrics/audit_japanese_coverage.py`：掃描 Hiragana、Katakana、CJK Symbols and Punctuation 與 Katakana Phonetic Extensions。
+- `metrics/audit_japanese_kanji.py`：只分析本機 TXT／LRC／JSON；不抓取網路歌詞。
 - `reports/japanese/kana_style_analysis.md`：官方來源筆畫粗細、端點、曲線、傾斜、重心、baseline 與字框分析。
 
 ### Japanese Phase 1 Support（Version 1.012）
@@ -468,7 +493,7 @@ python tools/font/analyze_oku_optical_alignment.py
 - Version 1.008 依使用者提供的標準手寫表校對字形結構；build-time kana y shift 為 -145 units，中央日文符號為 -120 units，GPOS kana base anchor y 為 690。`proofs/quanfangwei-cjk-kana-alignment-proof.png` 以同一 face、size、baseline 驗證中日混排，沒有 CSS 位移。
 - Version 1.009 的 `kana_sources/hiragana_redesign.py` 保存完整現代平假名的第三輪原創 center-line source；`さ／ち` 下段分離，`の` 使用斜入、左回環與右側長收筆。`proofs/quanfangwei-hiragana-redesign-proof.png` 以 120 px 字格與 48 px 歌詞行驗收辨識度。
 - Japanese kanji 目前沿用 shared Unicode code point 的既有辰宇落雁 glyph；不建立大規模 `locl JAN`。
-- U+5965 `奥` 保留官方 `uni5965` source drawing，並以 U+5967 `奧` 為 authoritative browser reference，映射到 non-uniform `scale_x 0.921976`、`scale_y 0.855348`、dx +9、dy +34.5 的 derived optical copy，再套用 4-unit boundary embolden；advance 790，final LSB／RSB 122／122。以 `analyze_oku_optical_alignment.py`、`verify_oku_optical_alignment.py` 與正式 WOFF2 `oku-browser-proof.html` 驗收。
+- U+5965 `奥` 保留官方 `uni5965` source drawing，並以 U+5967 `奧` 為 authoritative browser reference，映射到 non-uniform `scale_x 0.921976`、`scale_y 0.855348`、dx +9、dy +34.5 的 derived optical copy，再套用 4-unit boundary embolden；advance 790，final LSB／RSB 122／122。以 `metrics/analyze_oku_optical_alignment.py`、`checks/japanese/verify_oku_optical_alignment.py` 與正式 WOFF2 `oku-browser-proof.html` 驗收。
 
 Known limitations：Phase 1 不保證所有 Jōyō Kanji 日本字形變體、vertical writing、ruby typography、完整 Ainu extensions、historical kana、half-width katakana 或所有標點變體。Phase 2 會以實際 TXT／LRC／JSON 歌詞缺字頻率與 regional-variant review 為基礎。
 
@@ -482,7 +507,7 @@ Known limitations：Phase 1 不保證所有 Jōyō Kanji 日本字形變體、ve
 - Version 1.024 repair：`お／あ／い／う／さ／き／と／り` 依原照片座標手工採樣 pen paths，單一等比例縮放入字格，八字 optical transforms 均為 identity（取消 `う` 舊軸向拉伸）；筆壓與收筆交由既有 renderer。`す` 保留兩筆來源及局部 taper 修正；新版 `き` supersede 1.021；`ぁ／ぃ／ぅ／ぉ` 保持普通小假名路徑，`ざ／ぎ／ど／ず／ゔ` 繼承 base。`壁／堅` dy +97／+55、bottom 同為 -15；沒有全域 weight／baseline 修改。
 - `kana_sources/maintainer_photo_sources.py`：八字原照片座標、獨立 glyph crops、單一等比 normalization 與輕度筆壓。正式 build 不讀取 raster pixel data。
 - [手稿疊圖程式](archive/japanese/render_handwriting_fidelity_proof.py) 以原始照片和兩版字形產生對照圖及墨跡重疊量測 JSON，保留原始長寬比。
-- [verify_handwriting_fidelity.py](verify_handwriting_fidelity.py) 使用第二版母稿的來源、字形保留與整套字型差異檢查。要查看早期八個字與照片的逐字疊圖，請參閱[手稿校樣](proofs/archive/quanfangwei-handwriting-fidelity-proof.png)。
+- [checks/japanese/verify_handwriting_fidelity.py](checks/japanese/verify_handwriting_fidelity.py) 使用第二版母稿的來源、字形保留與整套字型差異檢查。要查看早期八個字與照片的逐字疊圖，請參閱[手稿校樣](proofs/archive/quanfangwei-handwriting-fidelity-proof.png)。
 - `OE`：U+0152 LATIN CAPITAL LIGATURE OE，Version 1.021 新增。只組合官方來源中未修改的大寫 `O`／`E` identity components，保持原生 cap-height、stroke weight 與 baseline；`E` 依實測 `O` ink width 的 10% 向左 tuck，並以 final ink xMax 加來源 `E` right side bearing 決定 advance。
 - `oe`：U+0153 LATIN SMALL LIGATURE OE，同版新增。只組合未修改的小寫 `o`／`e` identity components，以相同 bounds-derived 規則形成緊湊連字。`Œ`／`œ` 都是衍生版的法文補寫字元，不是原始辰宇落雁體既有字形；未載入或複製外部 outline，也未用 CSS／JavaScript 改寫 `Œuvre` 或 `cœur`。
 - `questiondown`：第一版是將原字型 `question` 機械式旋轉 180°。本次仍以該輪廓為唯一來源，但旋轉後平移 +3 x／-12 y font units，並將圓點再下移 8 units；這讓上端落在 cap height 內、底部接近其他句首符號，並把點與主筆間距由機械鏡射調成 60 units。原始 `question` 未修改，advance width 仍為 312。
@@ -539,7 +564,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - 來源稿沒有 `わ／を／ん`；這三字與片假名仍沿用既有 project-local center-line 設計。
 - `ぁぃぅぇぉゃゅょっゕゖ` 由對應 SVG 基底作確定性縮放；濁音／半濁音繼續共用 base 與 mark components。
 - 來源、SVG hash、轉換參數與逐字 cell mapping 記錄於 `references/user-hiragana-template-manifest.json`。
-- SVG 驗證使用 `verify_handwritten_hiragana_svg.py`。後續手寫稿的校樣請參閱[歷史平假名校樣程式](archive/japanese/render_handwritten_hiragana_proof.py)。
+- SVG 驗證使用 `checks/japanese/verify_handwritten_hiragana_svg.py`。後續手寫稿的校樣請參閱[歷史平假名校樣程式](archive/japanese/render_handwritten_hiragana_proof.py)。
 
 
 ### Refined user-handwriting Hiragana（Version 1.011）
@@ -550,7 +575,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - 每字重新置中至 `(480,500)`；結構 x/y scale 為 `1.10/1.28`，target stroke width `42–50` units，build-time y shift 仍為 `-145`。
 - `ぁぃぅぇぉゃゅょっゎゕゖ` 由 refined bases 確定性縮放；濁音／半濁音繼續共用原有 GPOS/GDEF mark flow。
 - 主要驗收圖：`proofs/archive/quanfangwei-user-handwritten-hiragana-proof.png`、`proofs/archive/quanfangwei-user-handwritten-mixed-proof.png`、`proofs/quanfangwei-cjk-kana-alignment-proof.png`。
-- 驗證：`python tools/font/verify_handwritten_hiragana_svg.py`。
+- 驗證：`(cd tools/font && python -m checks.japanese.verify_handwritten_hiragana_svg)`。
 
 
 ### Special Japanese refinement（Version 1.012）
@@ -561,7 +586,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - `気` U+6C17、`付` U+4ED8：原始 source glyph drawing 不修改；新增 derived optical copies，只做 vertical scale/translation，使 `気付け` 的 ink center/height 更接近 refined `け`。
 - 只有上述四個 Han code point 是原始 cmap identity 的明列例外；source glyph 本身仍保留且 verifier 會比較 drawing 未變。
 - Proof：`proofs/archive/quanfangwei-special-japanese-1.012-proof.png`、`proofs/archive/quanfangwei-special-japanese-1.012-mixed-proof.png`。
-- Verification：`python tools/font/verify_special_japanese_overrides.py`。
+- Verification：`(cd tools/font && python -m checks.japanese.verify_special_japanese_overrides)`。
 
 
 ### Version 1.013 stable-release scope
@@ -578,7 +603,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - `懐` combines the native source-face `懷` upper/left outline with a uniformly scaled and positioned native `衣` lower outline. The original `懐`、`懷`、`衣` drawings remain present and unchanged.
 - `々` uses dedicated project-local center-lines rendered by the existing variable-width engine; its approved right/lower gestures intersect. `夕` remains completely unchanged.
 - Visual gates: `proofs/archive/quanfangwei-hiragana-optical-before-after-proof.png`、`proofs/archive/quanfangwei-small-kana-ya-proof.png`、`proofs/archive/quanfangwei-user-japanese-specials-proof.png`、`proofs/archive/quanfangwei-user-japanese-mixed-proof.png`.
-- Verification: `python tools/font/verify_handwritten_hiragana_svg.py` and `python tools/font/verify_special_japanese_overrides.py`.
+- Verification: `(cd tools/font && python -m checks.japanese.verify_handwritten_hiragana_svg)` and `(cd tools/font && python -m checks.japanese.verify_special_japanese_overrides)`.
 
 ### Version 1.015 Japanese glyph optical alignment
 
@@ -587,7 +612,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - Version 1.016 adds the same source-preserving derived mechanism for `変` U+5909: uniform `0.80` scale around its native ink center, `dx +19.25 / dy +35`, then an `8-unit` boundary embolden on the derived copy to restore the source face's apparent stroke weight.
 - These are shared-cmap derived copies because the current font has no `locl JAN`; no broad language-specific GSUB architecture is introduced.
 - Proof: `proofs/archive/quanfangwei-japanese-optical-alignment-proof.png` at 16／20／24／32／48／72 px.
-- Verification: `python tools/font/verify_japanese_optical_alignment.py`.
+- Verification: `(cd tools/font && python -m checks.japanese.verify_japanese_optical_alignment)`.
 
 ### Version 1.016 け／う optical adjustment
 
@@ -604,8 +629,8 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - `japanese/stroke_engine.py` 新增 `scale_stroke_weight()`，只比例調整 `width`、`start_width`、`end_width`，保留 center-line points、stroke topology、cap 與 taper ratio。
 - 大平假名使用 ×1.10；小平假名從 normalized large kana 的 0.72 字面縮放繼承相同壓力補償；片假名使用 ×1.14。Dakuten ×1.10、handakuten ×1.20、長音 `ー` ×1.10。
 - Iteration marks、`々`、`・`、`〆` 與 source-derived Han 本來已接近 source weight，保持 ×1.00。沒有 CSS stroke、font synthesis、outline expansion 或 glyph regeneration。
-- `audit_japanese_weight.py` 在 16／20／24／32／48／72／96 px 使用 4× supersampling、alpha 128 threshold 與短 scanline ink runs 量測 horizontal／vertical effective stroke weight 與 ink density。
-- `verify_japanese_weight.py` 驗證 46 字 points／stroke count／topology hash、optical transform hash、source TTF hash、全部 source glyph drawing prefix、TTF／WOFF2 cmap／metrics／bounds、clipping 與 small-kana weight gate。
+- `metrics/audit_japanese_weight.py` 在 16／20／24／32／48／72／96 px 使用 4× supersampling、alpha 128 threshold 與短 scanline ink runs 量測 horizontal／vertical effective stroke weight 與 ink density。
+- `checks/japanese/verify_japanese_weight.py` 驗證 46 字 points／stroke count／topology hash、optical transform hash、source TTF hash、全部 source glyph drawing prefix、TTF／WOFF2 cmap／metrics／bounds、clipping 與 small-kana weight gate。
 - Proof: `proofs/archive/quanfangwei-japanese-weight-before-after-proof.png`；量測報告：`reports/japanese/japanese_weight_audit.json`.
 
 ### Version 1.018 容 optical alignment
@@ -613,14 +638,14 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - U+5BB9 `容` 保留官方辰宇落雁來源 glyph drawing，並沿用既有 shared-Han derived-copy 機制；沒有建立大規模 `locl JAN`。
 - 最終參數為 `scale_x=1.00`、`scale_y=1.00`、`dx=+19.45`、`dy=+35`。Advance 872 不變；因 outline 平移，LSB／RSB 由來源的 85／126 改為 104／107。
 - 不修改其他 Han，也不重新生成或改動 `USER_HANDWRITING_REFINED` 46 平假名 topology。
-- Proof：`proofs/archive/quanfangwei-yong-alignment-proof.png`（16／20／24／32／48／72 px）；Stage B verifier：`python tools/font/verify_yong_alignment.py`。
+- Proof：`proofs/archive/quanfangwei-yong-alignment-proof.png`（16／20／24／32／48／72 px）；Stage B verifier：`(cd tools/font && python -m checks.japanese.verify_yong_alignment)`。
 
 ### Version 1.020 奥 optical alignment
 
 - U+5965 `奥` 使用現有 shared-Han derived-copy 架構；官方 source glyph `uni5965` 保留且 drawing identity 不變。
 - U+5967 `奧` 是 authoritative primary reference：bounds `(122,-53,668,761)`、ink `546×814`、center `(395,354)`、advance 790、LSB／RSB 122／122；`目写影深身` 與既有 alignment sample 只作 secondary context。原始 `奥` 為 bounds `(91,-153,678,793)`、ink `587×946`、center `(384.5,320)`、advance 798。
 - Browser-native E-family QA confirmed that the source aspect ratio cannot match both reference dimensions with a uniform scale. The accepted derived copy uses `scale_x=0.921976`、`scale_y=0.855348`、`dx=+9`、`dy=+34.5` and the approved 4-unit boundary embolden. Advance is 790; final bounds are about `(122.75,-53,668,760.75)`, ink `545.25×813.75`, center `(395.375,353.875)`, and LSB／RSB 122／122.
-- 正式 WOFF2 browser proof `oku-browser-proof.html` 是視覺驗收依據；Pillow proof 僅作 rasterizer diagnostics。Measurement report：`reports/japanese/oku-optical-alignment.json`；verification：`python tools/font/verify_oku_optical_alignment.py`。
+- 正式 WOFF2 browser proof `oku-browser-proof.html` 是視覺驗收依據；Pillow proof 僅作 rasterizer diagnostics。Measurement report：`reports/japanese/oku-optical-alignment.json`；verification：`(cd tools/font && python -m checks.japanese.verify_oku_optical_alignment)`。
 
 ### Side-note optical bottom alignment
 

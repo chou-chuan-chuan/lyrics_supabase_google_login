@@ -1269,7 +1269,7 @@
       "characters": "ɛɪɔʊʏøəɐɡʃʒŋʁʔˈˌː̯̩",
       "status": "verified",
       "scope": "19 basic German IPA additions only; extensions deferred",
-      "source": "source-native outlines and original centerline strokes; see german_ipa.py",
+      "source": "source-native outlines and original centerline strokes; see glyphs/german_ipa.py",
       "combining_marks": [
         "U+032F",
         "U+0329"
@@ -1279,7 +1279,7 @@
     "ipa_extensions": {
       "characters": "ɥ",
       "scope": "U+0265 only; other extensions deferred",
-      "source": "native h rotated 180 degrees; see german_ipa.py",
+      "source": "native h rotated 180 degrees; see glyphs/german_ipa.py",
       "status": "verified"
     }
   },
@@ -1417,7 +1417,7 @@
       ]
     },
     "construction": "Post-scale translation only; existing small-form geometry, pressure and 960-unit advances preserved. All other glyphs unchanged.",
-    "verifier": "verify_sokuon_position.py",
+    "verifier": "checks/japanese/verify_sokuon_position.py",
     "report": "reports/japanese/sokuon-position.md"
   },
   "math_refinement": {
@@ -1464,7 +1464,7 @@
       ]
     },
     "construction": "Post-scale/pressure translation only, before unchanged global Japanese bottom alignment; size, topology, weight and 960-unit advances preserved. All other glyphs unchanged.",
-    "verifier": "verify_small_katakana_vowel_position.py",
+    "verifier": "checks/japanese/verify_small_katakana_vowel_position.py",
     "report": "reports/japanese/small-katakana-vowel-position.md"
   },
   "katakana_junction_refinement": {
@@ -1473,7 +1473,7 @@
     "inherited_composite": "ズ",
     "description": "Trim protruding approach terminal in マ and branch start in ス; preserve all edges outside local junction regions, original bounds, pressure and 960 advances.",
     "report": "reports/japanese/kana-refinements.md",
-    "verifier": "verify_kana_refinements.py"
+    "verifier": "checks/japanese/verify_kana_refinements.py"
   },
   "handakuten_spacing": {
     "version": "1.036",

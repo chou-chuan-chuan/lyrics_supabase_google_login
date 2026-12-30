@@ -101,7 +101,7 @@ def verify_sources(characters=TARGETS, *, historical_case=False):
         assert third.points[:3] == ((735, 718), (735, 675), (725, 610))
         katakana['ヲ'] = digest((first, second, replace(third, points=third.points[3:])))
     assert katakana==m['baseline']['katakana'],'STOP: Katakana source/pressure/position drift'
-    from verify_kanji_odoru_optical import verify_transform_record
+    from checks.japanese.verify_kanji_odoru_optical import verify_transform_record
     verify_transform_record()
     assert {c:vars(t) for c,t in SHARED_HAN_OPTICAL_TRANSFORMS.items() if c!='踊'}==m['baseline']['han_optical'],'Earlier Han transforms changed'
     assert tuple(m['baseline']['ke_alignment_reference_bounds'])==ALIGNMENT_REFERENCE_BOUNDS
@@ -112,17 +112,17 @@ def verify_sources(characters=TARGETS, *, historical_case=False):
 
 
 def verify_derivatives():
-    from verify_kana_kanji_scale_balance import verify_derivatives as verify_current
+    from checks.japanese.verify_kana_kanji_scale_balance import verify_derivatives as verify_current
     verify_current()
 
 
 def verify_font_scope():
-    from verify_kana_kanji_scale_balance import verify_font_scope as verify_current
+    from checks.japanese.verify_kana_kanji_scale_balance import verify_font_scope as verify_current
     verify_current()
 
 
 def verify_fidelity():
-    from verify_kana_kanji_scale_balance import verify_shape_preservation as verify_current
+    from checks.japanese.verify_kana_kanji_scale_balance import verify_shape_preservation as verify_current
     verify_current()
 
 
@@ -136,7 +136,7 @@ def verify_determinism():
 
 
 def verify_case(case):
-    import verify_kana_kanji_scale_balance as balance
+    import checks.japanese.verify_kana_kanji_scale_balance as balance
 
     print(f'Checking {case} ({CASES[case]}) sources and 1.036 release fonts at {CASE_COMMIT}')
     verify_sources(CASES[case], historical_case=True)
@@ -160,7 +160,7 @@ def main(argv=None):
         verify_case(args.case)
         return 0
     verify_sources();verify_derivatives();verify_font_scope();verify_fidelity()
-    from verify_hiragana_metrics import verify_metrics
+    from checks.japanese.verify_hiragana_metrics import verify_metrics
     verify_metrics()
     if not args.skip_rebuild:verify_determinism()
     print('PASS: all required yoon pairs: '+' '.join(YOON))
