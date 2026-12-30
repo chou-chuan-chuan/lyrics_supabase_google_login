@@ -7,7 +7,7 @@ async function source(path) {
 }
 
 test("playlist pages and their expected modules exist", async () => {
-  const [listPage, detailPage, listScript, fixture] = await Promise.all([source("playlists.html"), source("playlist.html"), source("assets/playlists-page.js"), source("tools/playlist-fixture.html")]);
+  const [listPage, detailPage, listScript, fixture] = await Promise.all([source("playlists.html"), source("playlist.html"), source("assets/playlists-page.js"), source("tests/fixtures/playlist-fixture.html")]);
   assert.match(listPage, /assets\/playlists-page\.js/);
   assert.match(detailPage, /assets\/playlist-page\.js/);
   assert.match(detailPage, /playlistDetailEmpty/);

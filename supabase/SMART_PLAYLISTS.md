@@ -1,8 +1,8 @@
 # 標籤自動歌單部署
 
-既有專案請先在 Supabase SQL Editor 執行 `tag_playlist_read_policy_migration.sql`，再部署前端。全新專案的 `setup.sql` 已包含修正。
+現行 [setup.sql](setup.sql) 與 [lyrics_library_migration.sql](lyrics_library_migration.sql) 已包含標籤讀取修正。若站台曾用舊版腳本安裝，請先檢查 `public.tags` 的 `Visible tags are readable` 政策。仍使用 `st.tag_id = id` 時，請在 Supabase SQL Editor 執行 [tag_playlist_read_policy_migration.sql](tag_playlist_read_policy_migration.sql)，再部署前端。
 
-這份 migration 只修正 `Visible tags are readable` SELECT policy 的欄位引用：原本 `st.tag_id = id` 的 `id` 會指向內層 `songs.id`，導致訪客讀不到已公開歌曲的標籤名稱；修正為 `st.tag_id = tags.id`。不建立資料表、不複製歌單成員、不修改歌曲或標籤資料、不更動寫入權限。
+舊條件中的 `id` 會指向內層 `songs.id`，導致訪客讀不到已公開歌曲的標籤名稱。修補腳本改用 `st.tag_id = tags.id`，只更新讀取政策，保留既有資料與寫入權限。公開歌曲排序表的建置步驟見[安裝與升級指南](README.md)。
 
 - 管理員建立標籤後，登入者重新載入歌單頁就會看到同名自動歌單，即使目前為 0 首。
 - 訪客只會看到至少有一首 approved 歌曲的標籤；不公開只用於 pending/rejected 歌曲或尚未使用的標籤。

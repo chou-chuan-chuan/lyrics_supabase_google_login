@@ -1,5 +1,6 @@
 -- Lyrics PDF Library: complete setup for a new Supabase project.
--- Run in Supabase Dashboard -> SQL Editor, then run admin_setup.sql.
+-- In SQL Editor, run this file, then song_display_order_migration.sql.
+-- Run admin_setup.sql after the first administrator signs in.
 
 begin;
 

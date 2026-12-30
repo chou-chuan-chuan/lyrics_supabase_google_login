@@ -12,8 +12,11 @@ const playlistMigration = await readFile(new URL("../supabase/user_playlists_mig
 const tagPlaylistMigration = await readFile(new URL("../supabase/tag_playlist_read_policy_migration.sql", import.meta.url), "utf8");
 
 test("tag metadata read policy correlates the outer tag id and keeps public reads limited to approved songs", () => {
-  for (const sql of [setup, tagPlaylistMigration]) {
-    const policy = sql.slice(sql.indexOf('create policy "Visible tags are readable"')).split(";")[0];
+  const policies = [setup, migration, tagPlaylistMigration].map((sql) =>
+    sql.match(/create policy "Visible tags are readable"[^;]+;/)?.[0].replace(/\s+/g, " ")
+  );
+  for (const policy of policies) {
+    assert.equal(policy, policies[0], "all three installation paths must use the same tag policy");
     assert.match(policy, /on public\.tags for select/);
     assert.match(policy, /where st\.tag_id = tags\.id/);
     assert.match(policy, /s\.status = 'approved'/);
@@ -73,6 +76,8 @@ test("migration is self-contained and does not drop legacy exams or past-exams",
 
 test("fresh public song ordering migration seeds the language-based default and enables read-only RLS", () => {
   assert.match(displayOrderMigration, /create table if not exists public\.song_display_order/);
+  const seed = displayOrderMigration.match(/insert into public\.song_display_order[^;]+;/i)?.[0];
+  assert.match(seed, /where status = 'approved'\s+on conflict \(song_id\) do nothing;/i);
   assert.match(displayOrderMigration, /case when language is null or btrim\(language\) = '' then 1 else 0 end/);
   assert.match(displayOrderMigration, /lower\(btrim\(language\)\),\s*created_at desc,\s*id/);
   assert.match(displayOrderMigration, /row_number\(\) over \([\s\S]*?\) \* 1024/);
@@ -83,7 +88,14 @@ test("fresh public song ordering migration seeds the language-based default and 
   assert.match(displayOrderMigration, /on delete cascade/);
 });
 
-test("production migration re-seeds approved songs once by language without changing song data", () => {
+test("the optional language reset protects existing positions before seeding", () => {
+  const guard = defaultLanguageOrderMigration.split("insert into public.song_display_order")[0];
+  assert.match(guard, /confirm_reset constant boolean := false;/);
+  assert.match(guard, /lock table public\.song_display_order in share row exclusive mode;/);
+  assert.match(guard, /if not confirm_reset and exists \(select 1 from public\.song_display_order\) then\s+raise exception/);
+});
+
+test("an explicit reset re-seeds approved songs by language without changing song data", () => {
   assert.match(defaultLanguageOrderMigration, /^begin;/);
   assert.match(defaultLanguageOrderMigration, /to_regclass\('public\.song_display_order'\)/);
   assert.match(defaultLanguageOrderMigration, /intentionally resets the existing public display positions/i);

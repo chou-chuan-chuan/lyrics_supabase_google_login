@@ -1,6 +1,7 @@
 -- Lyrics PDF Library: idempotent, non-destructive migration for an existing project.
 -- It creates the new schema alongside legacy public.exams and past-exams objects.
--- Run in Supabase Dashboard -> SQL Editor, then run admin_setup.sql.
+-- In SQL Editor, run this file, then song_display_order_migration.sql.
+-- Run admin_setup.sql after the first administrator signs in.
 
 begin;
 
@@ -304,7 +305,7 @@ using (
     select 1
     from public.song_tags st
     join public.songs s on s.id = st.song_id
-    where st.tag_id = id
+    where st.tag_id = tags.id
       and (s.status = 'approved' or s.uploader_id = (select auth.uid()))
   )
 );
