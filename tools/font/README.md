@@ -1,8 +1,10 @@
 # 荃方位補寫體建置工具
 
+[字型版本沿革](HISTORY.md) · [校樣索引與歷史存檔](proofs/README.md) · [建置環境與命令](#環境與命令) · [授權](../../assets/fonts/quanfangwei-supplement/OFL.txt)
+
 ## Shared quantum-note layout
 
-[`note_math_layout.py`](note_math_layout.py) contains the geometry used by the reconstructed quantum notes: native U+0302 hats, vector accents, extensible radicals, relation spacing, full-size complex-conjugate stars, right-side integral/contour-integral bounds, native fraction axis, and ink-aware measurement. This is a renderer change; the latest font is **1.036**; the note renderer itself does not change TTF/WOFF2 bytes. Ordinary superscripts remain 65% in the notes, and sum limits remain stacked.
+[`note_math_layout.py`](note_math_layout.py) contains the geometry used by the reconstructed quantum notes: native U+0302 hats, vector accents, extensible radicals, relation spacing, full-size complex-conjugate stars, right-side integral/contour-integral bounds, native fraction axis, and ink-aware measurement. The note layout was calibrated with font version 1.036. Ordinary superscripts remain 65% in the notes, and sum limits remain stacked.
 
 The notes renderer imports a byte-identical local copy of this module. It passes measured `(width, ascent, descent)` tuples to `integral_geometry` only for `∫`/`∮`, draws the operator at 1.35× and limits at 0.55×, and uses the returned offsets in downward-positive canvas coordinates. For a conjugate, draw `*` at full math size at `base_width + 1` and `baseline - rise`, where `rise` comes from `conjugate_geometry(base_ascent, size)`. Keep ordinary exponents on their existing script path. Fractions use `fraction_axis` and `fraction_metrics` together so their enclosing boxes match the shifted line.
 
@@ -360,7 +362,6 @@ The 1.025 revision was verified against immutable base `d89ee8b2b5f4c858e5dade85
 
 [Complete measurements and validation report](reports/hiragana-master-v2.md). [Source manifest](references/hiragana-master-v2-manifest.json). Historical 1.025 proof files:
 
-- [Complete master row arrangement](proofs/quanfangwei-hiragana-master-v2-proof.png)
 - [Reference / generated font](proofs/quanfangwei-hiragana-master-v2-comparison.png)
 - [Per-glyph overlays](proofs/quanfangwei-hiragana-master-v2-overlay.png)
 - [All 46 from the complete Master v2](proofs/quanfangwei-hiragana-master-v2-full-46.png)
@@ -382,10 +383,21 @@ Build environment for this revision: Python 3.12, repository-pinned fontTools/Pi
 
 ## 環境與命令
 
-```powershell
+在專案根目錄使用 Python 3.11 和完整的 Git 歷史執行建置。數學符號檢查採用的版本取自 [glyph_manifest.json](glyph_manifest.json) 的 `derived_font.version`，更新版本後請同步執行 `python analysis/audit_font_coverage.py --write` 更新 45 個數學符號的校準資料。
+
+```sh
 python -m pip install -r tools/font/requirements.txt
 python tools/font/build_supplement_font.py
 python tools/font/verify_supplement_font.py
+python analysis/audit_font_coverage.py
+python analysis/test_font_coverage.py
+```
+
+### 個別校樣與歷史檢查
+
+以下命令可按需要選用。產圖程式會覆寫對應的校樣。重現舊版時，請先在獨立工作目錄準備該版的字型和對照基準。參閱[校樣索引](proofs/README.md)。
+
+```powershell
 python tools/font/render_proof.py
 python tools/font/render_oe_proof.py
 python tools/font/render_ki_proof.py
@@ -504,14 +516,14 @@ Known limitations：Phase 1 不保證所有 Jōyō Kanji 日本字形變體、ve
 - `proofs/quanfangwei-german-proof.png` 與 `.txt`（16／20／24／32／48／72／120 px Umlaut 及真實德文）
 - `proofs/quanfangwei-sharp-s-proof.png`（144 px ß／ẞ、baseline、x-height、cap-height、ascender、descender 與 advance box）
 - `proofs/quanfangwei-oe-proof.png`（18／28／44／72／120 px 的 `Œ`／`œ`、法文單字、baseline、大小寫 spacing 比較與 production phrase）
-- `proofs/quanfangwei-ki-proof.png`（維護者 raster reference、origin/main 舊版、Version 1.021 新版與 `き`／`ぎ` 多尺寸混排）
-- `proofs/quanfangwei-hiragana-ya-redesign-proof.png`（維護者 raster reference、origin/main 舊版、Version 1.022 `や`／`ゃ`、yōon 與自然文字混排）
-- `proofs/quanfangwei-yoon-position-proof.png`（平假名／片假名完整 K、SH、CH、N、H、M、R、G、J、B、P 網格）
-- `proofs/quanfangwei-yoon-cell-diagnostic.png`（六字 advance origin、cell edge、baseline、ink bounds 與 sidebearing）
-- `proofs/quanfangwei-yoon-before-after-proof.png`（origin/main 1.022 與 Version 1.023 左下位移對照）
-- `proofs/quanfangwei-hiragana-o-proof.png`（maintainer reference、OLD/NEW `お`、derived `ぉ`、glyph cell、小母音對與自然文字）
-- `proofs/quanfangwei-hiragana-su-proof.png`（OLD/NEW `す／ず`、Hiragana family weight 與自然文字）
-- `proofs/quanfangwei-cjk-vertical-alignment-proof.png`（`壁／堅` bounds/optical-center diagnostics 與日文／中文行文字 before/after）
+- `proofs/archive/quanfangwei-ki-proof.png`（維護者 raster reference、origin/main 舊版、Version 1.021 新版與 `き`／`ぎ` 多尺寸混排）
+- `proofs/archive/quanfangwei-hiragana-ya-redesign-proof.png`（維護者 raster reference、origin/main 舊版、Version 1.022 `や`／`ゃ`、yōon 與自然文字混排）
+- `proofs/archive/quanfangwei-yoon-position-proof.png`（平假名／片假名完整 K、SH、CH、N、H、M、R、G、J、B、P 網格）
+- `proofs/archive/quanfangwei-yoon-cell-diagnostic.png`（六字 advance origin、cell edge、baseline、ink bounds 與 sidebearing）
+- `proofs/archive/quanfangwei-yoon-before-after-proof.png`（origin/main 1.022 與 Version 1.023 左下位移對照）
+- `proofs/archive/quanfangwei-hiragana-o-proof.png`（maintainer reference、OLD/NEW `お`、derived `ぉ`、glyph cell、小母音對與自然文字）
+- `proofs/archive/quanfangwei-hiragana-su-proof.png`（OLD/NEW `す／ず`、Hiragana family weight 與自然文字）
+- `proofs/archive/quanfangwei-cjk-vertical-alignment-proof.png`（`壁／堅` bounds/optical-center diagnostics 與日文／中文行文字 before/after）
 
 ## 新增下一個缺字
 
@@ -545,7 +557,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - `kana_sources/user_handwriting_refined.py` 保存從手寫 reference 整理出的確定性 center-line branches，並交由既有 variable-width handwriting renderer 建構。
 - 每字重新置中至 `(480,500)`；結構 x/y scale 為 `1.10/1.28`，target stroke width `42–50` units，build-time y shift 仍為 `-145`。
 - `ぁぃぅぇぉゃゅょっゎゕゖ` 由 refined bases 確定性縮放；濁音／半濁音繼續共用原有 GPOS/GDEF mark flow。
-- 主要驗收圖：`proofs/quanfangwei-user-handwritten-hiragana-proof.png`、`proofs/quanfangwei-user-handwritten-mixed-proof.png`、`proofs/quanfangwei-cjk-kana-alignment-proof.png`。
+- 主要驗收圖：`proofs/archive/quanfangwei-user-handwritten-hiragana-proof.png`、`proofs/archive/quanfangwei-user-handwritten-mixed-proof.png`、`proofs/quanfangwei-cjk-kana-alignment-proof.png`。
 - 驗證：`python tools/font/verify_handwritten_hiragana_svg.py`。
 
 
@@ -556,7 +568,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - `懐` U+61D0、`夕` U+5915：以維護者本人最新手寫圖為結構來源，整理為 center-line 後交由既有 variable-width handwriting renderer 重建，不直接嵌入 raster。
 - `気` U+6C17、`付` U+4ED8：原始 source glyph drawing 不修改；新增 derived optical copies，只做 vertical scale/translation，使 `気付け` 的 ink center/height 更接近 refined `け`。
 - 只有上述四個 Han code point 是原始 cmap identity 的明列例外；source glyph 本身仍保留且 verifier 會比較 drawing 未變。
-- Proof：`proofs/quanfangwei-special-japanese-1.012-proof.png`、`proofs/quanfangwei-special-japanese-1.012-mixed-proof.png`。
+- Proof：`proofs/archive/quanfangwei-special-japanese-1.012-proof.png`、`proofs/archive/quanfangwei-special-japanese-1.012-mixed-proof.png`。
 - Verification：`python tools/font/verify_special_japanese_overrides.py`。
 
 
@@ -573,7 +585,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - Every small Hiragana derives from its normalized large form at 0.72 scale; large `や` remains an identity control and `ゃ` shares its topology.
 - `懐` combines the native source-face `懷` upper/left outline with a uniformly scaled and positioned native `衣` lower outline. The original `懐`、`懷`、`衣` drawings remain present and unchanged.
 - `々` uses dedicated project-local center-lines rendered by the existing variable-width engine; its approved right/lower gestures intersect. `夕` remains completely unchanged.
-- Visual gates: `proofs/quanfangwei-hiragana-optical-before-after-proof.png`、`proofs/quanfangwei-small-kana-ya-proof.png`、`proofs/quanfangwei-user-japanese-specials-proof.png`、`proofs/quanfangwei-user-japanese-mixed-proof.png`.
+- Visual gates: `proofs/archive/quanfangwei-hiragana-optical-before-after-proof.png`、`proofs/archive/quanfangwei-small-kana-ya-proof.png`、`proofs/archive/quanfangwei-user-japanese-specials-proof.png`、`proofs/archive/quanfangwei-user-japanese-mixed-proof.png`.
 - Verification: `python tools/font/verify_handwritten_hiragana_svg.py` and `python tools/font/verify_special_japanese_overrides.py`.
 
 ### Version 1.015 Japanese glyph optical alignment
@@ -582,7 +594,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - Version 1.015 的 `恋／哀／奧／優／寄` 使用各自記錄的等比例 source-derived transform；當時 U+5965 `奥` 尚未調整，Version 1.020 採用獨立 non-uniform optical derived copy。
 - Version 1.016 adds the same source-preserving derived mechanism for `変` U+5909: uniform `0.80` scale around its native ink center, `dx +19.25 / dy +35`, then an `8-unit` boundary embolden on the derived copy to restore the source face's apparent stroke weight.
 - These are shared-cmap derived copies because the current font has no `locl JAN`; no broad language-specific GSUB architecture is introduced.
-- Proof: `proofs/quanfangwei-japanese-optical-alignment-proof.png` at 16／20／24／32／48／72 px.
+- Proof: `proofs/archive/quanfangwei-japanese-optical-alignment-proof.png` at 16／20／24／32／48／72 px.
 - Verification: `python tools/font/verify_japanese_optical_alignment.py`.
 
 ### Version 1.016 け／う optical adjustment
@@ -592,7 +604,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - `こ` keeps its accepted source branches and size; only the outer transform moves it `+28 x`.
 - `わ` U+308F is the explicit Version 1.016 user-reference topology rewrite: two project-local center-line strokes rendered by the existing variable-width engine. `ゎ` derives at the existing 0.72 scale, then receives an additional `+14 x / -14 y` right/down optical shift.
 - The other 45 Hiragana source topologies and all unlisted transforms remain unchanged. Small kana continue deriving from the normalized large forms.
-- Proof: `proofs/quanfangwei-ke-u-optical-proof.png` at 16／20／24／32／48／72 px.
+- Proof: `proofs/archive/quanfangwei-ke-u-optical-proof.png` at 16／20／24／32／48／72 px.
 - Verification: `python tools/font/verify_hiragana_ke_u_optical.py`.
 
 ### Version 1.017 Japanese stroke-weight harmonization
@@ -602,14 +614,14 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - Iteration marks、`々`、`・`、`〆` 與 source-derived Han 本來已接近 source weight，保持 ×1.00。沒有 CSS stroke、font synthesis、outline expansion 或 glyph regeneration。
 - `audit_japanese_weight.py` 在 16／20／24／32／48／72／96 px 使用 4× supersampling、alpha 128 threshold 與短 scanline ink runs 量測 horizontal／vertical effective stroke weight 與 ink density。
 - `verify_japanese_weight.py` 驗證 46 字 points／stroke count／topology hash、optical transform hash、source TTF hash、全部 source glyph drawing prefix、TTF／WOFF2 cmap／metrics／bounds、clipping 與 small-kana weight gate。
-- Proof: `proofs/quanfangwei-japanese-weight-before-after-proof.png`；量測報告：`reports/japanese_weight_audit.json`.
+- Proof: `proofs/archive/quanfangwei-japanese-weight-before-after-proof.png`；量測報告：`reports/japanese_weight_audit.json`.
 
 ### Version 1.018 容 optical alignment
 
 - U+5BB9 `容` 保留官方辰宇落雁來源 glyph drawing，並沿用既有 shared-Han derived-copy 機制；沒有建立大規模 `locl JAN`。
 - 最終參數為 `scale_x=1.00`、`scale_y=1.00`、`dx=+19.45`、`dy=+35`。Advance 872 不變；因 outline 平移，LSB／RSB 由來源的 85／126 改為 104／107。
 - 不修改其他 Han，也不重新生成或改動 `USER_HANDWRITING_REFINED` 46 平假名 topology。
-- Proof：`proofs/quanfangwei-yong-alignment-proof.png`（16／20／24／32／48／72 px）；Stage B verifier：`python tools/font/verify_yong_alignment.py`。
+- Proof：`proofs/archive/quanfangwei-yong-alignment-proof.png`（16／20／24／32／48／72 px）；Stage B verifier：`python tools/font/verify_yong_alignment.py`。
 
 ### Version 1.020 奥 optical alignment
 

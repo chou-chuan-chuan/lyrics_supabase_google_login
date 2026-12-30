@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FONT_PATH = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-PROOF_DIR = REPO_ROOT / "tools/font/proofs"
+PROOF_DIR = REPO_ROOT / "tools/font/proofs" / "archive"
 PROOF_PATH = PROOF_DIR / "quanfangwei-stable-1.013-control-proof.png"
 MIXED_PATH = PROOF_DIR / "quanfangwei-stable-1.013-mixed-proof.png"
 SIZES = [16, 20, 24, 32, 48, 72]

@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CURRENT_FONT = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/quanfangwei-yong-alignment-proof.png"
+DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-yong-alignment-proof.png"
 SIZES = (16, 20, 24, 32, 48, 72)
 LINES = ("容", "笑容", "不管笑容變成什麼模樣", "你還是你啊")
 PAPER = "#fffdf9"

@@ -20,7 +20,7 @@ from audit_japanese_weight import (
 )
 
 
-DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/quanfangwei-japanese-weight-before-after-proof.png"
+DEFAULT_OUTPUT = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-japanese-weight-before-after-proof.png"
 SIZES = (16, 20, 24, 32, 48, 72)
 PAPER = "#fffdf9"
 INK = "#211b28"

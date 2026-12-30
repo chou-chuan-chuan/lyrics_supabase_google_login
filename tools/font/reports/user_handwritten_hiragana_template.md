@@ -50,8 +50,8 @@ The refinement explicitly reviews `き / さ / し / ち / ぬ / ね / の / み
 
 After rebuilding, inspect:
 
-- `tools/font/proofs/quanfangwei-user-handwritten-hiragana-proof.png`
-- `tools/font/proofs/quanfangwei-user-handwritten-mixed-proof.png`
+- `tools/font/proofs/archive/quanfangwei-user-handwritten-hiragana-proof.png`
+- `tools/font/proofs/archive/quanfangwei-user-handwritten-mixed-proof.png`
 - `tools/font/proofs/quanfangwei-cjk-kana-alignment-proof.png`
 - `tools/font/proofs/quanfangwei-japanese-lyrics-proof.png`
 

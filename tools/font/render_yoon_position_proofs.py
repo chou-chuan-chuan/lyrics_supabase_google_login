@@ -14,7 +14,7 @@ from fontTools.ttLib import TTFont
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FONT_PATH = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-PROOF_DIR = Path(__file__).resolve().parent / "proofs"
+PROOF_DIR = Path(__file__).resolve().parent / "proofs" / "archive"
 GRID_PATH = PROOF_DIR / "quanfangwei-yoon-position-proof.png"
 CELL_PATH = PROOF_DIR / "quanfangwei-yoon-cell-diagnostic.png"
 COMPARE_PATH = PROOF_DIR / "quanfangwei-yoon-before-after-proof.png"

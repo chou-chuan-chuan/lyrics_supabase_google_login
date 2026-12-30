@@ -22,7 +22,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parents[2]
 FONT = ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
 REFERENCES = ROOT / "tools/font/references"
-PROOFS = ROOT / "tools/font/proofs"
+PROOFS = ROOT / "tools/font/proofs" / "archive"
 # Immutable PR state rejected by the maintainer, not a moving origin/main.
 BEFORE_REVISION = "a2a57059a4c1d9b9d8cbd15c5b6fe5003e58e1f8"
 
@@ -75,7 +75,7 @@ def measurements(reference, candidate):
 
 
 def main():
-    PROOFS.mkdir(exist_ok=True)
+    PROOFS.mkdir(parents=True, exist_ok=True)
     old_bytes = before_font()
     image = Image.new("RGB", (1600, 2570), "#fffdf9")
     draw = ImageDraw.Draw(image)

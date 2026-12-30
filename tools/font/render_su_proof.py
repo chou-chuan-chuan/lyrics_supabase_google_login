@@ -14,7 +14,7 @@ from fontTools.ttLib import TTFont
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FONT_PATH = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-PROOF_PATH = Path(__file__).resolve().parent / "proofs/quanfangwei-hiragana-su-proof.png"
+PROOF_PATH = Path(__file__).resolve().parent / "proofs/archive/quanfangwei-hiragana-su-proof.png"
 BASELINE_GIT_PATH = "origin/main:assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
 PAPER = "#fffdf9"
 INK = "#17131a"

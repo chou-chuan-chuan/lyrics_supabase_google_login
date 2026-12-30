@@ -151,7 +151,6 @@ All required yōon pairs were rendered at 24/48/72 px and shaped as two 960-unit
 
 ## Proofs
 
-- [Complete master arrangement](../proofs/quanfangwei-hiragana-master-v2-proof.png)
 - [Both references vs generated font](../proofs/quanfangwei-hiragana-master-v2-comparison.png)
 - [All 46 reference/font overlays](../proofs/quanfangwei-hiragana-master-v2-overlay.png)
 - [All 46 current master sources](../proofs/quanfangwei-hiragana-master-v2-full-46.png)

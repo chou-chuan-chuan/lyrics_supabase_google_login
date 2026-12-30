@@ -98,7 +98,6 @@ def main():
             x=55+col*185;d.line((x,y+92,x+160,y+92),fill='#dcdfe3')
             d.text((x,y+92),c,font=font(115),fill='#243f61',anchor='ls')
     full.save(PROOFS/'quanfangwei-hiragana-master-v2-full-46.png')
-    full.save(PROOFS/'quanfangwei-hiragana-master-v2-proof.png')
 
     weight=Image.new('RGB',(1590,1580),'white');d=ImageDraw.Draw(weight)
     heading(d,'Family weight / common baseline / all 46 refreshed','Rows at 24, 32, 48 and 72 px. Normal lyric-size comparisons use identical rendering.')
@@ -129,7 +128,7 @@ def main():
             d.text((x,135+i*79),line,font=font(size),fill='#151922',anchor='ls')
     derived.save(PROOFS/'quanfangwei-hiragana-master-v2-derivatives-yoon.png')
     render_na_proofs()
-    print('Rendered nine master-v2 proofs and fidelity metrics')
+    print('Rendered eight master-v2 proofs and fidelity metrics')
     print(json.dumps(metrics,ensure_ascii=False))
 
 def render_na_proofs():

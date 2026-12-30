@@ -12,7 +12,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 TOOLS_DIR = Path(__file__).resolve().parent
 FONT_PATH = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
 SOURCE_PATH = TOOLS_DIR / "references" / "user-hiragana-template-source-complete.png"
-PROOF_DIR = TOOLS_DIR / "proofs"
+PROOF_DIR = TOOLS_DIR / "proofs" / "archive"
 GRID_PROOF = PROOF_DIR / "quanfangwei-user-handwritten-hiragana-proof.png"
 MIXED_PROOF = PROOF_DIR / "quanfangwei-user-handwritten-mixed-proof.png"
 
