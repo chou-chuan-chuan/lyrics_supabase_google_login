@@ -14,4 +14,4 @@
 
 Chromium 以單字 256 px 渲染時，舊版字格右側出現 49 個超出字格的墨跡像素，新版 TTF／WOFF2 均為 0。三者的字寬都為 225.25 px。
 
-[前後樣張](../proofs/quanfangwei-han-you.png)包含「憂。」及「憂心、擔憂」、「無憂無慮／憂い」。執行 `python tools/font/verify_han_you.py` 驗證兩種發行格式，執行 `python tools/font/render_han_you.py` 重現樣張。
+[前後樣張](../../proofs/quanfangwei-han-you.png)包含「憂。」及「憂心、擔憂」、「無憂無慮／憂い」。執行 `python tools/font/verify_han_you.py` 驗證兩種發行格式，執行 `python tools/font/render_han_you.py` 重現樣張。

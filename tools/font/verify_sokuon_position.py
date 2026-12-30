@@ -20,7 +20,7 @@ BASE_MAIN = '3a093edd962410d129c9955d2b28bddb0866070c'
 FONT_REL = 'assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf'
 TTF = ROOT / FONT_REL
 WOFF2 = TTF.with_suffix('.woff2')
-REPORT = ROOT / 'tools/font/reports/sokuon-position.md'
+REPORT = ROOT / 'tools/font/reports/japanese/sokuon-position.md'
 BASE_HASHES = {
     'ttf': 'a035c9b19384eeef2ffb85b45face710cbb18bddf2b3825f3caf5032c89f57b7',
     'woff2': '5124866790745a283011661df3be14169d787a70d4408dd1de0fe4ff3adbdd1b',
@@ -237,8 +237,8 @@ def verify():
             '- Historical gates first validate and undo only these two exact translations in memory, preserving their existing regression assertions.',
             '- Run `python tools/font/verify_sokuon_position.py` for verification plus a byte-identical canonical rebuild.', '',
             '## Visual QA', '',
-            '- [Visible cells, guides, baseline and ink bounds](../proofs/quanfangwei-sokuon-cell-position.png).',
-            '- [Version 1.031 / 1.032 at 20, 32, 64 and 192 px; all natural phrases and yōon comparisons](../proofs/quanfangwei-sokuon-before-after.png).',
+            '- [Visible cells, guides, baseline and ink bounds](../../proofs/quanfangwei-sokuon-cell-position.png).',
+            '- [Version 1.031 / 1.032 at 20, 32, 64 and 192 px; all natural phrases and yōon comparisons](../../proofs/quanfangwei-sokuon-before-after.png).',
             '- Both small forms now share the reviewed lower-left anchor; full-size bases and surrounding glyph placement remain unchanged.', '',
             'No external font outline, CSS/JS workaround, SQL or migration. Production database untouched.', '',
         ])

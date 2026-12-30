@@ -71,7 +71,7 @@ def main():
         metrics=dict(axis=new.constants.AxisHeight.Value,rule_thickness=new.constants.FractionRuleThickness.Value,
           fraction_rules=formula.rules,formula_bounds=[formula.bottom,formula.top],hat_samples=list(HAT_SAMPLES),
           fraction_regression=regression)
-        (ROOT/'tools/font/reports/math-layout-proof.json').write_text(json.dumps(metrics,ensure_ascii=False,indent=2)+'\n')
+        (ROOT/'tools/font/reports/math/math-layout-proof.json').write_text(json.dumps(metrics,ensure_ascii=False,indent=2)+'\n')
     print('PASS: shaped hats and both fraction rules rendered from current TTF; no fallback')
 
 if __name__=='__main__':main()

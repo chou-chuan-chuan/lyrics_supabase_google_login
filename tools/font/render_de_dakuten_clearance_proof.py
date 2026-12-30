@@ -19,7 +19,7 @@ from measure_de_dakuten_clearance import (
 )
 
 PROOFS = ROOT/'tools/font/proofs'
-REPORT = ROOT/'tools/font/reports/de-dakuten-clearance.json'
+REPORT = ROOT/'tools/font/reports/japanese/de-dakuten-clearance.json'
 TARGET_GAP = 1024/20  # one nominal pixel at the smallest requested lyric size
 
 

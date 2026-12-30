@@ -22,9 +22,9 @@ P0/P1/P2/P3 priority and provenance are retained in `analysis/font-gap-candidate
 
 ## Calibration
 
-- [45 labeled glyphs](../proofs/quanfangwei-quantum-glyphs.png)
-- Context at [16 px](../proofs/quanfangwei-quantum-context-16.png), [24 px](../proofs/quanfangwei-quantum-context-24.png), [40 px](../proofs/quanfangwei-quantum-context-40.png), [64 px](../proofs/quanfangwei-quantum-context-64.png)
-- [Interactive browser page](../quantum-calibration.html), served from the repo root.
+- [45 labeled glyphs](../../proofs/quanfangwei-quantum-glyphs.png)
+- Context at [16 px](../../proofs/quanfangwei-quantum-context-16.png), [24 px](../../proofs/quanfangwei-quantum-context-24.png), [40 px](../../proofs/quanfangwei-quantum-context-40.png), [64 px](../../proofs/quanfangwei-quantum-context-64.png)
+- [Interactive browser page](../../quantum-calibration.html), served from the repo root.
 
 PNG proofs load only the released TTF through Pillow/FreeType and reject every uncovered sample character, so no font fallback can hide missing glyphs. Visual review checked baseline, ink clearance, related-symbol distinction and formula spacing. Browser DOM confirmed WOFF2 loaded and the 45/45 audit; changing the size slider reached 16 px. Browser error/warning logs were empty. Browser screenshot capture was unavailable in this session; visual inspection uses the native TTF PNGs above, with WOFF2 glyph parity independently verified.
 

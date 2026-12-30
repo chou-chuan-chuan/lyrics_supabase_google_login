@@ -7,8 +7,8 @@ HEAD: the feature-branch commit containing this report; its exact SHA is recorde
 
 The complete authority set consists of two maintainer-owned references:
 
-- [hiragana-maintainer-master-v2.png](../references/hiragana-maintainer-master-v2.png); SHA256 `779559e9a7f3e7fe914987f882c2029f50881a53b092318db3d356f9792e8db1`.
-- [hiragana-maintainer-master-v2-na-row.png](../references/hiragana-maintainer-master-v2-na-row.png); SHA256 `6a85555d562e9e2633b72a2aa4c7567cf5479a3f162b570de3b62039ce81e821`.
+- [hiragana-maintainer-master-v2.png](../../references/hiragana-maintainer-master-v2.png); SHA256 `779559e9a7f3e7fe914987f882c2029f50881a53b092318db3d356f9792e8db1`.
+- [hiragana-maintainer-master-v2-na-row.png](../../references/hiragana-maintainer-master-v2-na-row.png); SHA256 `6a85555d562e9e2633b72a2aa4c7567cf5479a3f162b570de3b62039ce81e821`.
 
 The main 41-glyph sheet and supplementary na-row sheet together supersede all older references for all 46 modern basic Hiragana. The newly supplied na-row explicitly supersedes the former preserve-na-row rule, including the older legibility-reviewed `の`. No basic Hiragana intentionally remains on an older authoritative source. Historical references remain in the repository for provenance only.
 
@@ -36,7 +36,7 @@ Noto Sans CJK JP Regular and Source Han Sans JP Regular were measured outside th
 
 Each glyph uses the median standard/production height and box center, then a **uniform scale plus dx/dy**, retaining the handwriting’s relative proportions. Width is a sanity envelope, not an external aspect template. No non-uniform exceptions. All full-width advances remain 960. Large normalization precedes all small derivation.
 
-[Complete per-character comparison, source versions/hashes, target formulas, family distribution, deviations and reviewed outliers](hiragana-standard-metrics.md) · [CSV](hiragana-standard-metrics.csv) · [same-em boxes/centers proof](../proofs/quanfangwei-hiragana-standard-metrics.png).
+[Complete per-character comparison, source versions/hashes, target formulas, family distribution, deviations and reviewed outliers](hiragana-standard-metrics.md) · [CSV](hiragana-standard-metrics.csv) · [same-em boxes/centers proof](../../proofs/quanfangwei-hiragana-standard-metrics.png).
 
 | Family metric (em) | Median | Minimum | Maximum |
 |---|---:|---:|---:|
@@ -49,7 +49,7 @@ Every glyph fits its individual target within 1.5 font units in height and 1 uni
 
 ## Per-glyph source and output measurements
 
-Bounds are `(xMin, yMin, xMax, yMax)` in QuanFangwei font units. Source bounds describe the authoritative center-lines before the outer metric transform and shared −145 build translation. Rendered bounds are the final actual TTF. Scale applies equally to x/y; dx/dy are font units. Complete per-glyph source hashes, recipe hashes, crop bounds, pressure, ink centers and sidebearings are in the [manifest](../references/hiragana-master-v2-manifest.json).
+Bounds are `(xMin, yMin, xMax, yMax)` in QuanFangwei font units. Source bounds describe the authoritative center-lines before the outer metric transform and shared −145 build translation. Rendered bounds are the final actual TTF. Scale applies equally to x/y; dx/dy are font units. Complete per-glyph source hashes, recipe hashes, crop bounds, pressure, ink centers and sidebearings are in the [manifest](../../references/hiragana-master-v2-manifest.json).
 
 | Glyph | Old branches | New branches | Source bounds | Rendered bounds | Advance | Scale x/y | dx / dy |
 |---|---:|---:|---|---|---:|---:|---|
@@ -102,7 +102,7 @@ Bounds are `(xMin, yMin, xMax, yMax)` in QuanFangwei font units. Source bounds d
 
 ## Na-row visual QA
 
-[Reference / old 1.024 / new 1.025](../proofs/quanfangwei-hiragana-master-v2-na-row.png) · [Normal-size text and にゃ/にゅ/にょ](../proofs/quanfangwei-hiragana-master-v2-na-text.png).
+[Reference / old 1.024 / new 1.025](../../proofs/quanfangwei-hiragana-master-v2-na-row.png) · [Normal-size text and にゃ/にゅ/にょ](../../proofs/quanfangwei-hiragana-master-v2-na-text.png).
 
 | Glyph | Visual review |
 |---|---|
@@ -151,19 +151,19 @@ All required yōon pairs were rendered at 24/48/72 px and shaped as two 960-unit
 
 ## Proofs
 
-- [Both references vs generated font](../proofs/quanfangwei-hiragana-master-v2-comparison.png)
-- [All 46 reference/font overlays](../proofs/quanfangwei-hiragana-master-v2-overlay.png)
-- [All 46 current master sources](../proofs/quanfangwei-hiragana-master-v2-full-46.png)
-- [Family weight and baseline, 24/32/48/72 px](../proofs/quanfangwei-hiragana-master-v2-family-weight.png)
-- [Production text and unchanged lyric fixtures](../proofs/quanfangwei-hiragana-master-v2-production-text.png)
-- [Small, voiced and full Hiragana/Katakana yōon proof](../proofs/quanfangwei-hiragana-master-v2-derivatives-yoon.png)
-- [Na-row reference / old / new](../proofs/quanfangwei-hiragana-master-v2-na-row.png)
-- [Na-row words and にゃ/にゅ/にょ](../proofs/quanfangwei-hiragana-master-v2-na-text.png)
-- [Same-em standard metric boxes and centers](../proofs/quanfangwei-hiragana-standard-metrics.png)
+- [Both references vs generated font](../../proofs/quanfangwei-hiragana-master-v2-comparison.png)
+- [All 46 reference/font overlays](../../proofs/quanfangwei-hiragana-master-v2-overlay.png)
+- [All 46 current master sources](../../proofs/quanfangwei-hiragana-master-v2-full-46.png)
+- [Family weight and baseline, 24/32/48/72 px](../../proofs/quanfangwei-hiragana-master-v2-family-weight.png)
+- [Production text and unchanged lyric fixtures](../../proofs/quanfangwei-hiragana-master-v2-production-text.png)
+- [Small, voiced and full Hiragana/Katakana yōon proof](../../proofs/quanfangwei-hiragana-master-v2-derivatives-yoon.png)
+- [Na-row reference / old / new](../../proofs/quanfangwei-hiragana-master-v2-na-row.png)
+- [Na-row words and にゃ/にゅ/にょ](../../proofs/quanfangwei-hiragana-master-v2-na-text.png)
+- [Same-em standard metric boxes and centers](../../proofs/quanfangwei-hiragana-standard-metrics.png)
 
 Shape fidelity proofs undo the reviewed uniform metric fit to compare relative handwriting structure in source-photo coordinates. Absolute-size QA uses the separate common-em metric-box proof and normal-size text. No external reference outline is shown.
 
-Independent raster diagnostics: ink IoU 58.1%–91.3%; mean symmetric nearest-ink gap 0.017–0.347 original-photo pixels. These measure geometry, not perceptual similarity; production pressure intentionally differs from raster ink thickness. [Per-glyph fidelity data](../proofs/quanfangwei-hiragana-master-v2-fidelity.json).
+Independent raster diagnostics: ink IoU 58.1%–91.3%; mean symmetric nearest-ink gap 0.017–0.347 original-photo pixels. These measure geometry, not perceptual similarity; production pressure intentionally differs from raster ink thickness. [Per-glyph fidelity data](../../proofs/quanfangwei-hiragana-master-v2-fidelity.json).
 
 ## Preservation and validation
 

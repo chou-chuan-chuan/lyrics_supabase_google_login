@@ -17,7 +17,7 @@
 - 仍核對最初 1.036 SHA 與 93 筆 audit。原 19 項基礎需求獨立保留，本版另加 1 個擴充；cmap format 4／12 非零 glyph、39×2 共 78 組 mark positioning。ɥ̯／ɥ̩ 僅作定位測試，非宣稱詞音轉寫需要這些組合。
 - 128 項網站測試、既有字型 verifier、正式 TTF／WOFF2／MODIFICATIONS 完全可重建；CI 執行相同字型與網站驗證。
 - [瀏覽器報告](turned-h-browser.json)：6 個本次樣字節點確實使用 QFW，TTF／WOFF2 字寬一致，無頁面錯誤。另有 30 個完整 IPA 樣字節點與瀏覽器 zero-advance 檢查。
-- [PNG](../proofs/quanfangwei-turned-h.png)、[HTML](../turned-h-proof.html)、[PDF](../proofs/quanfangwei-turned-h.pdf)：包含截圖文字 `3. [ɥ]`、h／ɥ／u／y、16／24／32 px。PDF 與完整 IPA PDF 共三頁已渲染檢視，ɥ Unicode 可抽取且 QFW 子集嵌入。
+- [PNG](../../proofs/quanfangwei-turned-h.png)、[HTML](../../turned-h-proof.html)、[PDF](../../proofs/quanfangwei-turned-h.pdf)：包含截圖文字 `3. [ɥ]`、h／ɥ／u／y、16／24／32 px。PDF 與完整 IPA PDF 共三頁已渲染檢視，ɥ Unicode 可抽取且 QFW 子集嵌入。
 - 發行 metadata、manifest、網站 CSS／字型快取引用更新 1.043。無登入、資料庫或正文替換改動。
 
 SHA 與驗證結果：[german-ipa-results.json](german-ipa-results.json) 的 `turned_h_revision`。
@@ -27,7 +27,7 @@ SHA 與驗證結果：[german-ipa-results.json](german-ipa-results.json) 的 `tu
 ```sh
 python tools/font/build_supplement_font.py
 python tools/font/verify_supplement_font.py
-python tools/font/verify_german_ipa.py --output tools/font/reports/german-ipa-results.json
+python tools/font/verify_german_ipa.py --output tools/font/reports/ipa-latin/german-ipa-results.json
 npm test
 python tools/font/render_turned_h.py
 node tools/font/render_turned_h.cjs

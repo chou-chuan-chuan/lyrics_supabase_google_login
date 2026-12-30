@@ -24,7 +24,7 @@ BASE_SHA256 = 'c7a6d88f48fd7ee10b328851612526629492d60ec7df1d684568a19cfd019cb6'
 SOURCE_SHA256 = '1289e42a6d1ec995d0cb23aee89efc69fc95749fbd54a610057a3e992dc453db'
 SOURCE_NAME = 'uni8E0A'
 DERIVED_NAME = 'uni8E0A.qfwJaOptical'
-REPORT = ROOT/'tools/font/reports/kanji-odoru-optical-size.json'
+REPORT = ROOT/'tools/font/reports/japanese/kanji-odoru-optical-size.json'
 PROOF = ROOT/'tools/font/proofs/quanfangwei-kanji-odoru-optical-size.png'
 TEXTS = ('踊', '俯いたままで踊って', '就算低著頭，也跳起舞', '踊って', '踊る', '踊り',
          '漢 字 日 本 音 楽 踊 跳 足')

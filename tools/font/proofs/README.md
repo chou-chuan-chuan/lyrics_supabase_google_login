@@ -4,11 +4,11 @@
 
 | 想檢查的項目 | 校樣 | 驗證紀錄 |
 | --- | --- | --- |
-| 漢字與符號 | [告、吿、❖](quanfangwei-gao-floret.png) · [憂](quanfangwei-han-you.png) | [1.051 補字](../reports/gao-floret.md) |
-| 法語 | [鼻母音與連音](quanfangwei-french-ipa.png) · [引號](quanfangwei-french-guillemets.png) | [法語 IPA](../reports/french-ipa.md) |
-| 德語 | [IPA](quanfangwei-german-ipa.pdf) · [ɐ、ə](quanfangwei-turned-a.png) · [雙點](quanfangwei-umlaut-clearance.png) · [引號](quanfangwei-german-quotes.png) | [德語 IPA](../reports/german-ipa.md) |
-| 日文 | [46 字母稿](quanfangwei-hiragana-master-v2-full-46.png) · [假名與漢字](quanfangwei-kana-kanji-scale-balance.png) · [ヲ](quanfangwei-katakana-wo-junction.png) | [母稿驗證](../reports/hiragana-master-v2.md) |
-| 數學 | [45 個符號](quanfangwei-quantum-glyphs.png) · [帽號與分數](quanfangwei-math-refinement.png) | [字形與定位](../reports/math-refinement.md) |
+| 漢字與符號 | [告、吿、❖](quanfangwei-gao-floret.png) · [憂](quanfangwei-han-you.png) | [1.051 補字](../reports/han-symbols/gao-floret.md) |
+| 法語 | [鼻母音與連音](quanfangwei-french-ipa.png) · [引號](quanfangwei-french-guillemets.png) | [法語 IPA](../reports/ipa-latin/french-ipa.md) |
+| 德語 | [IPA](quanfangwei-german-ipa.pdf) · [ɐ、ə](quanfangwei-turned-a.png) · [雙點](quanfangwei-umlaut-clearance.png) · [引號](quanfangwei-german-quotes.png) | [德語 IPA](../reports/ipa-latin/german-ipa.md) |
+| 日文 | [46 字母稿](quanfangwei-hiragana-master-v2-full-46.png) · [假名與漢字](quanfangwei-kana-kanji-scale-balance.png) · [ヲ](quanfangwei-katakana-wo-junction.png) | [母稿驗證](../reports/japanese/hiragana-master-v2.md) |
+| 數學 | [45 個符號](quanfangwei-quantum-glyphs.png) · [帽號與分數](quanfangwei-math-refinement.png) | [字形與定位](../reports/math/math-refinement.md) |
 | 一般排版 | [自然文字](quanfangwei-natural-proof.png) · [基線與字距](quanfangwei-optical-proof.png) | [字形量測](quanfangwei-glyph-analysis.json) |
 
 ## 日文手稿存檔
@@ -21,4 +21,4 @@
 | 1.015–1.020 | [視覺對齊](archive/quanfangwei-japanese-optical-alignment-proof.png) · [筆畫粗細](archive/quanfangwei-japanese-weight-before-after-proof.png) · [容](archive/quanfangwei-yong-alignment-proof.png) · [奥](archive/quanfangwei-oku-optical-alignment-proof.png) |
 | 1.021–1.024 | [き](archive/quanfangwei-ki-proof.png) · [や與ゃ](archive/quanfangwei-hiragana-ya-redesign-proof.png) · [拗音](archive/quanfangwei-yoon-position-proof.png) · [手稿疊圖](archive/quanfangwei-handwriting-fidelity-proof.png) · [量測資料](archive/quanfangwei-handwriting-fidelity-metrics.json) |
 
-重跑校樣程式會使用工作目錄中的字型。要重現當時的畫面，請在對應版本的獨立工作目錄執行。[版本沿革](../HISTORY.md) · [建置工具](../README.md)
+重跑校樣程式會使用工作目錄中的字型。要重現當時的畫面，請在對應版本的獨立工作目錄執行。[版本沿革](../HISTORY.md) · [驗證報告](../reports/README.md) · [建置工具](../README.md)

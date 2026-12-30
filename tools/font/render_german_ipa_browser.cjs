@@ -17,7 +17,7 @@ const path = require('path');
  const widths=await page.evaluate(()=>{const c=document.createElement('canvas').getContext('2d');let rows=[];for(const f of ['QFW','QFWTTF']){c.font='64px '+f;for(const [a,b] of [['ɥ','ɥ̯'],['ɥ','ɥ̩'],['n','n̩'],['l','l̩'],['m','m̩'],['i','i̯'],['ɐ','ɐ̯'],['aɪ','aɪ̯']]){const wa=c.measureText(a).width,wb=c.measureText(b).width;if(Math.abs(wa-wb)>.01)throw Error('advance mismatch');rows.push({font:f,base:a,marked:b,advance:wa});}}return rows;});
  await page.screenshot({path:out+'/quanfangwei-german-ipa-browser.png',fullPage:true});
  await page.pdf({path:out+'/quanfangwei-german-ipa.pdf',printBackground:true,preferCSSPageSize:true});
- fs.writeFileSync(root+'/tools/font/reports/german-ipa-browser.json',JSON.stringify({browser:await browser.version(),sampleNodes:fonts.length,allSampleFontsCustom:true,families:[...new Set(fonts.flat().map(x=>x.familyName))],widths,errors},null,2)+'\n');
+ fs.writeFileSync(root+'/tools/font/reports/ipa-latin/german-ipa-browser.json',JSON.stringify({browser:await browser.version(),sampleNodes:fonts.length,allSampleFontsCustom:true,families:[...new Set(fonts.flat().map(x=>x.familyName))],widths,errors},null,2)+'\n');
  if(errors.length)throw Error(JSON.stringify(errors));
  console.log('PASS: '+fonts.length+' sample nodes use embedded QFW only; TTF/WOFF2 zero mark advances; PDF and screenshot saved');await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

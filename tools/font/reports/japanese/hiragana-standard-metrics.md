@@ -2,7 +2,7 @@
 
 Shape remains entirely from the complete maintainer Master v2. Absolute optical size is normalized against standard Japanese metrics; production 1.024 supplies continuity. The family renderer alone supplies stroke weight. No external font outline, curve, point, component or stroke is retained or installed. External font binaries were read from temporary files outside the repository.
 
-“Optical” measurements here mean actual ink bounding-box extent and its midpoint, not an ink-mass centroid. Coordinates are divided by each font’s UPM before comparison. Baseline bottom/top, normalized bounds and full-width cell occupancy are retained in the [scalar reference snapshot](../references/hiragana-metric-references.json).
+“Optical” measurements here mean actual ink bounding-box extent and its midpoint, not an ink-mass centroid. Coordinates are divided by each font’s UPM before comparison. Baseline bottom/top, normalized bounds and full-width cell occupancy are retained in the [scalar reference snapshot](../../references/hiragana-metric-references.json).
 
 ## References
 
@@ -91,6 +91,6 @@ Ratios are `(width, height, center-x, center-y)` in em. dx/dy are QuanFangwei fo
 | を | Noto / Source Han JP Regular | 1000 | 0.7870 | 0.8430 | 0.4885 | 0.3765 | 0.3975 / 0.7217 / 0.4683 / 0.3472 | 0.6465 / 0.7832 / 0.4785 / 0.3623 | 1.184940 | +9.8620 | +9.0180 | +0.000863 / +0.000135 / +0.000471 |
 | ん | Noto / Source Han JP Regular | 1000 | 0.8710 | 0.8160 | 0.5115 | 0.3700 | 0.6006 / 0.6172 / 0.4683 / 0.3467 | 0.6953 / 0.7158 / 0.4902 / 0.3579 | 1.068027 | +24.1380 | +8.9400 | -0.000773 / +0.000354 / -0.000430 |
 
-[Same-em metric-box proof](../proofs/quanfangwei-hiragana-standard-metrics.png): green reference box/center, blue new glyph/box/center, common gray em cell. No reference glyph outline is displayed.
+[Same-em metric-box proof](../../proofs/quanfangwei-hiragana-standard-metrics.png): green reference box/center, blue new glyph/box/center, common gray em cell. No reference glyph outline is displayed.
 
 Reproduce measurements with `measure_hiragana_reference_metrics.py --noto /outside/repo/NotoSansCJKjp-Regular.otf --source-han /outside/repo/SourceHanSansJP-Regular.otf`; run `normalize_hiragana_metrics.py`, rebuild canonically, render proofs, and verify with `verify_hiragana_metrics.py`. Measurement snapshots are reviewed data; the verifier does not regenerate them.

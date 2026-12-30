@@ -18,7 +18,7 @@ Remove the マ approach-stroke tail below-left of its crossing and the ス branc
 - All source drawings, script scales, pressure, global alignment and spacing remain unchanged. Only the two handakuten GPOS mark anchors change in the layout tables.
 - TTF/WOFF2 parity; unchanged sample shaping; byte-identical canonical rebuild required by the default verifier.
 
-[Junction before/after proof](../proofs/quanfangwei-katakana-junctions.png) · [Handakuten before/after proof](../proofs/quanfangwei-handakuten-spacing.png). Both include actual 20, 32, 64 and 192 px rendering.
+[Junction before/after proof](../../proofs/quanfangwei-katakana-junctions.png) · [Handakuten before/after proof](../../proofs/quanfangwei-handakuten-spacing.png). Both include actual 20, 32, 64 and 192 px rendering.
 
 ## Handakuten minimum ink clearance
 

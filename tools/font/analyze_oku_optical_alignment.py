@@ -19,7 +19,7 @@ from japanese.user_japanese_overrides import SHARED_HAN_OPTICAL_TRANSFORMS
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_PATH = REPO_ROOT / "assets/fonts/chenyuluoyan/ChenYuluoyan-2.0-Thin.ttf"
 OUTPUT_PATH = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-REPORT_PATH = Path(__file__).resolve().parent / "reports/oku-optical-alignment.json"
+REPORT_PATH = Path(__file__).resolve().parent / "reports/japanese/oku-optical-alignment.json"
 TARGET = "奥"
 REQUIRED_REFERENCES = "目写影深身"
 EXISTING_ALIGNMENT_SAMPLE = "平仮名片君愛声夢春心明日夜空"

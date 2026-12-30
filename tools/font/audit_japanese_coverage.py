@@ -14,7 +14,7 @@ from fontTools.ttLib import TTFont
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_FONT = REPO_ROOT / "assets/fonts/chenyuluoyan/ChenYuluoyan-2.0-Thin.ttf"
 DERIVED_FONT = REPO_ROOT / "assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf"
-REPORT_DIR = Path(__file__).resolve().parent / "reports"
+REPORT_DIR = Path(__file__).resolve().parent / "reports/japanese"
 JSON_REPORT = REPORT_DIR / "japanese_coverage.json"
 MARKDOWN_REPORT = REPORT_DIR / "japanese_coverage.md"
 

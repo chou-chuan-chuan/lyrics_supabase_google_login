@@ -16,6 +16,6 @@ const fs=require('fs');const path=require('path');
  await page.screenshot({path:root+'/tools/font/proofs/quanfangwei-turned-h-browser.png',fullPage:true});
  await page.pdf({path:root+'/tools/font/proofs/quanfangwei-turned-h.pdf',printBackground:true,preferCSSPageSize:true});
  if(errors.length)throw Error(JSON.stringify(errors));
- fs.writeFileSync(root+'/tools/font/reports/turned-h-browser.json',JSON.stringify({browser:await browser.version(),sampleNodes:nodeIds.length,allSampleFontsCustom:true,widths,errors},null,2)+'\n');
+ fs.writeFileSync(root+'/tools/font/reports/ipa-latin/turned-h-browser.json',JSON.stringify({browser:await browser.version(),sampleNodes:nodeIds.length,allSampleFontsCustom:true,widths,errors},null,2)+'\n');
  await browser.close();console.log('PASS: turned-h browser samples use QFW; two font formats loaded; text advances match; PDF rendered');
 })().catch(e=>{console.error(e);process.exit(1)});

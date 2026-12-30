@@ -31,9 +31,9 @@ Candidate B is the final choice: the 2% standalone reduction is visible only as 
 
 The focused verifier pins merged Version 1.029 main `b2e1d1613eedfa432cdd4580e813771932d8fa54` and its TTF/WOFF2 hashes. Only `uni3068`, `uni3068.qfwDoBase`, and `uni3069` change. The shared dakuten, all unrelated kana, all Han, the Version 1.027 `て／で` correction, and the Version 1.028 `踊` correction remain unchanged.
 
-- [Focused 20/32/64/192 px proof](../proofs/quanfangwei-do-base-clearance.png)
+- [Focused 20/32/64/192 px proof](../../proofs/quanfangwei-do-base-clearance.png)
 - [Machine-readable measurements](do-base-clearance.json)
-- [Focused verifier](../verify_do_base_clearance.py)
+- [Focused verifier](../../verify_do_base_clearance.py)
 
 No external font outline, CSS/JavaScript workaround, SQL/migration, or production database operation is involved.
 

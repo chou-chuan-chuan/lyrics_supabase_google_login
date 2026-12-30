@@ -21,7 +21,7 @@ from kana_sources.full_data import KANA_STROKES, COMPOSITES
 BASE_MAIN = '19cf20cf94feb047245f630506ca909af2e7e49b'
 FONT = ROOT / FONT_REL
 PROOFS = ROOT / 'tools/font/proofs'
-REPORT = ROOT / 'tools/font/reports/kana-bottom-alignment.json'
+REPORT = ROOT / 'tools/font/reports/japanese/kana-bottom-alignment.json'
 GROUPS = {'han': HAN, 'hiragana': HIRAGANA, 'katakana': KATAKANA, 'combined_kana': HIRAGANA+KATAKANA}
 MARK_NAMES = {'uni3099', 'uni309A', 'uni3099.katakana', 'uni309A.katakana'}
 MOVED_CHARACTERS = set(KANA_STROKES) | set(COMPOSITES) | set('ゝゞヽヾー゙゚゛゜')

@@ -1,6 +1,6 @@
 # 荃方位補寫體建置工具
 
-[字型版本沿革](HISTORY.md) · [校樣索引與歷史存檔](proofs/README.md) · [建置環境與命令](#環境與命令) · [授權](../../assets/fonts/quanfangwei-supplement/OFL.txt)
+[字型版本沿革](HISTORY.md) · [校樣索引與歷史存檔](proofs/README.md) · [驗證報告](reports/README.md) · [建置環境與命令](#環境與命令) · [授權](../../assets/fonts/quanfangwei-supplement/OFL.txt)
 
 ## Shared quantum-note layout
 
@@ -13,7 +13,7 @@ python tools/font/verify_note_math_layout.py
 python tools/font/render_note_math_proof.py
 ```
 
-[Native proof](proofs/quanfangwei-note-operators.png) · [Integration report](reports/note-math-layout.json). All original 208 equation strings and six topic sheets are preserved; the general Gaussian identity adds one displayed equation. No lecture PDF or full note content is needed by this reusable module or committed with it.
+[Native proof](proofs/quanfangwei-note-operators.png) · [Integration report](reports/math/note-math-layout.json). All original 208 equation strings and six topic sheets are preserved; the general Gaussian identity adds one displayed equation. No lecture PDF or full note content is needed by this reusable module or committed with it.
 
 ### Native hat integration
 
@@ -68,7 +68,7 @@ python tools/font/render_figure_label_proof.py
 python tools/font/verify_figure_label_clearance.py /path/to/quantum_notes/full_lecture
 ```
 
-[Before/after proof](proofs/note-figure-label-clearance.png) · [Current clearance report](reports/figure-label-clearance.json).
+[Before/after proof](proofs/note-figure-label-clearance.png) · [Current clearance report](reports/math/figure-label-clearance.json).
 
 ### Compact lower scripts
 
@@ -106,11 +106,11 @@ The Fourier clarification is placed to the right of the integral and its blue ex
 
 ## Current output 1.051 — 吿 and ❖
 
-The new U+543F has its own mapping with the same outline and metrics as U+544A. Four scaled copies of the original ◆ form U+2756. See the [specimen](proofs/quanfangwei-gao-floret.png) and [verification notes](reports/gao-floret.md).
+The new U+543F has its own mapping with the same outline and metrics as U+544A. Four scaled copies of the original ◆ form U+2756. See the [specimen](proofs/quanfangwei-gao-floret.png) and [verification notes](reports/han-symbols/gao-floret.md).
 
 ## Version 1.049 — French IPA
 
-[Coverage, shaping checks and specimen](reports/french-ipa.md).
+[Coverage, shaping checks and specimen](reports/ipa-latin/french-ipa.md).
 
 ## Version 1.048 — Formula symbols
 
@@ -122,13 +122,13 @@ U+FF3B and U+FF3D use 82% of the original handwritten outlines. Their side beari
 
 ## Retained stage: Version 1.046 — Han `憂` stray outline point
 
-The U+6182 outline loses one stray quadratic control point. All other outline points, horizontal and vertical advances, and the vertical origin stay fixed. See the [before/after proof](proofs/quanfangwei-han-you.png) and [verification notes](reports/han-you.md).
+The U+6182 outline loses one stray quadratic control point. All other outline points, horizontal and vertical advances, and the vertical origin stay fixed. See the [before/after proof](proofs/quanfangwei-han-you.png) and [verification notes](reports/han-symbols/han-you.md).
 
 ## Retained stage: Version 1.045 — Katakana `ヲ` upper-right junction
 
 U+30F2 `ヲ` now extends its descending main stroke to the upper horizontal's right end. The final outline is one connected ink body at 16, 24, 32, 64 and 192 px, so it no longer reads as `ラ` with a detached extra bar. The lower horizontal, 960-unit advance, left/right bounds, cmap and layout tables are retained. U+30FA `ヺ` keeps the same composite recipe and automatically inherits the repaired base.
 
-[Before/after and small-size proof](proofs/quanfangwei-katakana-wo-junction.png) · [measurements and regression report](reports/katakana-wo-junction.md).
+[Before/after and small-size proof](proofs/quanfangwei-katakana-wo-junction.png) · [measurements and regression report](reports/japanese/katakana-wo-junction.md).
 
 ```sh
 python tools/font/build_supplement_font.py
@@ -144,7 +144,7 @@ The protruding stroke ends at the `マ` crossing and `ス` branch junction are c
 
 All ten `ぱぴぷぺぽ／パピプペポ` handakuten attachments move right 16 and up 24 font units. The two ring outlines are unchanged; only their precomposed component offsets and native GPOS mark anchors move. Forced decomposed HarfBuzz shaping matches those offsets. All other 10,499 glyphs, all horizontal/vertical metrics, dakuten attachment and standalone spacing marks remain unchanged.
 
-[Measurements and regression report](reports/kana-refinements.md) · [junction comparison](proofs/quanfangwei-katakana-junctions.png) · [handakuten comparison](proofs/quanfangwei-handakuten-spacing.png). Both proofs include actual 20, 32, 64 and 192 px rendering.
+[Measurements and regression report](reports/japanese/kana-refinements.md) · [junction comparison](proofs/quanfangwei-katakana-junctions.png) · [handakuten comparison](proofs/quanfangwei-handakuten-spacing.png). Both proofs include actual 20, 32, 64 and 192 px rendering.
 
 ```sh
 python tools/font/build_supplement_font.py
@@ -160,7 +160,7 @@ Only `ァィゥェォ` move: `(-98,-81)`, `(-158,-79)`, `(-136,-55)`, `(-108,-10
 
 Dimensions, contour topology, pressure and 960-unit advances are identical to 1.034. All other glyph bytes and metrics are preserved, including large bases, every Hiragana, other small Katakana, dakuten/handakuten and math glyphs. No external outline or CSS/JS workaround; the existing font URL cache token alone advances to 1.035.
 
-[Metric and regression report](reports/small-katakana-vowel-position.md) · [visible cells](proofs/quanfangwei-small-katakana-vowels-cell.png) · [before/after at 20, 32, 64 and 192 px](proofs/quanfangwei-small-katakana-vowels-before-after.png).
+[Metric and regression report](reports/japanese/small-katakana-vowel-position.md) · [visible cells](proofs/quanfangwei-small-katakana-vowels-cell.png) · [before/after at 20, 32, 64 and 192 px](proofs/quanfangwei-small-katakana-vowels-before-after.png).
 
 ```sh
 python tools/font/build_supplement_font.py
@@ -175,7 +175,7 @@ The dedicated verifier pins the merged 1.034 baseline, checks every contour poin
 
 All 45 P0–P3 symbols remain covered. The enlarged native derivatives `∑ ∇ ∏` now match the native thin stroke weight; only these three outlines/left bearings change from 1.033. The remaining 10,509 glyphs, every advance, and all Unicode mappings are unchanged. The existing U+0302 hat gains scoped positioning over 38 operator bases. A new OpenType MATH table aligns fraction rules with the native equals sign at y=330.
 
-[Measurements, hashes and compatibility limits](reports/math-refinement.md), [native before/after, shaped hats and fractions](proofs/quanfangwei-math-refinement.png), [interactive calibration](quantum-calibration.html).
+[Measurements, hashes and compatibility limits](reports/math/math-refinement.md), [native before/after, shaped hats and fractions](proofs/quanfangwei-math-refinement.png), [interactive calibration](quantum-calibration.html).
 
 ```sh
 python tools/font/build_supplement_font.py
@@ -193,7 +193,7 @@ The dedicated verifier pins 1.033, checks the exact scope of the appended hat lo
 
 P0/P1/P2/P3 coverage is complete in TTF and WOFF2. All 10,467 pre-existing glyph bytes and horizontal/vertical metrics, cmap identities and layout tables are frozen against the pinned 1.032 baseline. New glyphs use native contours or original pressure strokes; no external font outlines.
 
-[Historical version, SHA-256, design and regression report](reports/quantum-symbols.md). The [45-glyph proof](proofs/quanfangwei-quantum-glyphs.png), [40 px context](proofs/quanfangwei-quantum-context-40.png) and [interactive calibration](quantum-calibration.html) now render current 1.034 output.
+[Historical version, SHA-256, design and regression report](reports/math/quantum-symbols.md). The [45-glyph proof](proofs/quanfangwei-quantum-glyphs.png), [40 px context](proofs/quanfangwei-quantum-context-40.png) and [interactive calibration](quantum-calibration.html) now render current 1.034 output.
 
 ```sh
 python tools/font/build_supplement_font.py
@@ -215,7 +215,7 @@ The accepted sizes (401×351 / 337×370), center-line topology, pressure and 960
 
 - [Visible cells, centers, baseline and bounds](proofs/quanfangwei-sokuon-cell-position.png)
 - [Before/after at 20, 32, 64 and 192 px, all natural samples and yōon comparisons](proofs/quanfangwei-sokuon-before-after.png)
-- [Metrics and pinned baseline](reports/sokuon-position.md)
+- [Metrics and pinned baseline](reports/japanese/sokuon-position.md)
 
 ```sh
 python tools/font/build_supplement_font.py
@@ -230,7 +230,7 @@ The dedicated verifier pins Version 1.031 at `3a093edd962410d129c9955d2b28bddb08
 
 Native U+00AB `«` (`guillemotleft`) and U+00BB `»` (`guillemotright`) use two transformed components of the original ChenYuluoyan `less` / `greater`. Inspection found no source `« » ‹ ›`. No external font outline was used. A compact 327-unit advance and ink centered around y=290 fit lowercase French prose. All existing glyphs, advances, vertical metrics and layout tables remain unchanged.
 
-[Source, metrics and validation report](reports/french-guillemets.md), [16/20/32/64/192 px proof](proofs/quanfangwei-french-guillemets.png).
+[Source, metrics and validation report](reports/ipa-latin/french-guillemets.md), [16/20/32/64/192 px proof](proofs/quanfangwei-french-guillemets.png).
 
 ```sh
 python tools/font/build_supplement_font.py
@@ -247,7 +247,7 @@ Standalone U+3068 `と` is uniformly scaled to **0.98** around its horizontal in
 
 A narrow `ccmp` rule selects the helper only for decomposed U+3068 U+3099. GPOS includes the helper with the accepted `(800,599)` base anchor, so precomposed and forced-decomposed output is positionally equivalent. Other marks, all unrelated kana and Han, the Version 1.027 `て/で` correction, and the Version 1.028 `踊` correction remain unchanged.
 
-[Measurement / visual QA / validation report](reports/do-base-clearance.md), [CURRENT / A 0.99×0.92 / B 0.98×0.92 / C 0.97×0.92 / FINAL proof at 20/32/64/192 px](proofs/quanfangwei-do-base-clearance.png).
+[Measurement / visual QA / validation report](reports/japanese/do-base-clearance.md), [CURRENT / A 0.99×0.92 / B 0.98×0.92 / C 0.97×0.92 / FINAL proof at 20/32/64/192 px](proofs/quanfangwei-do-base-clearance.png).
 
 ```sh
 python tools/font/render_do_base_clearance_proof.py
@@ -258,7 +258,7 @@ python tools/font/verify_do_base_clearance.py
 
 Only U+8E0A maps to a new `uni8E0A.qfwJaOptical` copy of the unchanged original `uni8E0A`. The 59-Han median height is 713; its old height is 590. Candidates `1.178475 / 1.208475 / 1.238475` were compared at actual 20/32/64 px. The selected uniform scale **1.208475** uses the original ink center, then `dx = -43/6`, `dy = -17.499875` to center within the original **826-unit advance** and align the bottom at **−14**. Final ink is `(28.875, -14, 797.391304, 699)`, LSB/RSB **27/26**, with no boundary embolden.
 
-[Complete measurement / visual QA / validation report](reports/kanji-odoru-optical-size.md), [before / three candidates / final proof at 20/32/64/192 px and cell guides](proofs/quanfangwei-kanji-odoru-optical-size.png).
+[Complete measurement / visual QA / validation report](reports/japanese/kanji-odoru-optical-size.md), [before / three candidates / final proof at 20/32/64/192 px and cell guides](proofs/quanfangwei-kanji-odoru-optical-size.png).
 
 ```sh
 python tools/font/render_kanji_odoru_optical_proof.py
@@ -273,7 +273,7 @@ Version 1.027 kana is frozen byte-for-byte at the glyph/metrics/layout level: Hi
 
 Version 1.027 also includes a scoped **て / で dakuten-clearance correction** after the initial bottom-alignment merge. The existing `HIRAGANA_MARK_ANCHOR_Y_OFFSETS["て"]` changes `17 → 82`; because it is applied before the accepted 1.026 anchor scale, +65 source units produce exactly **+58 final Y** for this one attachment. The actual minimum diagonal ink gap increases `7.810 → 51.225` units. The −56 global shift and every base/mark outline, other attachment, advance and global metric stay fixed.
 
-[Scoped clearance report](reports/de-dakuten-clearance.md), [20/32/64/192 px HarfBuzz-shaped proof](proofs/quanfangwei-de-dakuten-clearance.png), [contour-distance diagnostic](proofs/quanfangwei-de-dakuten-clearance-geometry.png), [candidates](proofs/quanfangwei-de-dakuten-clearance-candidates.png).
+[Scoped clearance report](reports/japanese/de-dakuten-clearance.md), [20/32/64/192 px HarfBuzz-shaped proof](proofs/quanfangwei-de-dakuten-clearance.png), [contour-distance diagnostic](proofs/quanfangwei-de-dakuten-clearance-geometry.png), [candidates](proofs/quanfangwei-de-dakuten-clearance-candidates.png).
 
 ```sh
 python tools/font/render_de_dakuten_clearance_proof.py
@@ -286,7 +286,7 @@ The accepted 1.026 glyph coordinates receive one final integer translation `(0,-
 
 The unchanged 59-Han sample has median ink yMin `-14`; the pooled 92-kana sample has `41.5`. The measured delta is `-55.5`, rounded to `-56`. Candidates `-64 / -56 / -48` were rendered before selection. Hiragana median yMin becomes `-11.5`, Katakana `-15`. Size factors remain `0.894078195335 / 0.946843040146`; all base/mark outlines, widths, heights, advances, side bearings and source files remain identical; only the scoped `で` composite extent changes with its raised attachment. Effective `KANA_VERTICAL_SHIFT` is `-201` and kana-related `JAPANESE_MARK_VERTICAL_SHIFT` is `-176`. Unrelated punctuation retains its old placement.
 
-[Measurement / visual QA report](reports/kana-bottom-alignment.md), [32 px before/after](proofs/quanfangwei-kana-bottom-alignment.png), [20 px](proofs/quanfangwei-kana-bottom-alignment-small.png), [64 px](proofs/quanfangwei-kana-bottom-alignment-large.png), [candidates](proofs/quanfangwei-kana-bottom-alignment-candidates.png), [bottom guides](proofs/quanfangwei-kana-bottom-alignment-guides.png), [small kana and marks](proofs/quanfangwei-kana-bottom-alignment-derivatives.png).
+[Measurement / visual QA report](reports/japanese/kana-bottom-alignment.md), [32 px before/after](proofs/quanfangwei-kana-bottom-alignment.png), [20 px](proofs/quanfangwei-kana-bottom-alignment-small.png), [64 px](proofs/quanfangwei-kana-bottom-alignment-large.png), [candidates](proofs/quanfangwei-kana-bottom-alignment-candidates.png), [bottom guides](proofs/quanfangwei-kana-bottom-alignment-guides.png), [small kana and marks](proofs/quanfangwei-kana-bottom-alignment-derivatives.png).
 
 ```sh
 python tools/font/build_supplement_font.py
@@ -311,7 +311,7 @@ Version 1.025 shapes and per-glyph normalization are accepted and unchanged. The
 - Marks retain their design and receive the base script's scale. Two unmapped Katakana mark variants and a narrowly scoped GSUB `ccmp` mark selection preserve precomposed/decomposed equality. GPOS anchors scale with the accepted base-to-mark gap. No kana ligatures or pair-spacing rules.
 - Iteration marks and `ー` follow the relevant script scale. Other punctuation, all Han (including `壁／堅`), Latin/French/German, CSS/JS and database code are unchanged.
 
-[Historical size report and validation](reports/kana-kanji-scale-balance.md), [32 px mixed proof](proofs/quanfangwei-kana-kanji-scale-balance.png), [20 px](proofs/quanfangwei-kana-kanji-scale-balance-small.png), [64 px](proofs/quanfangwei-kana-kanji-scale-balance-large.png), [same-em cells](proofs/quanfangwei-kana-kanji-same-em.png), [derivatives](proofs/quanfangwei-kana-kanji-derivatives.png).
+[Historical size report and validation](reports/japanese/kana-kanji-scale-balance.md), [32 px mixed proof](proofs/quanfangwei-kana-kanji-scale-balance.png), [20 px](proofs/quanfangwei-kana-kanji-scale-balance-small.png), [64 px](proofs/quanfangwei-kana-kanji-scale-balance-large.png), [same-em cells](proofs/quanfangwei-kana-kanji-same-em.png), [derivatives](proofs/quanfangwei-kana-kanji-derivatives.png).
 
 ```sh
 python tools/font/build_supplement_font.py
@@ -339,7 +339,7 @@ Together they supersede every older reference for all 46 basic Hiragana, includi
 
 `なにぬねの` use new clean center-lines from the supplementary sheet and freshly reviewed uniform metric-based optical transforms. No small na-row forms are introduced. Every normal small Hiragana still uses the normal 0.72-scale path (including the existing scoped `ゎ` adjustment). `ゃゅょ` first derive from the new `やゆよ`; only their post-scale deltas are recalibrated to preserve the reviewed `(180,24)` lower-left ink anchor. Katakana sources and `ャュョ` deltas are unchanged. All 26 voiced/semi-voiced Hiragana use the revised base plus the unchanged shared marks; bounds-derived anchors and GPOS are verified, including forced decomposed HarfBuzz shaping and collision checks.
 
-Noto Sans CJK JP Regular (UPM 1000) and Source Han Sans JP Regular (UPM 1000) were measured from temporary files outside the repository. Their 46 Hiragana metric sets are identical and count as one standard reference; production 1.024 (UPM 1024) is the independent continuity reference. Each target height and box center is their median in em ratios. Width is a sanity envelope, retaining handwritten aspect. All 46 use uniform scale plus dx/dy; advance remains 960. External binaries/outlines are neither committed nor read by the canonical build. See [per-glyph metrics, family size gate and flagged outlier review](reports/hiragana-standard-metrics.md), [full CSV](reports/hiragana-standard-metrics.csv), and [same-em box proof](proofs/quanfangwei-hiragana-standard-metrics.png).
+Noto Sans CJK JP Regular (UPM 1000) and Source Han Sans JP Regular (UPM 1000) were measured from temporary files outside the repository. Their 46 Hiragana metric sets are identical and count as one standard reference; production 1.024 (UPM 1024) is the independent continuity reference. Each target height and box center is their median in em ratios. Width is a sanity envelope, retaining handwritten aspect. All 46 use uniform scale plus dx/dy; advance remains 960. External binaries/outlines are neither committed nor read by the canonical build. See [per-glyph metrics, family size gate and flagged outlier review](reports/japanese/hiragana-standard-metrics.md), [full CSV](reports/japanese/hiragana-standard-metrics.csv), and [same-em box proof](proofs/quanfangwei-hiragana-standard-metrics.png).
 
 Large normalization precedes all small derivation. After reviewing the normalized bases, only the `て` mark anchor requires an extra +17 y to keep `で` separated; shared dakuten/handakuten contours remain unchanged.
 
@@ -360,7 +360,7 @@ python tools/font/verify_japanese_optical_alignment.py
 
 The 1.025 revision was verified against immutable base `d89ee8b2b5f4c858e5dade853972194892037f93`: exactly 84 dependent outputs changed (46 bases + 12 small + 26 voiced), with all 46 drawings independently checked against reference pixels and a byte-identical rebuild. Those source hashes, normalization records and proofs are retained. Current verifier entry points use the 1.026 scale contract described above, with accepted 1.025 geometry as the shape oracle.
 
-[Complete measurements and validation report](reports/hiragana-master-v2.md). [Source manifest](references/hiragana-master-v2-manifest.json). Historical 1.025 proof files:
+[Complete measurements and validation report](reports/japanese/hiragana-master-v2.md). [Source manifest](references/hiragana-master-v2-manifest.json). Historical 1.025 proof files:
 
 - [Reference / generated font](proofs/quanfangwei-hiragana-master-v2-comparison.png)
 - [Per-glyph overlays](proofs/quanfangwei-hiragana-master-v2-overlay.png)
@@ -462,7 +462,7 @@ python tools/font/verify_oku_optical_alignment.py
 - `japanese/`：stroke renderer、假名／mark／標點 build 模組與 metrics／GPOS orchestration。
 - `audit_japanese_coverage.py`：掃描 Hiragana、Katakana、CJK Symbols and Punctuation 與 Katakana Phonetic Extensions。
 - `audit_japanese_kanji.py`：只分析本機 TXT／LRC／JSON；不抓取網路歌詞。
-- `reports/kana_style_analysis.md`：官方來源筆畫粗細、端點、曲線、傾斜、重心、baseline 與字框分析。
+- `reports/japanese/kana_style_analysis.md`：官方來源筆畫粗細、端點、曲線、傾斜、重心、baseline 與字框分析。
 
 ### Japanese Phase 1 Support（Version 1.012）
 
@@ -614,7 +614,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - Iteration marks、`々`、`・`、`〆` 與 source-derived Han 本來已接近 source weight，保持 ×1.00。沒有 CSS stroke、font synthesis、outline expansion 或 glyph regeneration。
 - `audit_japanese_weight.py` 在 16／20／24／32／48／72／96 px 使用 4× supersampling、alpha 128 threshold 與短 scanline ink runs 量測 horizontal／vertical effective stroke weight 與 ink density。
 - `verify_japanese_weight.py` 驗證 46 字 points／stroke count／topology hash、optical transform hash、source TTF hash、全部 source glyph drawing prefix、TTF／WOFF2 cmap／metrics／bounds、clipping 與 small-kana weight gate。
-- Proof: `proofs/archive/quanfangwei-japanese-weight-before-after-proof.png`；量測報告：`reports/japanese_weight_audit.json`.
+- Proof: `proofs/archive/quanfangwei-japanese-weight-before-after-proof.png`；量測報告：`reports/japanese/japanese_weight_audit.json`.
 
 ### Version 1.018 容 optical alignment
 
@@ -628,7 +628,7 @@ OFL 的 Reserved Font Name 不可用於修改版主要 Family／Full／PostScrip
 - U+5965 `奥` 使用現有 shared-Han derived-copy 架構；官方 source glyph `uni5965` 保留且 drawing identity 不變。
 - U+5967 `奧` 是 authoritative primary reference：bounds `(122,-53,668,761)`、ink `546×814`、center `(395,354)`、advance 790、LSB／RSB 122／122；`目写影深身` 與既有 alignment sample 只作 secondary context。原始 `奥` 為 bounds `(91,-153,678,793)`、ink `587×946`、center `(384.5,320)`、advance 798。
 - Browser-native E-family QA confirmed that the source aspect ratio cannot match both reference dimensions with a uniform scale. The accepted derived copy uses `scale_x=0.921976`、`scale_y=0.855348`、`dx=+9`、`dy=+34.5` and the approved 4-unit boundary embolden. Advance is 790; final bounds are about `(122.75,-53,668,760.75)`, ink `545.25×813.75`, center `(395.375,353.875)`, and LSB／RSB 122／122.
-- 正式 WOFF2 browser proof `oku-browser-proof.html` 是視覺驗收依據；Pillow proof 僅作 rasterizer diagnostics。Measurement report：`reports/oku-optical-alignment.json`；verification：`python tools/font/verify_oku_optical_alignment.py`。
+- 正式 WOFF2 browser proof `oku-browser-proof.html` 是視覺驗收依據；Pillow proof 僅作 rasterizer diagnostics。Measurement report：`reports/japanese/oku-optical-alignment.json`；verification：`python tools/font/verify_oku_optical_alignment.py`。
 
 ### Side-note optical bottom alignment
 

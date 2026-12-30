@@ -11,7 +11,7 @@
 
 1.049 補上表內三個碼位。ɑ 採用字型的 o 字腹，加上直筆與收筆；ɲ 接合 n 和 j 的左下鉤，與右側下伸的 ŋ 可對照。‿ 沿用手寫短音符的弧線。四個鼻母音使用既有 U+0303，加上限定這四個基字的 GPOS 定位。波浪符在各自字面上方 44 個字型單位，水平置中，advance 為零。
 
-`python tools/font/verify_french_ipa.py` 核對兩種發行格式的新增映射、舊有 glyph ID／輪廓／水平及垂直字距、HarfBuzz 鼻化定位與例詞。Chrome 158 使用下載字型顯示四個副詞、montagne 和 les amis；已檢視網頁及單頁 PDF。[瀏覽器樣張](../proofs/quanfangwei-french-ipa.png) · [可列印測試頁](../french-ipa-proof.html)
+`python tools/font/verify_french_ipa.py` 核對兩種發行格式的新增映射、舊有 glyph ID／輪廓／水平及垂直字距、HarfBuzz 鼻化定位與例詞。Chrome 158 使用下載字型顯示四個副詞、montagne 和 les amis；已檢視網頁及單頁 PDF。[瀏覽器樣張](../../proofs/quanfangwei-french-ipa.png) · [可列印測試頁](../../french-ipa-proof.html)
 
 ## 先前 93 碼位清單的複查
 

@@ -167,7 +167,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--skip-rebuild',action='store_true');p.add_argument('--write-report',action='store_true');args=p.parse_args()
     result=verify(not args.skip_rebuild)
     if args.write_report:
-        (ROOT/'tools/font/reports/quantum-symbols.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+        (ROOT/'tools/font/reports/math/quantum-symbols.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(f"PASS: 45 mappings; {result['preserved_glyphs']} existing glyph bytes/metrics unchanged; layout and native shaping preserved; TTF/WOFF2 parity")
     print('SHA-256:',json.dumps(result['hashes']));print('Changed tables:',', '.join(result['changed_tables']))
     if not args.skip_rebuild:print('PASS: byte-identical canonical rebuild')

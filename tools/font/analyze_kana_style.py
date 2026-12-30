@@ -14,7 +14,7 @@ from fontTools.ttLib import TTFont
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_FONT = REPO_ROOT / "assets/fonts/chenyuluoyan/ChenYuluoyan-2.0-Thin.ttf"
-REPORT = Path(__file__).resolve().parent / "reports/kana_style_analysis.md"
+REPORT = Path(__file__).resolve().parent / "reports/japanese/kana_style_analysis.md"
 PROOF = Path(__file__).resolve().parent / "proofs/kana-style-reference.png"
 REFERENCE_CHARACTERS = "一丨丿乀丶乙了口日心女子之也乃川久九千小大"
 

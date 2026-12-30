@@ -19,7 +19,7 @@
 - `verify_exclamdown.py` 以固定 1.043 SHA 逐字比較；10,532 個既有 glyph 的輪廓、水平／垂直 metrics、cmap 映射及 GPOS／GDEF／GSUB／MATH／OS/2／kern 排版表全部保留。
 - 新字形固定附加於 glyph order 尾端，因此既有 glyph ID 不變；全域 ascent、descent 與行距不變。
 - `verify_supplement_font.py` 另驗證 exact 180° transform、兩個獨立 contours、左右留白、點距與裁切。
-- [PNG 樣張](../proofs/quanfangwei-exclamdown.png)與[HTML 樣張](../exclamdown-proof.html)涵蓋 `! ¡ ? ¿`、西班牙文句子及 16／24／32 px。
+- [PNG 樣張](../../proofs/quanfangwei-exclamdown.png)與[HTML 樣張](../../exclamdown-proof.html)涵蓋 `! ¡ ? ¿`、西班牙文句子及 16／24／32 px。
 
 ## 重現
 
