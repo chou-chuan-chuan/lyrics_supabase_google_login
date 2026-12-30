@@ -1,12 +1,12 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, STORAGE_BUCKET } from "../config.js";
-import { SUPABASE_CLIENT_OPTIONS } from "./auth.js";
-import { songTagObjects, uploaderDisplayName } from "./catalog.js";
-import { findActiveCue, formatCueTime } from "./lyrics-sync.js";
-import { PdfViewer } from "./pdf-viewer.js";
-import { isSmartPlaylistContext, loadPlaylistContext, playlistContextFromUrl, playlistNeighbors, playlistSchemaUnavailable, playlistSongUrl } from "./playlists.js";
-import { YouTubePlayer } from "./youtube-player.js";
-import { youtubeThumbnailUrl, youtubeWatchUrl } from "./youtube.js";
+import { SUPABASE_CLIENT_OPTIONS } from "./account/auth.js";
+import { songTagObjects, uploaderDisplayName } from "./library/catalog.js";
+import { findActiveCue, formatCueTime } from "./lyrics/lyrics-sync.js";
+import { PdfViewer } from "./pdf/pdf-viewer.js";
+import { isSmartPlaylistContext, loadPlaylistContext, playlistContextFromUrl, playlistNeighbors, playlistSchemaUnavailable, playlistSongUrl } from "./library/playlists.js";
+import { YouTubePlayer } from "./youtube/youtube-player.js";
+import { youtubeThumbnailUrl, youtubeWatchUrl } from "./youtube/youtube.js";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_CLIENT_OPTIONS);
 const $ = (selector) => document.querySelector(selector);

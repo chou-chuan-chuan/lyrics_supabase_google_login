@@ -1,5 +1,5 @@
 import { songTagObjects } from "./catalog.js";
-import { youtubeWatchUrl } from "./youtube.js";
+import { youtubeWatchUrl } from "../youtube/youtube.js";
 
 export const REFERENCE_METADATA_FIELDS = Object.freeze([
   "title", "artist", "album", "release_year", "language", "genre"

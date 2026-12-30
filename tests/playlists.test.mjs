@@ -15,7 +15,7 @@ import {
   smartPlaylistItems,
   smartPlaylistUrl,
   sortPlaylistItems
-} from "../assets/playlists.js";
+} from "../assets/library/playlists.js";
 
 const PLAYLIST_ID = "123e4567-e89b-42d3-a456-426614174000";
 const SONG_A = "123e4567-e89b-42d3-a456-426614174001";

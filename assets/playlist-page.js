@@ -1,8 +1,8 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "../config.js";
-import { SUPABASE_CLIENT_OPTIONS } from "./auth.js";
-import { isSmartPlaylistContext, isUuid, loadPlaylistContext, playlistSchemaUnavailable, playlistSongUrl, smartPlaylistContextFromUrl } from "./playlists.js";
-import { youtubeThumbnailUrl } from "./youtube.js";
+import { SUPABASE_CLIENT_OPTIONS } from "./account/auth.js";
+import { isSmartPlaylistContext, isUuid, loadPlaylistContext, playlistSchemaUnavailable, playlistSongUrl, smartPlaylistContextFromUrl } from "./library/playlists.js";
+import { youtubeThumbnailUrl } from "./youtube/youtube.js";
 
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
 const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_CLIENT_OPTIONS) : null;

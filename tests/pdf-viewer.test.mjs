@@ -14,7 +14,7 @@ import {
   scaleForViewMode,
   stepZoom,
   zoomPercentage
-} from "../assets/pdf-viewer-utils.js";
+} from "../assets/pdf/pdf-viewer-utils.js";
 
 const portraitPage = { width: 612, height: 792 };
 const landscapePage = { width: 792, height: 612 };
@@ -121,7 +121,7 @@ test("browser fixtures resolve their stylesheets, frame, script and viewer modul
   for (const [file, pattern] of [
     ["playlist-fixture.html", /href="([^"]+style\.css)"/],
     ["pdf-viewer-fixture.html", /href="([^"]+style\.css)"/],
-    ["pdf-viewer-fixture.html", /src="([^"]+pdf-viewer-fixture\.js)"/],
+    ["pdf-viewer-fixture.html", /src="([^"]+pdf-viewer-fixture\.js(?:\?[^"]+)?)"/],
     ["pdf-viewer-responsive-fixture.html", /frame\.src\s*=\s*"([^"]+pdf-viewer-fixture\.html)"/],
     ["pdf-viewer-fixture.js", /from "([^"]+pdf-viewer\.js)"/]
   ]) {
@@ -133,7 +133,7 @@ test("browser fixtures resolve their stylesheets, frame, script and viewer modul
 });
 
 test("shared viewer pins matching PDF.js main and worker versions and owns lifecycle", async () => {
-  const viewer = await readFile(new URL("../assets/pdf-viewer.js", import.meta.url), "utf8");
+  const viewer = await readFile(new URL("../assets/pdf/pdf-viewer.js", import.meta.url), "utf8");
   assert.match(viewer, /PDFJS_VERSION = "4\.10\.38"/);
   assert.match(viewer, /pdfjs-dist@\$\{PDFJS_VERSION\}\/build\/pdf\.min\.mjs/);
   assert.match(viewer, /pdfjs-dist@\$\{PDFJS_VERSION\}\/build\/pdf\.worker\.min\.mjs/);
@@ -187,7 +187,7 @@ test("public, admin, and song surfaces share the viewer and contain no native PD
     assert.match(html, /class="pdf-viewer"/);
   }
   for (const source of [app, admin, song]) {
-    assert.match(source, /import \{ PdfViewer \} from "\.\/pdf-viewer\.js"/);
+    assert.match(source, /import \{ PdfViewer \} from "\.\/pdf\/pdf-viewer\.js"/);
     assert.match(source, /new PdfViewer\(/);
   }
 });

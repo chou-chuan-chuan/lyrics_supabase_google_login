@@ -14,13 +14,13 @@ test("user-controlled content is rendered without innerHTML", async () => {
 
 test("public submission code forces pending and never accepts status from the form", async () => {
   const app = await readFile(new URL("../assets/app.js", import.meta.url), "utf8");
-  const catalog = await readFile(new URL("../assets/catalog.js", import.meta.url), "utf8");
+  const catalog = await readFile(new URL("../assets/library/catalog.js", import.meta.url), "utf8");
   assert.doesNotMatch(app, /status\s*:\s*["']approved["']/);
   assert.match(catalog, /status:\s*["']pending["']/);
 });
 
 test("YouTube integration uses the official iframe API with opt-in autoplay and no downloads", async () => {
-  const player = await readFile(new URL("../assets/youtube-player.js", import.meta.url), "utf8");
+  const player = await readFile(new URL("../assets/youtube/youtube-player.js", import.meta.url), "utf8");
   assert.match(player, /https:\/\/www\.youtube\.com\/iframe_api/);
   assert.match(player, /this\.autoplay = options\.autoplay === true/);
   assert.match(player, /autoplay:\s*this\.autoplay \? 1 : 0/);

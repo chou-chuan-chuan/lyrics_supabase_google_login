@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { parseLrc } from "../assets/lrc.js";
+import { parseLrc } from "../assets/lyrics/lrc.js";
 
 test("parses second, centisecond, and millisecond timestamps", () => {
   const result = parseLrc("[01:23]A\n[01:23.45]B\n[01:23.456]C");

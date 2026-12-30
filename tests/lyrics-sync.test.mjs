@@ -5,7 +5,7 @@ import {
   findActiveCue,
   prepareCuesForSave,
   validateCueRows
-} from "../assets/lyrics-sync.js";
+} from "../assets/lyrics/lyrics-sync.js";
 
 const cues = [
   { line_index: 0, start_ms: 1_000, end_ms: 2_000, text: "A" },

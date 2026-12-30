@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
-import { hasMeaningfulUploadMetadata, referenceFormValues } from "../assets/song-reference.js";
-import { extractYouTubeVideoId, youtubeThumbnailUrl } from "../assets/youtube.js";
+import { hasMeaningfulUploadMetadata, referenceFormValues } from "../assets/library/song-reference.js";
+import { extractYouTubeVideoId, youtubeThumbnailUrl } from "../assets/youtube/youtube.js";
 
 const app = (await readFile(new URL("../assets/app.js", import.meta.url), "utf8")).replace(/\r\n/g, "\n");
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");

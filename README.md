@@ -27,6 +27,20 @@ PDF 列印會從閱讀器已取得的原始 PDF bytes 建立暫時 Blob URL，�
 - [下載 TTF](assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.ttf) · [下載 WOFF2](assets/fonts/quanfangwei-supplement/QuanFangweiSupplementScript-Regular.woff2) · [授權全文](assets/fonts/quanfangwei-supplement/OFL.txt)
 - [建置與驗證](tools/font/README.md) · [Python 工具索引](tools/font/TOOLS.md) · [版本沿革](tools/font/HISTORY.md) · [校樣索引](tools/font/proofs/README.md) · [日文歷史工具與指令對照](tools/font/archive/japanese/README.md) · [驗證報告](tools/font/reports/README.md) · [修改紀錄](assets/fonts/quanfangwei-supplement/MODIFICATIONS.md)
 
+## 前端程式
+
+五個頁面入口 `app.js`、`admin.js`、`song.js`、`playlist-page.js`、`playlists-page.js` 留在 `assets/`。共用模組依功能分類。
+
+| 目錄 | 功能 |
+| --- | --- |
+| [account/](assets/account/) | 登入、OAuth 回呼與管理員帳號操作 |
+| [library/](assets/library/) | 曲庫、歌單與上傳參考資料 |
+| [lyrics/](assets/lyrics/) | LRC 匯入與歌詞時間同步 |
+| [pdf/](assets/pdf/) | PDF 檢視、縮放及檔案替換 |
+| [youtube/](assets/youtube/) | YouTube 網址與播放器控制 |
+
+搬移模組時，請同步更新匯入路徑及受影響的 HTML 入口腳本版本參數。這次以 `?v=2` 讓瀏覽器更新入口腳本，字型與 CSS 沿用原有版本。
+
 ## 品牌圖像
 
 頁首採用[透明背景的唱片標誌](assets/branding/logo-retro.png)，CSS 依螢幕寬度等比例縮放並裁切留白。瀏覽器分頁使用同圖案的 [256 × 256 圖示](assets/branding/favicon.png)。
@@ -217,15 +231,15 @@ http://localhost:8000/admin.html
 
 ```bash
 npm test
-node --check assets/auth.js
+node --check assets/account/auth.js
 node --check assets/app.js
 node --check assets/admin.js
 node --check assets/song.js
-node --check assets/youtube.js
-node --check assets/youtube-player.js
-node --check assets/lyrics-sync.js
-node --check assets/lrc.js
-node --check assets/catalog.js
+node --check assets/youtube/youtube.js
+node --check assets/youtube/youtube-player.js
+node --check assets/lyrics/lyrics-sync.js
+node --check assets/lyrics/lrc.js
+node --check assets/library/catalog.js
 git diff --check
 ```
 

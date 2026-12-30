@@ -1,7 +1,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "../config.js";
-import { SUPABASE_CLIENT_OPTIONS, cleanOAuthCallbackFromBrowser, oauthRedirectUrl, parseOAuthResponse, verifyGoogleAuthConfiguration } from "./auth.js";
-import { loadSmartPlaylistCatalog, loadUserPlaylists, playlistSchemaUnavailable, playlistSongCount, smartPlaylistCards, smartPlaylistUrl } from "./playlists.js";
+import { SUPABASE_CLIENT_OPTIONS, cleanOAuthCallbackFromBrowser, oauthRedirectUrl, parseOAuthResponse, verifyGoogleAuthConfiguration } from "./account/auth.js";
+import { loadSmartPlaylistCatalog, loadUserPlaylists, playlistSchemaUnavailable, playlistSongCount, smartPlaylistCards, smartPlaylistUrl } from "./library/playlists.js";
 
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
 const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_CLIENT_OPTIONS) : null;

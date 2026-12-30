@@ -9,13 +9,13 @@ import {
   userManagementUnavailable,
   userPageCount,
   userRoleLabel
-} from "../assets/admin-users.js";
+} from "../assets/account/admin-users.js";
 
 const adminHtml = await readFile(new URL("../admin.html", import.meta.url), "utf8");
 const adminJs = await readFile(new URL("../assets/admin.js", import.meta.url), "utf8");
 const styleCss = await readFile(new URL("../assets/style.css", import.meta.url), "utf8");
 const browserSources = await Promise.all([
-  "app.js", "admin.js", "admin-users.js", "song.js"
+  "app.js", "admin.js", "account/admin-users.js", "song.js"
 ].map((file) => readFile(new URL(`../assets/${file}`, import.meta.url), "utf8")));
 
 test("user pagination and RPC parameters are deterministic and bounded", () => {
