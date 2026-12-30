@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { approvedSongReferences, defaultSongReferencesByLanguage, songReferenceSearch, referenceFormValues, hasMeaningfulUploadMetadata } from "../assets/song-reference.js";
-import { pendingSongPayload } from "../assets/catalog.js";
-import { extractYouTubeVideoId } from "../assets/youtube.js";
+import { approvedSongReferences, defaultSongReferencesByLanguage, songReferenceSearch, referenceFormValues, hasMeaningfulUploadMetadata } from "../assets/library/song-reference.js";
+import { pendingSongPayload } from "../assets/library/catalog.js";
+import { extractYouTubeVideoId } from "../assets/youtube/youtube.js";
 
 const tags = [{ id: "live" }, { id: "movie" }, { id: "other" }];
 const approved = {

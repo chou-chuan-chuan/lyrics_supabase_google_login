@@ -7,7 +7,7 @@ import {
   oauthRedirectUrl,
   parseOAuthResponse,
   verifyGoogleAuthConfiguration
-} from "../assets/auth.js";
+} from "../assets/account/auth.js";
 
 const LOCAL_HOME = "http://localhost:8000/";
 const LOCAL_ADMIN = "http://localhost:8000/admin.html";

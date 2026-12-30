@@ -1,14 +1,14 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, STORAGE_BUCKET, MAX_FILE_SIZE_BYTES } from "../config.js";
-import { SUPABASE_CLIENT_OPTIONS, cleanOAuthCallbackFromBrowser, oauthRedirectUrl, parseOAuthResponse, verifyGoogleAuthConfiguration } from "./auth.js";
-import { compareDefaultSongOrder, songTagObjects, uploaderDisplayName } from "./catalog.js";
-import { USER_PAGE_SIZE, adminListParams, isCurrentAccount, userManagementUnavailable, userPageCount, userRoleLabel } from "./admin-users.js";
-import { PdfReplacementError, updateSongWithOptionalPdf } from "./pdf-replacement.js";
-import { PdfViewer } from "./pdf-viewer.js";
-import { parseLrc } from "./lrc.js";
-import { formatCueTime, prepareCuesForSave, validateCueRows } from "./lyrics-sync.js";
-import { extractYouTubeVideoId, normalizeYouTubeUrl, youtubeWatchUrl } from "./youtube.js";
-import { YouTubePlayer } from "./youtube-player.js";
+import { SUPABASE_CLIENT_OPTIONS, cleanOAuthCallbackFromBrowser, oauthRedirectUrl, parseOAuthResponse, verifyGoogleAuthConfiguration } from "./account/auth.js";
+import { compareDefaultSongOrder, songTagObjects, uploaderDisplayName } from "./library/catalog.js";
+import { USER_PAGE_SIZE, adminListParams, isCurrentAccount, userManagementUnavailable, userPageCount, userRoleLabel } from "./account/admin-users.js";
+import { PdfReplacementError, updateSongWithOptionalPdf } from "./pdf/pdf-replacement.js";
+import { PdfViewer } from "./pdf/pdf-viewer.js";
+import { parseLrc } from "./lyrics/lrc.js";
+import { formatCueTime, prepareCuesForSave, validateCueRows } from "./lyrics/lyrics-sync.js";
+import { extractYouTubeVideoId, normalizeYouTubeUrl, youtubeWatchUrl } from "./youtube/youtube.js";
+import { YouTubePlayer } from "./youtube/youtube-player.js";
 
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
 const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_CLIENT_OPTIONS) : null;

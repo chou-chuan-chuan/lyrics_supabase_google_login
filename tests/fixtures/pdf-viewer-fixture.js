@@ -1,4 +1,4 @@
-import { PdfViewer } from "../../assets/pdf-viewer.js";
+import { PdfViewer } from "../../assets/pdf/pdf-viewer.js";
 
 function multiPagePdf(pageCount = 12) {
   const objects = [];

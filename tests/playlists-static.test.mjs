@@ -71,7 +71,7 @@ test("current playlist styling uses a soft symmetric highlight without an inset 
 
 test("playlist clients contain no service role or YouTube Data API integration", async () => {
   const combined = (await Promise.all([
-    source("assets/playlists.js"), source("assets/playlists-page.js"), source("assets/playlist-page.js"), source("assets/song.js")
+    source("assets/library/playlists.js"), source("assets/playlists-page.js"), source("assets/playlist-page.js"), source("assets/song.js")
   ])).join("\n");
   assert.doesNotMatch(combined, /service_role/i);
   assert.doesNotMatch(combined, /youtubeapis\.com|youtube data api/i);

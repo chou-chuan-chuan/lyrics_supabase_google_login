@@ -6,7 +6,7 @@ import {
   PdfReplacementError,
   updateSongWithOptionalPdf,
   validateReplacementPdf
-} from "../assets/pdf-replacement.js";
+} from "../assets/pdf/pdf-replacement.js";
 
 
 const bucket = "lyrics-pdfs";

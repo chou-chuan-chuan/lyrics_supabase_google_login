@@ -1,12 +1,12 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, STORAGE_BUCKET, MAX_FILE_SIZE_BYTES } from "../config.js";
-import { SUPABASE_CLIENT_OPTIONS, cleanOAuthCallbackFromBrowser, oauthRedirectUrl, parseOAuthResponse, verifyGoogleAuthConfiguration } from "./auth.js";
-import { filterSongs, pendingSongPayload, songTagObjects, sortSongsForDisplay, uploaderDisplayName } from "./catalog.js";
-import { PdfReplacementError, updateSongWithOptionalPdf } from "./pdf-replacement.js";
-import { PdfViewer } from "./pdf-viewer.js";
-import { loadUserPlaylists, normalizePlaylistMembership, playlistSchemaUnavailable } from "./playlists.js";
-import { extractYouTubeVideoId, normalizeYouTubeUrl, youtubeThumbnailUrl } from "./youtube.js";
-import { hasMeaningfulUploadMetadata, songReferenceSearch } from "./song-reference.js";
+import { SUPABASE_CLIENT_OPTIONS, cleanOAuthCallbackFromBrowser, oauthRedirectUrl, parseOAuthResponse, verifyGoogleAuthConfiguration } from "./account/auth.js";
+import { filterSongs, pendingSongPayload, songTagObjects, sortSongsForDisplay, uploaderDisplayName } from "./library/catalog.js";
+import { PdfReplacementError, updateSongWithOptionalPdf } from "./pdf/pdf-replacement.js";
+import { PdfViewer } from "./pdf/pdf-viewer.js";
+import { loadUserPlaylists, normalizePlaylistMembership, playlistSchemaUnavailable } from "./library/playlists.js";
+import { extractYouTubeVideoId, normalizeYouTubeUrl, youtubeThumbnailUrl } from "./youtube/youtube.js";
+import { hasMeaningfulUploadMetadata, songReferenceSearch } from "./library/song-reference.js";
 
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
 const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_CLIENT_OPTIONS) : null;

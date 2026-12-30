@@ -6,8 +6,8 @@ import {
   isValidYouTubeVideoId,
   normalizeYouTubeUrl,
   youtubeThumbnailUrl
-} from "../assets/youtube.js";
-import { YouTubePlayer } from "../assets/youtube-player.js";
+} from "../assets/youtube/youtube.js";
+import { YouTubePlayer } from "../assets/youtube/youtube-player.js";
 
 const ID = "dQw4w9WgXcQ";
 
